@@ -1,0 +1,206 @@
+<?php
+/**
+ * Lista tuturor setărilor temei: tab, tip, etichetă, valoare implicită.
+ *
+ * Din această listă se construiesc automat panoul de setări, valorile implicite,
+ * validarea, resetarea (totală sau pe tab) și exportul/importul.
+ *
+ * Câmpurile cu cheia „woo” sunt sincronizate cu opțiunea WooCommerce indicată:
+ * sursa adevărului rămâne WooCommerce, panoul doar o afișează și o modifică.
+ *
+ * @package techstore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Taburile panoului.
+ *
+ * @return array<string, array{title:string, intro:string}>
+ */
+function techstore_settings_tabs() {
+	return array(
+		'general'  => array(
+			'title' => __( 'Contact și header', 'techstore' ),
+			'intro' => __( 'Datele de contact afișate în bara de sus, pe pagina de contact și în butonul WhatsApp.', 'techstore' ),
+		),
+		'company'  => array(
+			'title' => __( 'Firmă', 'techstore' ),
+			'intro' => __( 'Datele firmei apar automat în footer și în paginile legale (Termeni, Confidențialitate, Retur etc.). Le completați o singură dată aici.', 'techstore' ),
+		),
+		'design'   => array(
+			'title' => __( 'Design', 'techstore' ),
+			'intro' => __( 'Schema de culori, culoarea de accent și formele. Culorile pentru hover și contrast se calculează automat.', 'techstore' ),
+		),
+		'shop'     => array(
+			'title' => __( 'Magazin', 'techstore' ),
+			'intro' => __( 'Ce se afișează pe cardurile de produs, pe pagina de produs și în coș.', 'techstore' ),
+		),
+		'brands'   => array(
+			'title' => __( 'FPS Brands', 'techstore' ),
+			'intro' => __( 'Secțiunea „FPS Brands” de pe pagina principală: 4 carduri cu linkuri către celelalte site-uri și proiecte, plus panoul de service. Un card fără titlu nu se afișează; un card fără link apare cu „În curând”.', 'techstore' ),
+		),
+		'currency' => array(
+			'title' => __( 'Monedă și prețuri', 'techstore' ),
+			'intro' => __( 'Moneda magazinului și formatul prețului. Primele câmpuri sunt aceleași cu cele din WooCommerce → Setări → General și se sincronizează.', 'techstore' ),
+		),
+		'modules'  => array(
+			'title' => __( 'Module și depanare', 'techstore' ),
+			'intro' => __( 'Dacă ceva nu arată bine, dezactivați pe rând modulele de mai jos ca să găsiți cauza. „Mod sigur” oprește tot ce adaugă tema copil.', 'techstore' ),
+		),
+	);
+}
+
+/**
+ * Câmpurile.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function techstore_settings_fields() {
+	$currencies = array(
+		'RON' => __( 'Leu românesc (RON)', 'techstore' ),
+		'EUR' => __( 'Euro (EUR)', 'techstore' ),
+		'USD' => __( 'Dolar american (USD)', 'techstore' ),
+		'GBP' => __( 'Liră sterlină (GBP)', 'techstore' ),
+		'HUF' => __( 'Forint maghiar (HUF)', 'techstore' ),
+		'MDL' => __( 'Leu moldovenesc (MDL)', 'techstore' ),
+	);
+
+	$icons = array(
+		'globe'   => __( 'Glob (site)', 'techstore' ),
+		'gamepad' => __( 'Consolă / gaming', 'techstore' ),
+		'laptop'  => __( 'Laptop', 'techstore' ),
+		'monitor' => __( 'Monitor', 'techstore' ),
+		'cpu'     => __( 'Procesor', 'techstore' ),
+		'wrench'  => __( 'Service', 'techstore' ),
+		'users'   => __( 'Comunitate', 'techstore' ),
+		'chat'    => __( 'Suport', 'techstore' ),
+		'bolt'    => __( 'Fulger', 'techstore' ),
+		'shield'  => __( 'Garanție', 'techstore' ),
+		'phone'   => __( 'Telefon', 'techstore' ),
+		'mail'    => __( 'Email', 'techstore' ),
+		'arrow'   => __( 'Săgeată', 'techstore' ),
+	);
+
+	$fields = array(
+		/* ---- Contact și header ---- */
+		'utility_bar'          => array( 'tab' => 'general', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Bara de sus', 'techstore' ), 'desc' => __( 'Bară subțire deasupra headerului, cu mesaj, telefon și email.', 'techstore' ) ),
+		'utility_text'         => array( 'tab' => 'general', 'type' => 'text', 'default' => 'Livrare în toată țara prin curier', 'label' => __( 'Mesaj în bara de sus', 'techstore' ) ),
+		'phone'                => array( 'tab' => 'general', 'type' => 'text', 'default' => '', 'label' => __( 'Telefon', 'techstore' ), 'placeholder' => '07xx xxx xxx' ),
+		'email'                => array( 'tab' => 'general', 'type' => 'email', 'default' => '', 'label' => __( 'Email', 'techstore' ), 'placeholder' => 'contact@domeniu.ro' ),
+		'whatsapp_enabled'     => array( 'tab' => 'general', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Buton WhatsApp', 'techstore' ), 'desc' => __( 'Buton flotant în colțul din dreapta jos. Pe pagina de produs trimite și numele produsului.', 'techstore' ) ),
+		'whatsapp'             => array( 'tab' => 'general', 'type' => 'text', 'default' => '', 'label' => __( 'Număr WhatsApp', 'techstore' ), 'placeholder' => '07xx xxx xxx', 'desc' => __( 'Fără număr, butonul nu apare.', 'techstore' ) ),
+		'whatsapp_message'     => array( 'tab' => 'general', 'type' => 'text', 'default' => 'Bună ziua! Am o întrebare despre un produs.', 'label' => __( 'Mesaj WhatsApp precompletat', 'techstore' ) ),
+		'extra_button_enabled' => array( 'tab' => 'general', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Buton configurabil deasupra WhatsApp', 'techstore' ), 'desc' => __( 'Al doilea buton plutitor, în dreapta jos, deasupra butonului WhatsApp. Se completează textul, linkul și iconița mai jos. Fără text sau fără link, butonul nu apare.', 'techstore' ) ),
+		'extra_button_label'   => array( 'tab' => 'general', 'type' => 'text', 'default' => 'Configurator PC', 'label' => __( 'Buton – text', 'techstore' ), 'desc' => __( 'Pe telefon apare doar iconița.', 'techstore' ) ),
+		'extra_button_url'     => array( 'tab' => 'general', 'type' => 'text', 'default' => '/configurator-pc/', 'label' => __( 'Buton – link', 'techstore' ), 'placeholder' => 'https://exemplu.ro', 'desc' => __( 'Link din acest site (/contact/), adresă completă (https://…), tel:0732123456 sau mailto:adresa@exemplu.ro. Linkurile către alte site-uri se deschid în tab nou.', 'techstore' ) ),
+		'extra_button_icon'    => array( 'tab' => 'general', 'type' => 'select', 'default' => 'cpu', 'label' => __( 'Buton – iconiță', 'techstore' ), 'options' => $icons ),
+
+		'footer_info'          => array( 'tab' => 'general', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Footer cu informații', 'techstore' ), 'desc' => __( 'Coloane cu contact, categorii, pagini legale și protecția consumatorului (ANPC), deasupra footer-ului Blocksy.', 'techstore' ) ),
+		'footer_about'         => array( 'tab' => 'general', 'type' => 'text', 'default' => 'Componente PC, periferice și sisteme gaming, cu verificare de compatibilitate și consultanță tehnică.', 'label' => __( 'Text scurt în footer', 'techstore' ) ),
+		'hide_blocksy_copyright' => array( 'tab' => 'general', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Ascunde rândul de copyright Blocksy', 'techstore' ), 'desc' => __( 'Footer-ul cu informații are deja propriul rând de copyright (cu datele firmei). Evită afișarea lui de două ori. Funcționează doar cât timp footer-ul cu informații e activ.', 'techstore' ) ),
+
+		/* ---- Firmă ---- */
+		'company_name'         => array( 'tab' => 'company', 'type' => 'text', 'default' => '', 'label' => __( 'Denumire firmă', 'techstore' ), 'placeholder' => 'Exemplu SRL' ),
+		'company_cui'          => array( 'tab' => 'company', 'type' => 'text', 'default' => '', 'label' => __( 'CUI / CIF', 'techstore' ), 'placeholder' => 'RO12345678' ),
+		'company_reg'          => array( 'tab' => 'company', 'type' => 'text', 'default' => '', 'label' => __( 'Nr. Registrul Comerțului', 'techstore' ), 'placeholder' => 'J12/1234/2024' ),
+		'company_address'      => array( 'tab' => 'company', 'type' => 'text', 'default' => '', 'label' => __( 'Sediul social', 'techstore' ), 'placeholder' => 'Str. Exemplu nr. 1, Cluj-Napoca, jud. Cluj' ),
+		'company_return_addr'  => array( 'tab' => 'company', 'type' => 'text', 'default' => '', 'label' => __( 'Adresă pentru retururi', 'techstore' ), 'desc' => __( 'Gol = sediul social.', 'techstore' ) ),
+		'company_hours'        => array( 'tab' => 'company', 'type' => 'text', 'default' => 'Luni – Vineri, 09:00 – 18:00', 'label' => __( 'Program', 'techstore' ) ),
+
+		/* ---- Design ---- */
+		'scheme'               => array( 'tab' => 'design', 'type' => 'select', 'default' => 'dark', 'label' => __( 'Schemă de culori', 'techstore' ), 'options' => array( 'dark' => __( 'Întunecată', 'techstore' ), 'light' => __( 'Deschisă', 'techstore' ) ), 'desc' => __( 'Bara de sus și footer-ul rămân închise în ambele scheme.', 'techstore' ) ),
+		'accent'               => array( 'tab' => 'design', 'type' => 'color', 'default' => '#1682ff', 'label' => __( 'Culoare de accent', 'techstore' ), 'desc' => __( 'Butoane, link-uri, iconițe. Dacă e prea deschisă pentru text alb, butoanele o închid automat.', 'techstore' ) ),
+		'sale_color'           => array( 'tab' => 'design', 'type' => 'color', 'default' => '#e5384b', 'label' => __( 'Culoare badge reducere', 'techstore' ) ),
+		'image_well'           => array( 'tab' => 'design', 'type' => 'color', 'default' => '#f3f6fa', 'label' => __( 'Fundal imagini produs', 'techstore' ), 'desc' => __( 'Zona din spatele pozelor. Deschisă, pentru pozele pe fundal alb de la furnizori.', 'techstore' ) ),
+		'radius'               => array( 'tab' => 'design', 'type' => 'select', 'default' => '20', 'label' => __( 'Colțuri', 'techstore' ), 'options' => array( '0' => __( 'Drepte', 'techstore' ), '8' => __( 'Puțin rotunjite', 'techstore' ), '14' => __( 'Rotunjite', 'techstore' ), '20' => __( 'Foarte rotunjite', 'techstore' ) ) ),
+		'container_width'      => array( 'tab' => 'design', 'type' => 'number', 'default' => 1290, 'min' => 960, 'max' => 1920, 'label' => __( 'Lățime conținut (px)', 'techstore' ) ),
+		'glow'                 => array( 'tab' => 'design', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Lumină în fundal', 'techstore' ), 'desc' => __( 'Gradient discret în partea de sus a paginii.', 'techstore' ) ),
+		'google_font'          => array( 'tab' => 'design', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Fontul Inter de la Google Fonts', 'techstore' ), 'desc' => __( 'Dezactivați dacă încărcați fontul local din Blocksy (recomandat pentru GDPR).', 'techstore' ) ),
+
+		/* ---- Magazin ---- */
+		'stock_badges'         => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Badge-uri de stoc', 'techstore' ), 'desc' => __( '„În stoc” (verde) / „Stoc furnizor” (albastru) / „La comandă” / „Epuizat”, cu termen de livrare.', 'techstore' ) ),
+		'own_stock_label'      => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'În stoc', 'label' => __( 'Etichetă stoc propriu', 'techstore' ) ),
+		'own_stock_delivery'   => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Livrare în 24–48h', 'label' => __( 'Termen stoc propriu', 'techstore' ) ),
+		'supplier_label'       => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Stoc furnizor', 'label' => __( 'Etichetă stoc furnizor', 'techstore' ) ),
+		'supplier_delivery'    => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Livrare în 2–5 zile lucrătoare', 'label' => __( 'Termen stoc furnizor', 'techstore' ) ),
+		'card_specs'           => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Specificații pe card', 'techstore' ), 'desc' => __( 'Etichete scurte sub titlu (ex. AM5 · DDR5 · 8 nuclee), din atributele produsului.', 'techstore' ) ),
+		'card_specs_count'     => array( 'tab' => 'shop', 'type' => 'number', 'default' => 3, 'min' => 1, 'max' => 6, 'label' => __( 'Câte specificații pe card', 'techstore' ) ),
+		'sale_percent'         => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Reducere în procente', 'techstore' ), 'desc' => __( '„-12%” în loc de „Reducere!”.', 'techstore' ) ),
+		'specs_tab_first'      => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Tabul „Specificații tehnice” primul', 'techstore' ) ),
+		'trust_box'            => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Caseta de încredere pe pagina de produs', 'techstore' ) ),
+		'warranty_text'        => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Garanție 24 luni pentru persoane fizice', 'label' => __( 'Text garanție', 'techstore' ) ),
+		'return_text'          => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Retur gratuit în 14 zile', 'label' => __( 'Text retur', 'techstore' ) ),
+		'payment_text'         => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Plată cu cardul, ramburs sau în rate', 'label' => __( 'Text plată', 'techstore' ) ),
+		'support_text'         => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Consultanță tehnică înainte de comandă', 'label' => __( 'Text suport', 'techstore' ) ),
+		'sticky_atc'           => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Bară „Adaugă în coș” fixă pe mobil', 'techstore' ) ),
+		'free_shipping_bar'    => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Progres spre livrarea gratuită', 'techstore' ), 'desc' => __( 'În coș și în mini-coș. Pragul real de livrare gratuită se setează în WooCommerce → Livrare.', 'techstore' ) ),
+		'auto_filters'         => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Filtre automate', 'techstore' ), 'desc' => __( 'Un singur buton „Filtre” deasupra produselor, pe magazin și pe categorii; toate filtrele (preț, disponibilitate, reduceri, atribute) se deschid într-un panou lateral. Construite automat din atributele produselor, fără widget-uri. Filtrele fără efect (o singură valoare, la toate produsele) nu se afișează.', 'techstore' ) ),
+		'filter_attributes'    => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'producator,socket,chipset,tip-memorie,capacitate,frecventa,memorie-video,nuclee,putere,certificare,format,diagonala,rata-refresh,interfata', 'label' => __( 'Atribute folosite ca filtre', 'techstore' ), 'desc' => __( 'Slug-urile atributelor (Produse → Atribute), separate prin virgulă, în ordinea afișării. Gol = toate atributele.', 'techstore' ) ),
+		'filter_price'         => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Filtru de preț', 'techstore' ) ),
+		'filter_stock'         => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Filtru de disponibilitate', 'techstore' ), 'desc' => __( '„În stoc (livrare rapidă)” / „Stoc furnizor”.', 'techstore' ) ),
+		'filter_sale'          => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Filtru „Doar reduceri”', 'techstore' ) ),
+		'hide_blocksy_filter'  => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Ascunde butonul „Filter” al Blocksy', 'techstore' ), 'desc' => __( 'Butonul Blocksy deschide un panou care afișează doar widget-uri. Cu filtrele automate active, nu mai e nevoie de el.', 'techstore' ) ),
+		'placeholder_img'      => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Imagine de rezervă pentru produse fără poză', 'techstore' ), 'desc' => __( 'Înlocuiește pătratul gri implicit cu o imagine curată, cu pictogramă de componentă și textul „Imagine în curând”. Dispare singură când produsul primește poză.', 'techstore' ) ),
+		'ro_fallback'          => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Traduceri de rezervă în română', 'techstore' ), 'desc' => __( 'Dacă site-ul e setat pe engleză, traduce textele rămase în engleză („Add to cart”, „Default sorting”, „Showing all 8 results”, titlul „Shop”). Soluția completă: Setări → General → Limba site-ului → Română. Cu româna instalată, opțiunea nu mai face nimic, în afară de titlul paginii de magazin.', 'techstore' ) ),
+		'shop_title'           => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Magazin', 'label' => __( 'Titlul paginii de magazin', 'techstore' ), 'desc' => __( 'Înlocuiește „Shop” doar dacă pagina încă are titlul implicit. Un titlu schimbat manual în pagină rămâne neatins.', 'techstore' ) ),
+		'assembly_product_id'  => array( 'tab' => 'shop', 'type' => 'number', 'default' => 0, 'min' => 0, 'max' => 99999999, 'label' => __( 'Produs „Asamblare PC” (ID)', 'techstore' ), 'desc' => __( 'Opțional. ID-ul unui produs de tip serviciu; în configurator apare bifa „Adaugă asamblare”. 0 = fără.', 'techstore' ) ),
+		'free_shipping_min'    => array( 'tab' => 'shop', 'type' => 'number', 'default' => 500, 'min' => 0, 'max' => 100000, 'label' => __( 'Prag livrare gratuită', 'techstore' ), 'desc' => __( 'În moneda magazinului. 0 = bara nu apare.', 'techstore' ) ),
+
+		/* ---- Monedă și prețuri ---- */
+		'currency'             => array( 'tab' => 'currency', 'type' => 'select', 'default' => 'RON', 'woo' => 'woocommerce_currency', 'label' => __( 'Moneda magazinului', 'techstore' ), 'options' => $currencies ),
+		'currency_symbol'      => array( 'tab' => 'currency', 'type' => 'text', 'default' => 'lei', 'label' => __( 'Simbol afișat', 'techstore' ), 'desc' => __( 'Ex.: lei, RON, €, $. Gol = simbolul standard WooCommerce.', 'techstore' ) ),
+		'currency_pos'         => array( 'tab' => 'currency', 'type' => 'select', 'default' => 'right_space', 'woo' => 'woocommerce_currency_pos', 'label' => __( 'Poziția simbolului', 'techstore' ), 'options' => array( 'right_space' => '1.299,00 lei', 'right' => '1.299,00lei', 'left_space' => 'lei 1.299,00', 'left' => 'lei1.299,00' ) ),
+		'thousand_sep'         => array( 'tab' => 'currency', 'type' => 'text', 'default' => '.', 'woo' => 'woocommerce_price_thousand_sep', 'label' => __( 'Separator mii', 'techstore' ), 'size' => 'small' ),
+		'decimal_sep'          => array( 'tab' => 'currency', 'type' => 'text', 'default' => ',', 'woo' => 'woocommerce_price_decimal_sep', 'label' => __( 'Separator zecimale', 'techstore' ), 'size' => 'small' ),
+		'decimals'             => array( 'tab' => 'currency', 'type' => 'number', 'default' => 2, 'min' => 0, 'max' => 4, 'woo' => 'woocommerce_price_num_decimals', 'label' => __( 'Zecimale', 'techstore' ) ),
+		'trim_zeros'           => array( 'tab' => 'currency', 'type' => 'checkbox', 'default' => false, 'label' => __( 'Ascunde „,00”', 'techstore' ), 'desc' => __( '1.299 lei în loc de 1.299,00 lei, doar la prețurile întregi.', 'techstore' ) ),
+		'price_suffix'         => array( 'tab' => 'currency', 'type' => 'text', 'default' => '', 'label' => __( 'Text după preț', 'techstore' ), 'placeholder' => 'TVA inclus', 'desc' => __( 'Apare mic, după preț, pe carduri și pe pagina de produs. Gol = nimic.', 'techstore' ) ),
+		'alt_currency_enabled' => array( 'tab' => 'currency', 'type' => 'checkbox', 'default' => false, 'label' => __( 'Preț aproximativ în a doua monedă', 'techstore' ), 'desc' => __( 'Ex.: „≈ 529 €” sub preț. Doar informativ, plata se face în moneda magazinului.', 'techstore' ) ),
+		'alt_currency'         => array( 'tab' => 'currency', 'type' => 'select', 'default' => 'EUR', 'label' => __( 'A doua monedă', 'techstore' ), 'options' => array( 'EUR' => 'EUR', 'USD' => 'USD', 'GBP' => 'GBP', 'HUF' => 'HUF', 'MDL' => 'MDL' ) ),
+		'alt_symbol'           => array( 'tab' => 'currency', 'type' => 'text', 'default' => '€', 'label' => __( 'Simbolul celei de-a doua monede', 'techstore' ), 'size' => 'small' ),
+		'alt_rate_source'      => array( 'tab' => 'currency', 'type' => 'select', 'default' => 'bnr', 'label' => __( 'Curs de schimb', 'techstore' ), 'options' => array( 'bnr' => __( 'Automat, cursul BNR (actualizat zilnic)', 'techstore' ), 'manual' => __( 'Manual', 'techstore' ) ), 'desc' => __( 'Cursul BNR funcționează doar când moneda magazinului este RON.', 'techstore' ) ),
+		'alt_rate_manual'      => array( 'tab' => 'currency', 'type' => 'decimal', 'default' => '5.00', 'label' => __( 'Curs manual', 'techstore' ), 'desc' => __( 'Câte unități din moneda magazinului face 1 unitate din a doua monedă (ex. 1 EUR = 5,00 lei).', 'techstore' ) ),
+		'alt_decimals'         => array( 'tab' => 'currency', 'type' => 'number', 'default' => 0, 'min' => 0, 'max' => 2, 'label' => __( 'Zecimale a doua monedă', 'techstore' ) ),
+		'alt_on_cards'         => array( 'tab' => 'currency', 'type' => 'checkbox', 'default' => false, 'label' => __( 'Arată a doua monedă și pe carduri', 'techstore' ), 'desc' => __( 'Implicit apare doar pe pagina de produs.', 'techstore' ) ),
+
+		/* ---- Module și depanare ---- */
+		'safe_mode'            => array( 'tab' => 'modules', 'type' => 'checkbox', 'default' => false, 'label' => __( 'Mod sigur', 'techstore' ), 'desc' => __( 'Oprește toate stilurile și funcțiile temei copil: site-ul arată ca Blocksy simplu. Dacă problema dispare, cauza e în temă; reporniți modulele pe rând.', 'techstore' ), 'danger' => true ),
+		'load_css'             => array( 'tab' => 'modules', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Stilurile generale ale temei', 'techstore' ), 'desc' => __( 'Fundal, butoane, bara de sus, WhatsApp, secțiunile paginii principale.', 'techstore' ) ),
+		'palette_override'     => array( 'tab' => 'modules', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Aplică culorile temei peste Blocksy', 'techstore' ), 'desc' => __( 'Dezactivați dacă vreți să controlați culorile doar din Customizer → Colors (Blocksy).', 'techstore' ) ),
+		'style_header_footer'  => array( 'tab' => 'modules', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Stilizează headerul și footerul Blocksy', 'techstore' ), 'desc' => __( 'Dezactivați dacă headerul sau footerul arată ciudat și preferați setările din Header/Footer Builder.', 'techstore' ) ),
+		'load_woo_css'         => array( 'tab' => 'modules', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Stilurile WooCommerce ale temei', 'techstore' ), 'desc' => __( 'Carduri, pagina de produs, coș, checkout.', 'techstore' ) ),
+		'load_js'              => array( 'tab' => 'modules', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Scriptul temei', 'techstore' ), 'desc' => __( 'Necesar pentru bara fixă „Adaugă în coș” pe mobil.', 'techstore' ) ),
+		'admin_debug'          => array( 'tab' => 'modules', 'type' => 'checkbox', 'default' => false, 'label' => __( 'Panou de depanare pe site (doar administratori)', 'techstore' ), 'desc' => __( 'O casetă mică în colțul din stânga jos: șablonul folosit, ID-ul paginii, modulele active.', 'techstore' ) ),
+	);
+
+	/* ---- FPS Brands ---- */
+	$fields['brands_enabled'] = array( 'tab' => 'brands', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Secțiunea FPS Brands', 'techstore' ), 'desc' => __( 'Se afișează acolo unde e pusă în pagină (shortcode [techstore_brands], pattern-ul „FPS Brands”).', 'techstore' ) );
+	$fields['brands_eyebrow'] = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'FPS Brands', 'label' => __( 'Etichetă deasupra titlului', 'techstore' ) );
+	$fields['brands_title']   = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Un singur nume, mai multe servicii.', 'label' => __( 'Titlul secțiunii', 'techstore' ) );
+	$fields['brands_lead']    = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'FPS înseamnă mai mult decât un magazin. Alege proiectul sau serviciul de care ai nevoie.', 'label' => __( 'Text sub titlu', 'techstore' ) );
+
+	$brand_defaults = array(
+		1 => array( 'globe', 'FPS Brand 1' ),
+		2 => array( 'gamepad', 'FPS Brand 2' ),
+		3 => array( 'users', 'FPS Brand 3' ),
+		4 => array( 'bolt', 'FPS Brand 4' ),
+	);
+	foreach ( $brand_defaults as $n => $def ) {
+		/* translators: %d: numărul cardului */
+		$prefix = sprintf( __( 'Card %d', 'techstore' ), $n ) . ' – ';
+		$fields[ "brand{$n}_title" ] = array( 'tab' => 'brands', 'type' => 'text', 'default' => $def[1], 'label' => $prefix . __( 'titlu', 'techstore' ), 'desc' => 1 === $n ? __( 'Gol = cardul nu se afișează.', 'techstore' ) : '' );
+		$fields[ "brand{$n}_text" ]  = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Un alt proiect din familia FPS. Detalii în curând.', 'label' => $prefix . __( 'descriere', 'techstore' ) );
+		$fields[ "brand{$n}_url" ]   = array( 'tab' => 'brands', 'type' => 'text', 'default' => '', 'label' => $prefix . __( 'link', 'techstore' ), 'placeholder' => 'https://exemplu.ro', 'desc' => 1 === $n ? __( 'Adresă completă (https://…) sau link din acest site (/contact/). Gol = cardul arată „În curând”. Linkurile către alte site-uri se deschid în tab nou.', 'techstore' ) : '' );
+		$fields[ "brand{$n}_cta" ]   = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Vizitează site-ul', 'label' => $prefix . __( 'text buton', 'techstore' ) );
+		$fields[ "brand{$n}_icon" ]  = array( 'tab' => 'brands', 'type' => 'select', 'default' => $def[0], 'label' => $prefix . __( 'iconiță', 'techstore' ), 'options' => $icons );
+	}
+
+	$fields['service_title'] = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Service hardware și software', 'label' => __( 'Service – titlu', 'techstore' ), 'desc' => __( 'Panoul de sub carduri. Gol = panoul nu se afișează.', 'techstore' ) );
+	$fields['service_text']  = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'FPS oferă servicii de service atât hardware, cât și software pentru console și laptopuri: diagnoză, reparații, curățare, înlocuire de componente, instalări și optimizări.', 'label' => __( 'Service – descriere', 'techstore' ) );
+	$fields['service_chips'] = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Hardware, Software, Console, Laptopuri', 'label' => __( 'Service – etichete', 'techstore' ), 'desc' => __( 'Separate prin virgulă. Gol = fără etichete.', 'techstore' ) );
+	$fields['service_cta']   = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Cere service', 'label' => __( 'Service – text buton', 'techstore' ) );
+	$fields['service_url']   = array( 'tab' => 'brands', 'type' => 'text', 'default' => '/contact/', 'label' => __( 'Service – link buton', 'techstore' ) );
+
+	return $fields;
+}

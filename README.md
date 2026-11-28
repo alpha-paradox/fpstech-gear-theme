@@ -1,0 +1,43 @@
+# FPSGEAR – temă WordPress (Blocksy child „Tech Store")
+
+Tema copil pentru magazinul **fpstech-gear.ro** (WooCommerce, componente PC și periferice). Se instalează peste tema părinte **Blocksy**.
+
+Versiunea curentă: vezi `blocksy-child-techstore/style.css` (antetul `Version:`). Istoricul modificărilor și descrierea funcțiilor sunt în [`blocksy-child-techstore/README.md`](blocksy-child-techstore/README.md).
+
+## Ce conține
+
+| Cale | Rol |
+|---|---|
+| `blocksy-child-techstore/` | Tema propriu-zisă (acesta e folderul care ajunge în WordPress) |
+| `scripts/make_zip.py` | Împachetează tema în `dist/blocksy-child-techstore_v<versiune>.zip` |
+| `CLAUDE.md` | Note de lucru pentru Claude Code / alți colaboratori |
+
+## Cum lucrezi de pe orice calculator
+
+```powershell
+git clone https://github.com/alpha-paradox/fpstech-gear-theme.git
+cd fpstech-gear-theme
+```
+
+1. Editezi fișierele din `blocksy-child-techstore/`.
+2. **Crești versiunea** în două locuri, la același număr: `style.css` (`Version:`) și `functions.php` (`TECHSTORE_VERSION`). Scriptul de împachetare refuză să continue dacă diferă.
+3. Adaugi o secțiune nouă în `blocksy-child-techstore/README.md` (la „Noutăți", cea mai nouă prima).
+4. Verifici sintaxa: `php -l fisier.php` pe fișierele PHP modificate și `node --check` pe cele JS.
+5. Împachetezi: `python scripts/make_zip.py`
+6. Urci arhiva din `dist/` în WordPress: **Aspect → Teme → Adaugă → Încarcă temă**, apoi alegi **„Înlocuiește versiunea curentă cu cea încărcată"**. Setările din Tech Store se păstrează.
+7. Golești cache-ul LiteSpeed dacă vezi încă stilurile vechi.
+8. Salvezi în git:
+
+```powershell
+git add -A
+git commit -m "v2.7.2: ce s-a schimbat, pe scurt"
+git tag v2.7.2
+git push --follow-tags
+```
+
+## Convenții
+
+- Un commit și o etichetă (`vX.Y.Z`) pentru fiecare versiune livrată pe site.
+- Arhivele `.zip` nu se țin în git (sunt în `.gitignore`); se regenerează oricând din etichetă.
+- Nu se pun în repo parole, chei, exporturi de setări sau date reale ale firmei. Datele firmei, telefonul, emailul și linkurile se completează din **Tech Store → Setări** în WordPress, nu în cod.
+- Conținutul paginilor (pagina principală, Contact) e în baza de date WordPress, nu în fișiere. Când o versiune trebuie să le modifice, se face prin `blocksy-child-techstore/inc/admin/migrations.php`.

@@ -1,0 +1,43 @@
+/*
+ * Culorile temei aplicate peste paleta Blocksy.
+ *
+ * `html:root` are specificitate mai mare decât `:root` din CSS-ul generat de Blocksy,
+ * deci câștigă indiferent de ce e setat în Customizer → Colors.
+ * Se dezactivează din Tech Store → Module și depanare → „Aplică culorile temei peste Blocksy”,
+ * dacă vreți să controlați culorile doar din Customizer-ul Blocksy.
+ */
+
+html:root {
+	--theme-palette-color-1: var(--ts-accent-solid);
+	--theme-palette-color-2: var(--ts-accent-hover);
+	--theme-palette-color-3: var(--ts-text-2);
+	--theme-palette-color-4: var(--ts-text);
+	--theme-palette-color-5: var(--ts-line-solid);
+	--theme-palette-color-6: var(--ts-surface);
+	--theme-palette-color-7: var(--ts-bg);
+	--theme-palette-color-8: var(--ts-surface-2);
+
+	--theme-text-color: var(--ts-text-2);
+	--theme-headings-color: var(--ts-text);
+	--theme-link-initial-color: var(--ts-accent-bright);
+	--theme-link-hover-color: var(--ts-strong);
+	--theme-border-color: var(--ts-line);
+	--theme-selection-text-color: #ffffff;
+	--theme-selection-background-color: var(--ts-accent-solid);
+
+	--theme-button-text-initial-color: #ffffff;
+	--theme-button-text-hover-color: #ffffff;
+	--theme-button-background-initial-color: var(--ts-accent-solid);
+	--theme-button-background-hover-color: var(--ts-accent-hover);
+	--theme-button-border-radius: var(--ts-radius-sm);
+
+	--theme-form-field-background-initial-color: var(--ts-surface-2);
+	--theme-form-field-background-focus-color: var(--ts-surface-3);
+	--theme-form-field-border-initial-color: var(--ts-line-strong);
+	--theme-form-field-border-focus-color: var(--ts-accent);
+	--theme-form-text-initial-color: var(--ts-text);
+	--theme-form-text-focus-color: var(--ts-text);
+	--theme-form-field-border-radius: var(--ts-radius-sm);
+
+	--theme-font-family: var(--ts-font);
+}

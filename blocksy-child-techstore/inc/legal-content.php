@@ -1,0 +1,502 @@
+<?php
+/**
+ * Conținutul de început pentru paginile legale.
+ *
+ * IMPORTANT: sunt șabloane generale pentru un magazin online din România.
+ * Trebuie verificate de un jurist înainte de lansare și adaptate la modul real
+ * de lucru al firmei (curieri, termene, metode de plată, furnizori).
+ *
+ * Datele firmei se completează automat din Tech Store → Setări → Firmă, prin
+ * shortcode-uri, deci textele se actualizează singure când schimbați datele.
+ *
+ * Format: blocuri separate de un rând gol; „## ” = titlu; rânduri cu „- ” = listă;
+ * restul = paragraf. Funcția techstore_legal_to_blocks() le transformă în blocuri Gutenberg.
+ *
+ * @package techstore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Marcajul pus în paginile generate. Cât timp există în conținut, configurarea
+ * poate actualiza pagina; dacă îl ștergeți, pagina nu mai este atinsă.
+ */
+const TECHSTORE_LEGAL_MARKER = 'techstore-legal-template';
+
+/**
+ * Paginile legale: slug => [titlu, conținut].
+ *
+ * @return array<string, array{0:string,1:string}>
+ */
+function techstore_legal_pages() {
+	$pages = array();
+
+	$pages['termeni-si-conditii'] = array(
+		'Termeni și condiții',
+		<<<'TXT'
+Acești termeni și condiții se aplică tuturor comenzilor plasate pe [techstore_firma camp="site"]. Prin plasarea unei comenzi, confirmați că i-ați citit și că sunteți de acord cu ei.
+
+## 1. Cine suntem
+
+- Denumire: [techstore_firma camp="name"]
+- CUI: [techstore_firma camp="cui"]
+- Nr. Registrul Comerțului: [techstore_firma camp="reg"]
+- Sediul social: [techstore_firma camp="address"]
+- Telefon: [techstore_firma camp="phone"]
+- Email: [techstore_firma camp="email"]
+- Program: [techstore_firma camp="hours"]
+
+## 2. Produsele
+
+Vindem componente PC, periferice și produse IT, din stocul propriu sau din stocul partenerilor noștri (distribuitori autorizați). Pe pagina fiecărui produs afișăm disponibilitatea: „În stoc” (produs aflat în depozitul nostru) sau „Stoc furnizor” (produs livrat prin partenerii noștri, cu un termen de livrare mai lung, afișat pe pagină).
+
+Imaginile și descrierile au rol informativ și provin, în mare parte, de la producători și distribuitori. Pot exista diferențe minore de ambalaj sau aspect, fără impact asupra funcționalității. Specificațiile tehnice pot fi modificate de producător fără notificare prealabilă.
+
+## 3. Comanda și încheierea contractului
+
+Comanda se plasează online, prin coșul de cumpărături. După plasare primiți un email de confirmare a înregistrării comenzii. Contractul se consideră încheiat în momentul în care vă confirmăm disponibilitatea și expediem produsele.
+
+Ne rezervăm dreptul de a anula o comandă, cu informarea dumneavoastră și rambursarea integrală a sumelor plătite, în cazul în care produsul nu mai este disponibil la furnizor, prețul afișat este evident eronat (de exemplu din cauza unei erori tehnice) sau datele comenzii sunt incomplete ori incorecte.
+
+## 4. Prețuri și plată
+
+Prețurile sunt afișate în lei și includ TVA. Costul transportului se afișează separat, înainte de finalizarea comenzii. Metodele de plată disponibile sunt descrise în pagina [techstore_link slug="livrare-si-plata" text="Livrare și plată"]. Factura se emite electronic și se transmite pe email.
+
+## 5. Livrarea
+
+Termenele și costurile de livrare sunt detaliate în pagina [techstore_link slug="livrare-si-plata" text="Livrare și plată"]. Termenul exact pentru fiecare produs este afișat pe pagina produsului.
+
+## 6. Dreptul de retragere (retur)
+
+Consumatorii (persoane fizice) au dreptul de a se retrage din contract în termen de 14 zile calendaristice de la primirea produsului, fără a invoca un motiv, conform OUG nr. 34/2014. Procedura este descrisă în [techstore_link slug="politica-de-retur" text="Politica de retur"].
+
+## 7. Garanția
+
+Produsele beneficiază de garanția legală de conformitate și, după caz, de garanția comercială a producătorului. Detalii în pagina [techstore_link slug="garantie" text="Garanție"].
+
+## 8. Configurații și compatibilitate
+
+Configuratorul de pe site verifică automat compatibilitatea principalelor componente (socket, tip memorie, format placă de bază, putere sursă), pe baza datelor tehnice disponibile. Verificarea are rol de ajutor. Pentru configurații complexe, vă recomandăm să ne contactați înainte de comandă, iar noi verificăm gratuit lista de componente.
+
+## 9. Răspundere
+
+Nu răspundem pentru întârzieri sau imposibilitatea de a ne îndeplini obligațiile din cauze de forță majoră ori din cauza unor terți (de exemplu curierul), în limitele permise de lege. Nu răspundem pentru pierderea datelor de pe dispozitivele clienților. Vă recomandăm să faceți copii de siguranță înainte de orice intervenție sau upgrade.
+
+## 10. Datele personale
+
+Prelucrăm datele personale conform Regulamentului (UE) 2016/679 (GDPR). Detalii în [techstore_link slug="politica-de-confidentialitate" text="Politica de confidențialitate"] și în [techstore_link slug="politica-de-cookies" text="Politica de cookies"].
+
+## 11. Soluționarea reclamațiilor
+
+Pentru orice problemă, vă rugăm să ne contactați întâi la [techstore_firma camp="email"] sau la [techstore_firma camp="phone"]. Răspundem în cel mult 30 de zile, de regulă mult mai repede.
+
+Dacă nu ajungem la o soluție, vă puteți adresa Autorității Naționale pentru Protecția Consumatorilor (ANPC), inclusiv prin procedura de Soluționare Alternativă a Litigiilor (SAL): https://anpc.ro/ce-este-sal/ și https://reclamatiisal.anpc.ro/.
+
+## 12. Legea aplicabilă
+
+Acești termeni sunt guvernați de legea română. Eventualele litigii se soluționează pe cale amiabilă sau, în caz contrar, de instanțele competente din România.
+
+Ultima actualizare: [techstore_data].
+TXT
+	);
+
+	$pages['politica-de-confidentialitate'] = array(
+		'Politica de confidențialitate',
+		<<<'TXT'
+Această politică explică ce date personale colectăm, de ce le colectăm, cât timp le păstrăm și ce drepturi aveți, conform Regulamentului (UE) 2016/679 (GDPR).
+
+## 1. Operatorul de date
+
+[techstore_firma camp="name"], CUI [techstore_firma camp="cui"], cu sediul în [techstore_firma camp="address"]. Pentru orice întrebare legată de datele personale ne puteți scrie la [techstore_firma camp="email"].
+
+## 2. Ce date colectăm
+
+- Date de identificare și contact: nume, prenume, telefon, email.
+- Adresa de livrare și de facturare. Pentru persoane juridice: denumirea firmei și CUI-ul.
+- Datele comenzilor: produse, valori, istoric.
+- Date tehnice: adresa IP, tipul de browser, paginile vizitate (prin cookie-uri, doar cu acordul dumneavoastră pentru cele care nu sunt strict necesare).
+- Mesajele trimise prin email, formular de contact sau WhatsApp.
+
+Nu colectăm și nu stocăm datele cardului bancar. Plățile cu cardul sunt procesate direct de procesatorul de plăți.
+
+## 3. De ce folosim datele și pe ce temei
+
+- Procesarea și livrarea comenzilor (executarea contractului).
+- Emiterea facturilor și păstrarea evidențelor contabile (obligație legală).
+- Gestionarea retururilor, garanțiilor și reclamațiilor (executarea contractului și obligație legală).
+- Răspunsul la întrebări și consultanță tehnică (interes legitim sau, după caz, măsuri precontractuale).
+- Prevenirea fraudelor și securitatea site-ului (interes legitim).
+- Newsletter și oferte, doar dacă v-ați abonat (consimțământ, pe care îl puteți retrage oricând).
+- Statistici și publicitate prin cookie-uri, doar cu acordul dumneavoastră (consimțământ).
+
+## 4. Cui transmitem datele
+
+Transmitem doar datele strict necesare, către:
+
+- firmele de curierat, pentru livrare;
+- distribuitorii și furnizorii parteneri, pentru produsele livrate direct din stocul lor (numele, adresa și telefonul de livrare);
+- procesatorul de plăți, pentru plățile online;
+- furnizorii de servicii de facturare, contabilitate, găzduire web și email;
+- autoritățile publice, atunci când legea ne obligă.
+
+Nu vindem datele dumneavoastră. Dacă unii furnizori de servicii prelucrează date în afara Spațiului Economic European, ne asigurăm că există garanțiile prevăzute de GDPR.
+
+## 5. Cât timp păstrăm datele
+
+- Documentele contabile (facturi): 5 ani de la închiderea exercițiului financiar, conform legii contabilității.
+- Datele comenzilor, retururilor și garanțiilor: pe durata garanției și a termenelor legale de prescripție.
+- Contul de client: până la ștergerea lui la cererea dumneavoastră.
+- Newsletter: până la dezabonare.
+- Cookie-uri: conform [techstore_link slug="politica-de-cookies" text="Politicii de cookies"].
+
+## 6. Drepturile dumneavoastră
+
+Aveți dreptul de acces, de rectificare, de ștergere („dreptul de a fi uitat”), de restricționare a prelucrării, la portabilitatea datelor, de opoziție și de retragere a consimțământului. Ne puteți scrie la [techstore_firma camp="email"] și vă răspundem în cel mult o lună.
+
+Aveți dreptul să depuneți o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), www.dataprotection.ro.
+
+## 7. Securitate
+
+Folosim conexiune criptată (HTTPS), acces restricționat la date și furnizori de încredere. Niciun sistem nu este însă complet sigur, așa că vă recomandăm să folosiți o parolă unică pentru contul de client.
+
+## 8. Modificări
+
+Putem actualiza această politică. Versiunea curentă este întotdeauna publicată pe această pagină.
+
+Ultima actualizare: [techstore_data].
+TXT
+	);
+
+	$pages['politica-de-retur'] = array(
+		'Politica de retur',
+		<<<'TXT'
+Dacă v-ați răzgândit sau produsul nu este ce vă așteptați, îl puteți returna în 14 zile calendaristice de la primire, fără să invocați un motiv, conform OUG nr. 34/2014. Dreptul se aplică persoanelor fizice (consumatori).
+
+## Cum returnați un produs
+
+- Anunțați-ne în termen de 14 zile de la primirea coletului, la [techstore_firma camp="email"] sau la [techstore_firma camp="phone"]. Precizați numărul comenzii și produsul returnat. Puteți folosi și formularul de mai jos, dar nu este obligatoriu.
+- Trimiteți produsul în cel mult 14 zile de la notificare, la adresa: [techstore_firma camp="return_address"].
+- Produsul trebuie să fie complet (accesorii, manuale, cabluri), de preferință în ambalajul original, bine protejat pentru transport.
+
+## Costuri și rambursare
+
+Costul transportului pentru retur este suportat de client, dacă nu se precizează altfel în ofertă. Rambursăm contravaloarea produsului și costul livrării inițiale standard în cel mult 14 zile de la data la care ne-ați anunțat retragerea. Putem amâna rambursarea până primim produsul sau până ne trimiteți dovada expedierii lui. Rambursarea se face prin aceeași metodă de plată, dacă nu stabilim altfel.
+
+Răspundeți doar pentru diminuarea valorii produsului cauzată de o manipulare care depășește ceea ce este necesar pentru a-i verifica natura, caracteristicile și funcționarea (de exemplu urme de montaj, zgârieturi, piese lipsă).
+
+## Excepții
+
+Conform art. 16 din OUG nr. 34/2014, dreptul de retragere nu se aplică, printre altele, pentru:
+
+- produse realizate după specificațiile clientului sau personalizate în mod clar (de exemplu sisteme asamblate și configurate la cerere);
+- software, licențe sau jocuri livrate sigilate și desigilate după livrare;
+- conținut digital livrat online, dacă furnizarea a început cu acordul expres al clientului.
+
+## Produse defecte
+
+Dacă produsul a sosit defect sau deteriorat, anunțați-ne cât mai repede. Acesta nu este un retur obișnuit, ci intră la garanție, iar costurile sunt suportate de noi. Detalii în pagina [techstore_link slug="garantie" text="Garanție"].
+
+## Formular de retragere (opțional)
+
+Către [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="email"]:
+
+Vă informez prin prezenta despre retragerea mea din contractul de vânzare a următoarelor produse: ………… Comandate la data de ………… / primite la data de ………… Numele consumatorului: ………… Adresa consumatorului: ………… Data: ………… Semnătura (doar dacă formularul este trimis pe hârtie).
+TXT
+	);
+
+	$pages['livrare-si-plata'] = array(
+		'Livrare și plată',
+		<<<'TXT'
+## Livrare
+
+Livrăm prin curier rapid în toată România. Costul transportului este calculat automat în coș, înainte de finalizarea comenzii. [techstore_prag_livrare]
+
+## Termene de livrare
+
+- Produse „În stoc” (depozitul nostru): de regulă 24–48 de ore lucrătoare de la confirmarea comenzii.
+- Produse „Stoc furnizor”: de regulă 2–5 zile lucrătoare, în funcție de partener.
+- Termenul exact este afișat pe pagina fiecărui produs. Dacă o comandă conține produse cu termene diferite, vă contactăm pentru a stabili dacă doriți livrare împreună sau separată.
+
+Comenzile plasate în weekend sau în zilele libere legale se procesează în prima zi lucrătoare.
+
+## La primirea coletului
+
+Verificați coletul în prezența curierului. Dacă ambalajul este deteriorat, cereți întocmirea unui proces-verbal de constatare și anunțați-ne în aceeași zi, cu poze, ca să putem rezolva rapid.
+
+## Metode de plată
+
+- Card bancar online (Visa, Mastercard), prin procesator securizat. Nu vedem și nu stocăm datele cardului.
+- Ramburs, la curier (numerar sau card, dacă oferă curierul).
+- Ordin de plată (transfer bancar), pe baza facturii proforma, util pentru firme.
+- Plata în rate, dacă opțiunea este afișată la finalizarea comenzii.
+
+## Factura
+
+Factura se emite electronic (inclusiv prin sistemul național e-Factura, unde este obligatoriu) și se trimite pe email. O găsiți și în contul de client.
+
+Program: [techstore_firma camp="hours"]. Întrebări: [techstore_firma camp="phone"], [techstore_firma camp="email"].
+TXT
+	);
+
+	$pages['garantie'] = array(
+		'Garanție',
+		<<<'TXT'
+Toate produsele vândute sunt noi și sunt însoțite de factură, care ține loc și de certificat de garanție, dacă producătorul nu oferă un certificat separat.
+
+## Garanția legală de conformitate (persoane fizice)
+
+Conform OUG nr. 140/2021, răspundem pentru orice lipsă de conformitate care apare în termen de 2 ani de la livrarea produsului. Dacă produsul nu este conform, aveți dreptul ca el să fie adus în conformitate (prin reparare sau înlocuire), gratuit, într-o perioadă rezonabilă de cel mult 15 zile calendaristice de la momentul în care ne-ați informat, cu excepția cazurilor justificate (de exemplu un service autorizat al producătorului). În anumite situații prevăzute de lege, puteți cere reducerea prețului sau încetarea contractului.
+
+## Garanția pentru firme (persoane juridice)
+
+Produsele cumpărate de persoane juridice beneficiază de garanția comercială oferită de producător sau distribuitor, de regulă 12 luni, dacă nu este specificat altfel pe pagina produsului sau pe factură.
+
+## Cum trimiteți un produs în garanție
+
+- Scrieți-ne la [techstore_firma camp="email"] cu numărul comenzii, produsul și o descriere a problemei (poze sau video, dacă se poate).
+- Vă trimitem instrucțiunile de expediere. Pentru produsele în garanție, transportul este gratuit pentru persoanele fizice.
+- Produsul este verificat de noi sau de service-ul autorizat. Vă ținem la curent cu statusul și vă anunțăm rezultatul.
+
+## Ce nu acoperă garanția
+
+- Defectele produse prin utilizare necorespunzătoare, șocuri mecanice, lichide, supratensiuni sau montaj greșit.
+- Intervențiile neautorizate, modificările (de exemplu firmware neoficial sau overclock extrem, acolo unde producătorul exclude acest lucru) și sigiliile de garanție deteriorate.
+- Uzura normală a consumabilelor.
+- Datele stocate pe produs. Faceți copii de siguranță înainte de a trimite un produs în service.
+
+Produsele „Stoc furnizor” au aceeași garanție. Ne ocupăm noi de relația cu distribuitorul, iar dumneavoastră aveți un singur punct de contact.
+TXT
+	);
+
+	$pages['politica-de-cookies'] = array(
+		'Politica de cookies',
+		<<<'TXT'
+Această pagină explică ce sunt cookie-urile, cum le folosim pe [techstore_firma camp="site"] și cum le puteți controla.
+
+## Ce sunt cookie-urile
+
+Cookie-urile sunt fișiere text mici, salvate de browser pe dispozitivul dumneavoastră. Ele ajută site-ul să funcționeze (de exemplu să rețină produsele din coș) și, cu acordul dumneavoastră, ne ajută să înțelegem cum este folosit site-ul.
+
+## Ce tipuri folosim
+
+- Strict necesare: coșul de cumpărături, autentificarea, securitatea, preferința pentru cookie-uri. Nu pot fi dezactivate, pentru că site-ul nu ar funcționa fără ele.
+- Preferințe: rețin alegeri precum produsele comparate sau lista de dorințe.
+- Statistici: ne arată, anonim sau agregat, ce pagini sunt vizitate (de exemplu Google Analytics). Doar cu acordul dumneavoastră.
+- Marketing: permit afișarea de reclame relevante (de exemplu Google Ads, Meta). Doar cu acordul dumneavoastră.
+
+## Lista cookie-urilor
+
+[techstore_cookie_list]
+
+## Cum vă controlați acordul
+
+La prima vizită vă cerem acordul prin bannerul de cookie-uri. Vă puteți schimba oricând opțiunea din butonul de setări cookie-uri afișat pe site. Puteți șterge sau bloca cookie-urile și din setările browserului, însă unele funcții (de exemplu coșul) pot să nu mai funcționeze.
+
+## Contact
+
+Pentru întrebări despre cookie-uri și datele personale: [techstore_firma camp="email"]. Detalii despre prelucrarea datelor găsiți în [techstore_link slug="politica-de-confidentialitate" text="Politica de confidențialitate"].
+
+Ultima actualizare: [techstore_data].
+TXT
+	);
+
+	$pages['despre-noi'] = array(
+		'Despre noi',
+		<<<'TXT'
+Suntem o echipă pasionată de hardware, cu experiență în service și în configurarea de sisteme pentru gaming, birou și workstation.
+
+## Ce facem
+
+- Vindem componente PC, periferice și sisteme gata configurate.
+- Verificăm gratuit compatibilitatea componentelor înainte de livrare.
+- Asamblăm și testăm sisteme la cerere.
+- Oferim consultanță tehnică înainte și după cumpărare.
+
+## De ce să cumpărați de la noi
+
+Produse noi, cu factură și garanție. Termene de livrare afișate clar pentru fiecare produs. Un singur punct de contact pentru garanție, chiar și pentru produsele livrate de partenerii noștri. Și oameni care se pricep, la telefon: [techstore_firma camp="phone"].
+
+[techstore_firma camp="name"] · CUI [techstore_firma camp="cui"] · [techstore_firma camp="address"]
+TXT
+	);
+
+	return $pages;
+}
+
+/**
+ * Transformă formatul simplu în blocuri Gutenberg.
+ *
+ * @param string $text Textul.
+ * @return string Markup de blocuri.
+ */
+function techstore_legal_to_blocks( $text ) {
+	$out    = array( '<!-- wp:paragraph {"className":"ts-legal-note"} --><p class="ts-legal-note">Text de început generat de tema Tech Store. Verificați-l cu un jurist și adaptați-l la modul real de lucru al firmei. <span hidden>' . TECHSTORE_LEGAL_MARKER . '</span></p><!-- /wp:paragraph -->' );
+	$chunks = preg_split( "/\n\s*\n/", trim( $text ) );
+
+	foreach ( $chunks as $chunk ) {
+		$chunk = trim( $chunk );
+		if ( str_starts_with( $chunk, '## ' ) ) {
+			$out[] = '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html( substr( $chunk, 3 ) ) . '</h2><!-- /wp:heading -->';
+		} elseif ( str_starts_with( $chunk, '- ' ) ) {
+			$items = array();
+			foreach ( preg_split( "/\n/", $chunk ) as $line ) {
+				$line    = trim( preg_replace( '/^- /', '', $line ) );
+				$items[] = '<!-- wp:list-item --><li>' . techstore_legal_inline( $line ) . '</li><!-- /wp:list-item -->';
+			}
+			$out[] = '<!-- wp:list --><ul class="wp-block-list">' . implode( '', $items ) . '</ul><!-- /wp:list -->';
+		} elseif ( preg_match( '/^\[techstore_cookie_list\]$/', $chunk ) ) {
+			$out[] = '<!-- wp:shortcode -->' . $chunk . '<!-- /wp:shortcode -->';
+		} else {
+			$out[] = '<!-- wp:paragraph --><p>' . techstore_legal_inline( preg_replace( '/\s*\n\s*/', ' ', $chunk ) ) . '</p><!-- /wp:paragraph -->';
+		}
+	}
+	return implode( "\n\n", $out );
+}
+
+/**
+ * Text dintr-un paragraf: escapat, cu link-uri automate pentru adrese web;
+ * shortcode-urile rămân neatinse.
+ *
+ * @param string $text Text.
+ * @return string
+ */
+function techstore_legal_inline( $text ) {
+	$parts = preg_split( '/(\[[^\]]+\])/', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+	$html  = '';
+	foreach ( $parts as $part ) {
+		if ( preg_match( '/^\[techstore_[a-z_]+/', $part ) ) {
+			$html .= $part;
+			continue;
+		}
+		$escaped = esc_html( $part );
+		$html   .= preg_replace_callback(
+			'#\b(https?://[^\s,]+?|www\.[a-z0-9.-]+\.[a-z]{2,})(?=[\s,]|\.?$|\.\s)#i',
+			function ( $m ) {
+				$url = str_starts_with( $m[1], 'http' ) ? $m[1] : 'https://' . $m[1];
+				return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . $m[1] . '</a>';
+			},
+			$escaped
+		);
+	}
+	return $html;
+}
+
+/* -------------------------------------------------------------------------
+ * Shortcode-uri folosite în paginile legale (și oriunde altundeva)
+ * ---------------------------------------------------------------------- */
+
+add_shortcode( 'techstore_firma', 'techstore_shortcode_company' );
+/**
+ * [techstore_firma camp="name|cui|reg|address|return_address|hours|phone|email|site"]
+ *
+ * @param array $atts Atribute.
+ * @return string
+ */
+function techstore_shortcode_company( $atts ) {
+	$atts  = shortcode_atts( array( 'camp' => 'name' ), $atts );
+	$field = sanitize_key( $atts['camp'] );
+
+	$labels = array(
+		'name'           => __( 'denumirea firmei', 'techstore' ),
+		'cui'            => __( 'CUI', 'techstore' ),
+		'reg'            => __( 'nr. Reg. Com.', 'techstore' ),
+		'address'        => __( 'sediul social', 'techstore' ),
+		'return_address' => __( 'adresa pentru retururi', 'techstore' ),
+		'hours'          => __( 'programul', 'techstore' ),
+		'phone'          => __( 'telefonul', 'techstore' ),
+		'email'          => __( 'emailul', 'techstore' ),
+	);
+
+	switch ( $field ) {
+		case 'site':
+			return esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) );
+		case 'phone':
+			$value = (string) techstore_opt( 'phone' );
+			return $value ? '<a href="' . esc_url( techstore_tel_url( $value ) ) . '">' . esc_html( $value ) . '</a>' : techstore_missing( $labels['phone'], 'general' );
+		case 'email':
+			$value = (string) techstore_opt( 'email' );
+			return $value ? '<a href="' . esc_url( 'mailto:' . $value ) . '">' . esc_html( $value ) . '</a>' : techstore_missing( $labels['email'], 'general' );
+		case 'return_address':
+			$value = (string) techstore_opt( 'company_return_addr' );
+			$value = $value ? $value : (string) techstore_opt( 'company_address' );
+			break;
+		default:
+			$map   = array( 'name' => 'company_name', 'cui' => 'company_cui', 'reg' => 'company_reg', 'address' => 'company_address', 'hours' => 'company_hours' );
+			$value = isset( $map[ $field ] ) ? (string) techstore_opt( $map[ $field ] ) : '';
+	}
+	return '' !== $value ? esc_html( $value ) : techstore_missing( $labels[ $field ] ?? $field, 'company' );
+}
+
+/**
+ * Text vizibil pentru o dată care lipsește (ca să nu treacă neobservată).
+ *
+ * @param string $label Ce lipsește.
+ * @param string $tab   Tabul din setări unde se completează.
+ * @return string
+ */
+function techstore_missing( $label, $tab ) {
+	/* translators: %s: ce lipsește */
+	$text = sprintf( __( '[completați %s]', 'techstore' ), $label );
+	if ( current_user_can( 'manage_options' ) ) {
+		return '<a class="ts-missing" href="' . esc_url( admin_url( 'admin.php?page=techstore&tab=' . $tab ) ) . '">' . esc_html( $text ) . '</a>';
+	}
+	return '<span class="ts-missing">' . esc_html( $text ) . '</span>';
+}
+
+add_shortcode( 'techstore_link', 'techstore_shortcode_link' );
+/**
+ * [techstore_link slug="politica-de-retur" text="Politica de retur"] – link către o pagină după slug.
+ *
+ * @param array $atts Atribute.
+ * @return string
+ */
+function techstore_shortcode_link( $atts ) {
+	$atts = shortcode_atts( array( 'slug' => '', 'text' => '' ), $atts );
+	$page = get_page_by_path( sanitize_title( $atts['slug'] ) );
+	$text = $atts['text'] ? $atts['text'] : ( $page ? get_the_title( $page ) : $atts['slug'] );
+	if ( ! $page || 'publish' !== $page->post_status ) {
+		return esc_html( $text );
+	}
+	return '<a href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( $text ) . '</a>';
+}
+
+add_shortcode( 'techstore_data', 'techstore_shortcode_date' );
+/**
+ * [techstore_data] – data ultimei modificări a paginii curente.
+ *
+ * @return string
+ */
+function techstore_shortcode_date() {
+	return esc_html( get_the_modified_date( 'j F Y' ) );
+}
+
+add_shortcode( 'techstore_prag_livrare', 'techstore_shortcode_free_shipping' );
+/**
+ * [techstore_prag_livrare] – propoziție cu pragul de livrare gratuită, dacă e setat.
+ *
+ * @return string
+ */
+function techstore_shortcode_free_shipping() {
+	$min = (float) techstore_opt( 'free_shipping_min' );
+	if ( $min <= 0 || ! function_exists( 'wc_price' ) ) {
+		return '';
+	}
+	/* translators: %s: suma */
+	return sprintf( esc_html__( 'Pentru comenzile de peste %s, livrarea este gratuită.', 'techstore' ), wp_kses_post( wc_price( $min ) ) );
+}
+
+add_shortcode( 'techstore_cookie_list', 'techstore_shortcode_cookie_list' );
+/**
+ * [techstore_cookie_list] – lista generată de Complianz, dacă e activ; altfel un text general.
+ *
+ * @return string
+ */
+function techstore_shortcode_cookie_list() {
+	if ( shortcode_exists( 'cmplz-cookies' ) ) {
+		return do_shortcode( '[cmplz-cookies]' );
+	}
+	if ( shortcode_exists( 'cmplz-document' ) ) {
+		return do_shortcode( '[cmplz-document type="cookie-statement" region="eu"]' );
+	}
+	return '<p>' . esc_html__( 'Lista detaliată a cookie-urilor (nume, scop, durată) este afișată în bannerul de cookie-uri, la „Preferințe”.', 'techstore' ) . '</p>';
+}

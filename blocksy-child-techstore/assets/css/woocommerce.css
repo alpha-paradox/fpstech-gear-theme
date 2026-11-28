@@ -1,0 +1,1312 @@
+/* ==========================================================================
+   Tech Store – WooCommerce
+   ========================================================================== */
+
+/* ---- Carduri de produs -------------------------------------------------- */
+
+.woocommerce ul.products,
+ul.products {
+	gap: 16px;
+}
+
+ul.products li.product {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	padding: 12px 12px 16px;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius);
+	transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+ul.products li.product:hover {
+	border-color: color-mix(in srgb, var(--ts-accent) 50%, transparent);
+	transform: translateY(-3px);
+	box-shadow: var(--ts-shadow-hover);
+}
+
+/* Imaginea stă într-o zonă deschisă, ca pozele pe fundal alb să nu „sară” din tema închisă */
+ul.products li.product figure,
+ul.products li.product .ct-media-container,
+ul.products li.product a > img.attachment-woocommerce_thumbnail {
+	margin: 0;
+	background: var(--ts-image-well);
+	border-radius: calc(var(--ts-radius) - 8px);
+	overflow: hidden;
+}
+
+ul.products li.product img {
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;
+	padding: 10%;
+	mix-blend-mode: multiply;
+	transition: transform 0.35s ease;
+}
+
+ul.products li.product:hover img {
+	transform: scale(1.04);
+}
+
+ul.products li.product .woocommerce-loop-product__title,
+ul.products li.product h2 {
+	margin: 14px 4px 8px;
+	font-size: 15.5px;
+	font-weight: 650;
+	line-height: 1.4;
+	letter-spacing: -0.005em;
+	color: var(--ts-text);
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+ul.products li.product .woocommerce-loop-product__title a,
+ul.products li.product h2 a {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Specificații cheie pe card (ex. AM5 · DDR5 · 16 nuclee) */
+.ts-card-specs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 4px 10px;
+	padding: 0;
+	list-style: none;
+}
+
+.ts-card-specs li {
+	padding: 3px 9px;
+	background: var(--ts-surface-3);
+	border: 1px solid var(--ts-line);
+	border-radius: 6px;
+	color: var(--ts-text-2);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+ul.products li.product .price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 10px;
+	margin: auto 4px 12px;
+	color: var(--ts-text);
+	font-size: 20px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.price del {
+	order: 2;
+	color: var(--ts-muted);
+	font-size: 0.7em;
+	font-weight: 500;
+	opacity: 1;
+}
+
+.price ins {
+	text-decoration: none;
+	color: var(--ts-text);
+}
+
+ul.products li.product .button,
+ul.products li.product .add_to_cart_button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: calc(100% - 8px);
+	margin: 0 4px;
+	min-height: 44px;
+	text-decoration: none;
+	border-radius: var(--ts-radius-sm);
+	background: var(--ts-accent-solid);
+	color: #fff;
+	font-weight: 700;
+}
+
+ul.products li.product .button:hover {
+	background: var(--ts-accent-hover);
+	color: #fff;
+}
+
+/*
+ * „View cart” apare după adăugarea în coș. Blocksy îl stilizează ca buton albastru;
+ * îl facem buton secundar (contur), lizibil pe ambele scheme.
+ */
+ul.products li.product .added_to_cart,
+a.added_to_cart.wc-forward {
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: calc(100% - 8px);
+	min-height: 42px;
+	margin: 8px 4px 0 !important;
+	padding: 0 16px !important;
+	background: var(--ts-surface) !important;
+	color: var(--ts-accent-solid) !important;
+	border: 1.5px solid var(--ts-accent-solid) !important;
+	border-radius: var(--ts-radius-sm) !important;
+	font-size: 14.5px !important;
+	font-weight: 700 !important;
+	text-decoration: none !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+ul.products li.product .added_to_cart::after,
+a.added_to_cart.wc-forward::after {
+	content: "→";
+	font-weight: 700;
+}
+
+ul.products li.product .added_to_cart:hover,
+a.added_to_cart.wc-forward:hover {
+	background: var(--ts-accent-solid) !important;
+	color: #fff !important;
+}
+
+.ts-scheme-dark ul.products li.product .added_to_cart,
+.ts-scheme-dark a.added_to_cart.wc-forward {
+	color: var(--ts-accent-bright) !important;
+	border-color: var(--ts-accent-bright) !important;
+}
+
+.ts-scheme-dark ul.products li.product .added_to_cart:hover,
+.ts-scheme-dark a.added_to_cart.wc-forward:hover {
+	background: var(--ts-accent-solid) !important;
+	border-color: var(--ts-accent-solid) !important;
+	color: #fff !important;
+}
+
+/* „View cart” din notificări (pagina de produs) și din mini-coș: buton secundar clar */
+.woocommerce-message .button.wc-forward,
+.woocommerce-message a.wc-forward,
+.woocommerce-mini-cart__buttons .button.wc-forward:not(.checkout),
+.wc-block-components-notice-banner a.wc-forward {
+	background: var(--ts-surface) !important;
+	color: var(--ts-accent-solid) !important;
+	border: 1.5px solid var(--ts-accent-solid) !important;
+	border-radius: var(--ts-radius-sm) !important;
+	font-weight: 700 !important;
+	text-decoration: none !important;
+}
+
+.woocommerce-message .button.wc-forward:hover,
+.woocommerce-mini-cart__buttons .button.wc-forward:not(.checkout):hover {
+	background: var(--ts-accent-solid) !important;
+	color: #fff !important;
+}
+
+.woocommerce-mini-cart__buttons .button.checkout {
+	background: var(--ts-accent-solid) !important;
+	color: #fff !important;
+	border: 1.5px solid var(--ts-accent-solid) !important;
+}
+
+/* Badge reducere */
+.onsale,
+.ts-sale {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	z-index: 2;
+	min-width: 0;
+	min-height: 0;
+	padding: 4px 10px;
+	background: var(--ts-sale);
+	color: #fff;
+	border-radius: 8px;
+	font-size: 13px;
+	font-weight: 800;
+	line-height: 1.4;
+}
+
+/* ---- Badge stoc ---------------------------------------------------------- */
+
+.ts-stock {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px 10px;
+	margin: 0 0 18px;
+	font-size: 14.5px;
+	font-weight: 650;
+}
+
+.ts-stock--compact {
+	margin: 0 4px 12px;
+	font-size: 13px;
+}
+
+.ts-stock__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: currentColor;
+	box-shadow: 0 0 10px currentColor;
+}
+
+.ts-stock__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.ts-stock--own { color: var(--ts-green); }
+.ts-stock--supplier { color: var(--ts-accent-bright); }
+.ts-stock--backorder { color: var(--ts-amber); }
+.ts-stock--out { color: var(--ts-red); }
+
+.ts-stock__delivery {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 4px 10px;
+	background: var(--ts-surface-2);
+	border: 1px solid var(--ts-line);
+	border-radius: 999px;
+	color: var(--ts-text-2);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.ts-stock__delivery .ts-icon {
+	width: 16px;
+	height: 16px;
+	color: var(--ts-accent-bright);
+}
+
+/* ---- Pagina de categorie ------------------------------------------------- */
+
+.woocommerce-products-header__title,
+.ct-products-header .page-title,
+.page-title {
+	font-size: clamp(30px, 4vw, 44px);
+	letter-spacing: -0.035em;
+}
+
+/*
+ * Antet compact pe magazin și categorii: Blocksy rezervă 250px pentru titlu
+ * (min-height + padding), ceea ce împinge produsele sub prima fereastră.
+ */
+.woocommerce-shop .hero-section .entry-header,
+.tax-product_cat .hero-section .entry-header,
+.tax-product_tag .hero-section .entry-header {
+	min-height: 0;
+	padding-block: 34px 6px;
+}
+
+.woocommerce-shop .hero-section + .ct-container,
+.tax-product_cat .hero-section + .ct-container,
+.tax-product_tag .hero-section + .ct-container {
+	padding-top: 12px;
+}
+
+/* Imaginea de rezervă (produs fără poză): fără efectele aplicate pozelor reale */
+img.ts-placeholder {
+	padding: 0 !important;
+	mix-blend-mode: normal !important;
+	object-fit: cover !important;
+}
+
+ul.products li.product:hover img.ts-placeholder {
+	transform: none;
+}
+
+.woocommerce-result-count {
+	color: var(--ts-muted);
+	font-size: 14px;
+}
+
+.woocommerce-ordering select {
+	min-height: 44px;
+	border-radius: var(--ts-radius-sm);
+}
+
+/* Filtre în sidebar / off-canvas */
+.ct-sidebar .ct-widget,
+.ct-sidebar .widget,
+.ct-filter-widget,
+#woo-filters-panel .ct-widget {
+	padding: 18px 20px;
+	margin-bottom: 14px;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius-sm);
+}
+
+.ct-sidebar .widget-title,
+.ct-sidebar .ct-widget .widget-title {
+	margin-bottom: 12px;
+	color: var(--ts-text);
+	font-size: 14px;
+	font-weight: 800;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.woocommerce-pagination ul.page-numbers,
+nav.ct-pagination {
+	gap: 6px;
+}
+
+.woocommerce-pagination .page-numbers a,
+.woocommerce-pagination .page-numbers span,
+.ct-pagination .page-numbers {
+	min-width: 42px;
+	height: 42px;
+	border-radius: 10px;
+	border: 1px solid var(--ts-line);
+	background: var(--ts-surface);
+}
+
+.woocommerce-pagination .page-numbers .current,
+.ct-pagination .page-numbers.current {
+	background: var(--ts-accent-solid);
+	border-color: var(--ts-accent-solid);
+	color: #fff;
+}
+
+/* ---- Pagina de produs ---------------------------------------------------- */
+
+.single-product div.product .woocommerce-product-gallery,
+.single-product div.product .ct-product-gallery-container,
+.single-product div.product .flexy-container {
+	background: var(--ts-image-well);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius);
+	overflow: hidden;
+}
+
+.single-product div.product .woocommerce-product-gallery img {
+	mix-blend-mode: multiply;
+}
+
+.single-product div.product .product_title {
+	margin-bottom: 12px;
+	font-size: clamp(26px, 3vw, 36px);
+	line-height: 1.15;
+	letter-spacing: -0.03em;
+}
+
+.single-product div.product .summary > .price,
+.single-product div.product .entry-summary .price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 14px;
+	margin: 6px 0 14px;
+	color: var(--ts-text);
+	font-size: clamp(28px, 3vw, 36px);
+	font-weight: 800;
+	letter-spacing: -0.03em;
+}
+
+.single-product div.product .woocommerce-product-details__short-description {
+	color: var(--ts-text-2);
+	font-size: 15.5px;
+}
+
+.single-product div.product .woocommerce-product-details__short-description ul {
+	padding-left: 18px;
+}
+
+.single-product div.product form.cart {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-bottom: 18px;
+}
+
+/* Blocksy pune cantitatea și butonul într-un container propriu: pe același rând */
+.single-product div.product form.cart .ct-cart-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 10px;
+	width: 100%;
+}
+
+.single-product div.product form.cart .ct-cart-actions .quantity {
+	flex: none;
+	margin: 0;
+}
+
+.single-product div.product form.cart .ct-cart-actions .single_add_to_cart_button {
+	flex: 1 1 220px;
+	width: auto;
+	margin: 0;
+}
+
+.single-product div.product form.cart .quantity input.qty,
+.single-product div.product form.cart .quantity {
+	min-height: 54px;
+	border-radius: var(--ts-radius-sm);
+}
+
+.single-product div.product form.cart .single_add_to_cart_button {
+	flex: 1 1 220px;
+	min-height: 54px;
+	border-radius: var(--ts-radius-sm);
+	background: var(--ts-accent-solid);
+	color: #fff;
+	font-size: 16.5px;
+	font-weight: 800;
+	box-shadow: var(--ts-glow);
+}
+
+.single-product div.product form.cart .single_add_to_cart_button:hover {
+	background: var(--ts-accent-hover);
+}
+
+/* Caseta de încredere */
+.ts-trust {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1px;
+	margin: 6px 0 22px;
+	padding: 0;
+	list-style: none;
+	background: var(--ts-line);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius-sm);
+	overflow: hidden;
+}
+
+.ts-trust li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px;
+	background: var(--ts-surface);
+	color: var(--ts-text-2);
+	font-size: 13.5px;
+	line-height: 1.4;
+}
+
+.ts-trust .ts-icon {
+	width: 22px;
+	height: 22px;
+	color: var(--ts-accent-bright);
+}
+
+@media (max-width: 480px) {
+	.ts-trust { grid-template-columns: 1fr; }
+}
+
+/* Taburi */
+.woocommerce-tabs ul.tabs {
+	display: flex;
+	gap: 6px;
+	padding: 0;
+	border-bottom: 1px solid var(--ts-line);
+}
+
+@media (max-width: 768px) {
+	.woocommerce-tabs ul.tabs {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+	.woocommerce-tabs ul.tabs::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.woocommerce-tabs ul.tabs li {
+	flex: none;
+}
+
+.woocommerce-tabs ul.tabs li a {
+	display: block;
+	white-space: nowrap;
+	padding: 14px 18px;
+	color: var(--ts-muted);
+	font-weight: 700;
+}
+
+.woocommerce-tabs ul.tabs li.active a {
+	color: var(--ts-strong);
+	box-shadow: inset 0 -2px 0 var(--ts-accent);
+}
+
+/* Tabelul de specificații */
+table.woocommerce-product-attributes,
+.woocommerce-product-attributes {
+	width: 100%;
+	/* Panoul taburilor Blocksy e pe toată lățimea ecranului: aliniem tabelul cu titlurile taburilor */
+	max-width: min(calc(var(--theme-normal-container-max-width, 1290px) - 60px), calc(100vw - 48px)) !important;
+	margin-inline: auto !important;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius-sm);
+	overflow: hidden;
+	font-size: 15px;
+}
+
+.woocommerce-product-attributes th,
+.woocommerce-product-attributes td {
+	padding: 13px 18px;
+	border: 0;
+	border-bottom: 1px solid var(--ts-line);
+	text-align: left;
+	vertical-align: top;
+}
+
+.woocommerce-product-attributes tr:last-child th,
+.woocommerce-product-attributes tr:last-child td {
+	border-bottom: 0;
+}
+
+.woocommerce-product-attributes th {
+	width: 38%;
+	background: var(--ts-surface-2);
+	color: var(--ts-muted);
+	font-weight: 600;
+}
+
+.woocommerce-product-attributes td {
+	background: var(--ts-surface);
+	color: var(--ts-text);
+	font-weight: 600;
+}
+
+.woocommerce-product-attributes td p {
+	margin: 0;
+}
+
+/* Bară fixă pe mobil */
+.ts-sticky-atc {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 95;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+	background: var(--ts-overlay);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-top: 1px solid var(--ts-line-strong);
+	transform: translateY(110%);
+	transition: transform 0.25s ease;
+}
+
+.ts-sticky-atc.is-visible {
+	transform: translateY(0);
+}
+
+.ts-sticky-atc[hidden] {
+	display: none;
+}
+
+.ts-sticky-atc__info {
+	min-width: 0;
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.ts-sticky-atc__title {
+	color: var(--ts-text-2);
+	font-size: 13px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ts-sticky-atc__price {
+	color: var(--ts-strong);
+	font-size: 17px;
+	font-weight: 800;
+}
+
+.ts-sticky-atc__price del {
+	display: none;
+}
+
+.ts-sticky-atc .ts-btn {
+	min-height: 46px;
+	padding: 0 18px;
+	white-space: nowrap;
+}
+
+@media (min-width: 769px) {
+	.ts-sticky-atc { display: none !important; }
+}
+
+/* Pe mobil bara temei înlocuiește bara „Floating bar” Blocksy (altfel apar două bare, sus și jos) */
+@media (max-width: 768px) {
+	body.ts-has-sticky-atc .ct-floating-bar {
+		display: none !important;
+	}
+}
+
+/* ---- Coș, checkout, cont ------------------------------------------------- */
+
+.woocommerce-cart-form,
+.cart-collaterals .cart_totals,
+.woocommerce .cart_totals,
+#customer_details,
+.woocommerce-MyAccount-navigation,
+.woocommerce-MyAccount-content {
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius);
+	padding: clamp(16px, 2.5vw, 28px);
+}
+
+.woocommerce table.shop_table {
+	border-color: var(--ts-line);
+	border-radius: var(--ts-radius-sm);
+}
+
+.woocommerce table.shop_table th,
+.woocommerce table.shop_table td {
+	border-color: var(--ts-line);
+}
+
+.woocommerce table.shop_table .product-thumbnail img {
+	background: var(--ts-image-well);
+	border-radius: 10px;
+	padding: 4px;
+}
+
+#place_order,
+.checkout-button,
+.wc-proceed-to-checkout .button {
+	min-height: 56px;
+	border-radius: var(--ts-radius-sm);
+	background: var(--ts-accent-solid);
+	color: #fff;
+	font-size: 17px;
+	font-weight: 800;
+	box-shadow: var(--ts-glow);
+}
+
+.woocommerce-message,
+.woocommerce-info,
+.woocommerce-error,
+.wc-block-components-notice-banner {
+	background: var(--ts-surface-2);
+	border: 1px solid var(--ts-line-strong);
+	border-left: 3px solid var(--ts-accent);
+	border-radius: var(--ts-radius-sm);
+	color: var(--ts-text);
+}
+
+.woocommerce-error {
+	border-left-color: var(--ts-red);
+}
+
+/* Progres livrare gratuită */
+.ts-freeship {
+	margin: 0 0 18px;
+	padding: 14px 16px;
+	background: var(--ts-surface-2);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius-sm);
+}
+
+.ts-freeship p {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin: 0 0 10px;
+	color: var(--ts-text-2);
+	font-size: 14px;
+}
+
+.ts-freeship p .ts-icon {
+	width: 20px;
+	height: 20px;
+	color: var(--ts-accent-bright);
+}
+
+.ts-freeship p .amount {
+	color: var(--ts-strong);
+	font-weight: 800;
+}
+
+.ts-freeship__bar {
+	height: 6px;
+	background: var(--ts-surface-3);
+	border-radius: 999px;
+	overflow: hidden;
+}
+
+.ts-freeship__bar span {
+	display: block;
+	height: 100%;
+	background: linear-gradient(90deg, var(--ts-accent-solid), var(--ts-accent-bright));
+	border-radius: inherit;
+	transition: width 0.4s ease;
+}
+
+.ts-freeship.is-done .ts-freeship__bar span {
+	background: var(--ts-green);
+}
+
+.ts-freeship.is-done p .ts-icon {
+	color: var(--ts-green);
+}
+
+/* Breadcrumbs */
+.ct-breadcrumbs,
+.woocommerce-breadcrumb {
+	color: var(--ts-muted);
+	font-size: 13.5px;
+}
+
+.ct-breadcrumbs a,
+.woocommerce-breadcrumb a {
+	color: var(--ts-text-2);
+}
+
+/* ---- Monedă: text după preț și a doua monedă --------------------------- */
+
+.price .ts-price-suffix,
+.price .woocommerce-price-suffix {
+	color: var(--ts-muted);
+	font-size: 0.5em;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.price .ts-price-alt {
+	order: 3;
+	flex-basis: 100%;
+	color: var(--ts-muted);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.single-product div.product .summary .price .ts-price-alt {
+	font-size: 15px;
+}
+
+/* Blocksy dă casetei de totaluri un chenar de 2px: îl aliniem cu restul cardurilor */
+.woocommerce .cart_totals {
+	border: 1px solid var(--ts-line) !important;
+	border-radius: var(--ts-radius) !important;
+}
+
+/* Blocul „Trending now” (extensie Blocksy) */
+.ct-trending-block {
+	background: var(--ts-surface) !important;
+	border-top: 1px solid var(--ts-line);
+}
+
+/* Checkout: Blocksy desenează chenarul pe .ct-order-review; un singur card, acolo */
+.ct-order-review {
+	padding: clamp(16px, 2.5vw, 28px) !important;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line) !important;
+	border-radius: var(--ts-radius) !important;
+}
+
+.ct-order-review #order_review,
+.ct-order-review .woocommerce-checkout-review-order {
+	padding: 0;
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+}
+
+/* ---- Fereastra „Product successfully added to your cart” (Blocksy Pro) ---- */
+
+#ct-added-to-cart-popup .ct-popup-inner > article {
+	background: var(--ts-surface);
+	border-radius: var(--ts-radius);
+}
+
+#ct-added-to-cart-popup .ct-added-to-cart-product .ct-media-container {
+	background: var(--ts-image-well);
+	border-radius: var(--ts-radius-sm);
+}
+
+#ct-added-to-cart-popup .ct-added-to-cart-popup-cart {
+	background: var(--ts-accent-solid) !important;
+	border-color: var(--ts-accent-solid) !important;
+	color: #fff !important;
+}
+
+#ct-added-to-cart-popup .ct-added-to-cart-popup-continue {
+	background: var(--ts-surface) !important;
+	border: 1.5px solid var(--ts-accent-solid) !important;
+	color: var(--ts-accent-solid) !important;
+}
+
+/* Pe mobil: imagine mică în stânga, butoanele vizibile fără derulare */
+@media (max-width: 768px) {
+	#ct-added-to-cart-popup .ct-popup-inner {
+		max-height: calc(100dvh - 24px) !important;
+	}
+
+	#ct-added-to-cart-popup .ct-added-to-cart-message {
+		padding-block: 14px !important;
+		font-size: 15px;
+		line-height: 1.4;
+	}
+
+	#ct-added-to-cart-popup .ct-popup-content {
+		padding-top: 16px !important;
+		padding-bottom: 16px !important;
+	}
+
+	#ct-added-to-cart-popup .ct-added-to-cart-product {
+		display: grid !important;
+		grid-template-columns: 76px minmax(0, 1fr);
+		gap: 14px;
+		align-items: start;
+	}
+
+	#ct-added-to-cart-popup .ct-added-to-cart-product .ct-media-container {
+		width: 76px !important;
+		height: 76px !important;
+		aspect-ratio: 1 / 1;
+	}
+
+	#ct-added-to-cart-popup .ct-added-to-cart-product .ct-media-container img {
+		width: 100% !important;
+		height: 100% !important;
+		object-fit: contain;
+	}
+
+	#ct-added-to-cart-popup .ct-added-to-cart-product .woocommerce-loop-product__title {
+		font-size: 15px !important;
+		line-height: 1.35;
+	}
+
+	#ct-added-to-cart-popup .ct-product-title-price {
+		display: flex !important;
+		flex-direction: column;
+		align-items: flex-start !important;
+		gap: 4px;
+	}
+
+	#ct-added-to-cart-popup .ct-product-title-price .woocommerce-loop-product__title {
+		width: 100% !important;
+		margin: 0 !important;
+	}
+
+	#ct-added-to-cart-popup .ct-product-title-price .price {
+		text-align: left !important;
+	}
+
+	#ct-added-to-cart-popup .ct-popup-actions {
+		display: grid !important;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px;
+		margin-top: 14px !important;
+	}
+
+	#ct-added-to-cart-popup .ct-popup-actions .ct-button,
+	#ct-added-to-cart-popup .ct-popup-actions .ct-button-ghost {
+		min-height: 48px !important;
+		padding-inline: 10px !important;
+		font-size: 14.5px;
+	}
+}
+
+/* ==========================================================================
+   Filtre automate
+   Toate filtrele stau sub un singur buton „Filtre”, care deschide un panou
+   lateral (pe desktop și pe mobil). Filtrele active apar ca etichete sub buton.
+   ========================================================================== */
+
+/* Butonul „Filter” al Blocksy (panou cu widget-uri), ascuns când filtrele temei sunt active */
+.ts-hide-blocksy-filter .ct-toggle-filter-panel {
+	display: none !important;
+}
+
+.ts-filters {
+	position: relative;
+	width: 100%;
+	margin: 0 0 22px;
+	flex-basis: 100%;
+}
+
+/* ---- Butonul „Filtre” ---- */
+.ts-filters__open {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 0 22px;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line-strong);
+	border-radius: 999px;
+	color: var(--ts-text);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: border-color 0.15s, background-color 0.15s;
+}
+
+.ts-filters__open:hover,
+.ts-filters__open[aria-expanded="true"] {
+	border-color: var(--ts-accent);
+}
+
+.ts-filters__open svg {
+	flex: none;
+	color: var(--ts-accent-solid);
+}
+
+.ts-scheme-dark .ts-filters__open svg {
+	color: var(--ts-accent-bright);
+}
+
+.ts-filters__badge {
+	display: inline-grid;
+	place-items: center;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 7px;
+	background: var(--ts-accent-solid);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 800;
+}
+
+/* Cât timp panoul e deschis, butoanele plutitoare nu trebuie să-l acopere */
+.ts-filters-open .ts-fabs,
+.ts-filters-open .ts-sticky-atc {
+	display: none !important;
+}
+
+/* ---- Panoul lateral ---- */
+.ts-filters__panel {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 100001;
+	display: flex;
+	flex-direction: column;
+	width: min(420px, 92vw);
+	background: var(--ts-bg);
+	border-left: 1px solid var(--ts-line-strong);
+	box-shadow: var(--ts-shadow);
+	visibility: hidden;
+	transform: translateX(105%);
+	transition: transform 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.ts-filters.is-open .ts-filters__panel {
+	visibility: visible;
+	transform: none;
+	transition: transform 0.25s ease, visibility 0s;
+}
+
+.ts-filters__backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	background: rgba(3, 6, 12, 0.5);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.25s;
+}
+
+.ts-filters.is-open .ts-filters__backdrop {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.ts-filters__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--ts-line);
+	color: var(--ts-text);
+	font-size: 18px;
+	font-weight: 800;
+}
+
+.ts-filters__close {
+	width: 40px;
+	height: 40px;
+	background: var(--ts-surface-2);
+	border: 1px solid var(--ts-line);
+	border-radius: 10px;
+	color: var(--ts-text);
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ts-filters__close:hover {
+	border-color: var(--ts-accent);
+}
+
+.ts-filters__groups {
+	flex: 1;
+	overflow-y: auto;
+	padding: 6px 14px;
+}
+
+/* Fiecare filtru e o secțiune care se deschide pe loc */
+.ts-fgroup {
+	border-bottom: 1px solid var(--ts-line);
+}
+
+.ts-fgroup > summary {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 54px;
+	padding: 0 6px;
+	color: var(--ts-text);
+	font-size: 15.5px;
+	font-weight: 650;
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+}
+
+.ts-fgroup > summary::-webkit-details-marker {
+	display: none;
+}
+
+.ts-fgroup > summary::after {
+	content: "";
+	width: 7px;
+	height: 7px;
+	margin-left: auto;
+	margin-right: 6px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: translateY(-2px) rotate(45deg);
+	opacity: 0.6;
+	transition: transform 0.15s;
+}
+
+.ts-fgroup[open] > summary::after {
+	transform: translateY(2px) rotate(225deg);
+}
+
+.ts-fgroup.is-active > summary {
+	color: var(--ts-accent-solid);
+}
+
+.ts-scheme-dark .ts-fgroup.is-active > summary {
+	color: var(--ts-accent-bright);
+}
+
+.ts-fgroup__n {
+	display: inline-grid;
+	place-items: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	background: var(--ts-accent-solid);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 11.5px;
+	font-weight: 800;
+}
+
+.ts-fgroup__panel {
+	padding: 0 0 12px;
+}
+
+.ts-fopts {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ts-fopt {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 9px 10px;
+	border-radius: var(--ts-radius-xs);
+	color: var(--ts-text) !important;
+	font-size: 14.5px;
+	text-decoration: none !important;
+	transition: background-color 0.12s;
+}
+
+.ts-fopt:hover {
+	background: var(--ts-surface-2);
+}
+
+.ts-fopt__box {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	border: 1.5px solid var(--ts-line-strong);
+	border-radius: 5px;
+	background: var(--ts-surface);
+}
+
+.ts-fopt.is-radio .ts-fopt__box {
+	border-radius: 50%;
+}
+
+.ts-fopt.is-on .ts-fopt__box {
+	background: var(--ts-accent-solid) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
+	border-color: var(--ts-accent-solid);
+}
+
+.ts-fopt.is-on {
+	font-weight: 650;
+}
+
+.ts-fopt__label {
+	flex: 1;
+}
+
+.ts-fopt__count {
+	color: var(--ts-muted);
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+/* Preț */
+.ts-fprice {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	padding: 0 6px 6px;
+}
+
+.ts-fprice label {
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	color: var(--ts-muted);
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+.ts-fprice input {
+	box-sizing: border-box;
+	min-width: 0;
+	width: 100%;
+	min-height: 40px;
+	padding: 0 10px;
+	background: var(--ts-surface-2);
+	border: 1px solid var(--ts-line-strong);
+	border-radius: var(--ts-radius-xs);
+	color: var(--ts-text);
+	font: inherit;
+	font-size: 14.5px;
+}
+
+.ts-fprice__go {
+	grid-column: 1 / -1;
+	min-height: 40px;
+	background: var(--ts-accent-solid);
+	border: 0;
+	border-radius: var(--ts-radius-xs);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+/* Subsolul panoului */
+.ts-filters__foot {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+	border-top: 1px solid var(--ts-line);
+}
+
+.ts-filters__clear {
+	color: var(--ts-muted) !important;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ts-filters__apply {
+	flex: 1;
+	min-height: 48px;
+	background: var(--ts-accent-solid);
+	border: 0;
+	border-radius: var(--ts-radius-sm);
+	color: #fff;
+	font: inherit;
+	font-weight: 750;
+	cursor: pointer;
+}
+
+.ts-filters__apply:hover {
+	background: var(--ts-accent-hover);
+}
+
+/* Filtre active: etichete sub buton */
+.ts-filters__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.ts-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 8px 6px 12px;
+	background: var(--ts-accent-soft);
+	border: 1px solid color-mix(in srgb, var(--ts-accent) 35%, transparent);
+	border-radius: 999px;
+	color: var(--ts-text) !important;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none !important;
+}
+
+.ts-chip span {
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--ts-surface);
+	color: var(--ts-muted);
+	font-size: 13px;
+	line-height: 1;
+}
+
+.ts-chip:hover span {
+	background: var(--ts-red);
+	color: #fff;
+}
+
+.ts-chip--clear {
+	background: transparent;
+	border-color: transparent;
+	color: var(--ts-muted) !important;
+	text-decoration: underline !important;
+	padding-left: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts-filters__panel,
+	.ts-filters__backdrop {
+		transition: none;
+	}
+}

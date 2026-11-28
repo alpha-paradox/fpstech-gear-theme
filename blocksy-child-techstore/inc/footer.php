@@ -1,0 +1,187 @@
+<?php
+/**
+ * Footer cu informații: contact, categorii, pagini legale, protecția consumatorului.
+ *
+ * Apare deasupra footer-ului Blocksy (bara cu copyright). Linkurile din coloana
+ * „Informații” vin din meniul cu locația „Tech Store – footer informații”
+ * (Aspect → Meniuri), creat automat de Configurarea inițială.
+ *
+ * @package techstore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'after_setup_theme', 'techstore_register_footer_menu', 30 );
+/**
+ * Locația de meniu pentru linkurile legale.
+ */
+function techstore_register_footer_menu() {
+	register_nav_menus(
+		array(
+			'techstore_footer' => __( 'Tech Store – footer informații', 'techstore' ),
+		)
+	);
+}
+
+/**
+ * Slug-urile paginilor legale, în ordinea din footer.
+ *
+ * @return string[]
+ */
+function techstore_footer_legal_slugs() {
+	return array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-de-cookies', 'politica-de-retur', 'livrare-si-plata', 'garantie', 'despre-noi', 'contact' );
+}
+
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		// Rândul de copyright Blocksy dublează copyright-ul din footer-ul temei.
+		if ( techstore_module_on( 'footer_info' ) && techstore_opt( 'hide_blocksy_copyright' ) ) {
+			$classes[] = 'ts-hide-blocksy-copyright';
+		}
+		return $classes;
+	}
+);
+
+add_action( 'blocksy:footer:before', 'techstore_render_footer_info' );
+add_action(
+	'wp_footer',
+	function () {
+		// Rezervă: dacă versiunea Blocksy nu are hook-ul de mai sus, afișăm footer-ul aici.
+		if ( ! did_action( 'blocksy:footer:before' ) ) {
+			techstore_render_footer_info();
+		}
+	},
+	1
+);
+
+/**
+ * Randează footer-ul cu informații.
+ */
+function techstore_render_footer_info() {
+	static $done = false;
+	if ( $done || ! techstore_module_on( 'footer_info' ) ) {
+		return;
+	}
+	$done = true;
+
+	$name  = (string) techstore_opt( 'company_name' );
+	$phone = (string) techstore_opt( 'phone' );
+	$email = (string) techstore_opt( 'email' );
+	$about = (string) techstore_opt( 'footer_about' );
+	?>
+	<section class="ts-footer" aria-label="<?php esc_attr_e( 'Informații magazin', 'techstore' ); ?>">
+		<div class="ts-footer__inner">
+			<div class="ts-footer__col ts-footer__brand">
+				<p class="ts-footer__name"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
+				<?php if ( $about ) : ?>
+					<p class="ts-footer__about"><?php echo esc_html( $about ); ?></p>
+				<?php endif; ?>
+				<ul class="ts-footer__contact">
+					<?php if ( $phone ) : ?>
+						<li><a href="<?php echo esc_url( techstore_tel_url( $phone ) ); ?>"><?php echo techstore_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $phone ); ?></a></li>
+					<?php endif; ?>
+					<?php if ( $email ) : ?>
+						<li><a href="<?php echo esc_url( 'mailto:' . $email ); ?>"><?php echo techstore_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $email ); ?></a></li>
+					<?php endif; ?>
+					<?php if ( techstore_opt( 'company_hours' ) ) : ?>
+						<li><?php echo techstore_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( (string) techstore_opt( 'company_hours' ) ); ?></li>
+					<?php endif; ?>
+				</ul>
+			</div>
+
+			<div class="ts-footer__col">
+				<p class="ts-footer__title"><?php esc_html_e( 'Magazin', 'techstore' ); ?></p>
+				<ul class="ts-footer__links">
+					<?php techstore_footer_shop_links(); ?>
+				</ul>
+			</div>
+
+			<div class="ts-footer__col">
+				<p class="ts-footer__title"><?php esc_html_e( 'Informații', 'techstore' ); ?></p>
+				<?php
+				if ( has_nav_menu( 'techstore_footer' ) ) {
+					wp_nav_menu(
+						array(
+							'theme_location' => 'techstore_footer',
+							'container'      => false,
+							'menu_class'     => 'ts-footer__links',
+							'depth'          => 1,
+							'fallback_cb'    => false,
+						)
+					);
+				} else {
+					echo '<ul class="ts-footer__links">';
+					foreach ( techstore_footer_legal_slugs() as $slug ) {
+						$page = get_page_by_path( $slug );
+						if ( $page && 'publish' === $page->post_status ) {
+							echo '<li><a href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( get_the_title( $page ) ) . '</a></li>';
+						}
+					}
+					echo '</ul>';
+				}
+				?>
+			</div>
+
+			<div class="ts-footer__col">
+				<p class="ts-footer__title"><?php esc_html_e( 'Protecția consumatorului', 'techstore' ); ?></p>
+				<div class="ts-footer__badges">
+					<a class="ts-badge-link" href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener nofollow">
+						<strong>ANPC</strong><span><?php esc_html_e( 'Soluționarea alternativă a litigiilor (SAL)', 'techstore' ); ?></span>
+					</a>
+					<a class="ts-badge-link" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow">
+						<strong>ANPC</strong><span><?php esc_html_e( 'Depune o reclamație SAL', 'techstore' ); ?></span>
+					</a>
+				</div>
+				<p class="ts-footer__pay"><?php echo techstore_icon( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Card, ramburs, transfer bancar', 'techstore' ); ?></p>
+			</div>
+		</div>
+
+		<div class="ts-footer__legal">
+			<p>
+				&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php echo esc_html( $name ? $name : get_bloginfo( 'name' ) ); ?>
+				<?php if ( techstore_opt( 'company_cui' ) ) : ?>
+					· <?php esc_html_e( 'CUI', 'techstore' ); ?> <?php echo esc_html( (string) techstore_opt( 'company_cui' ) ); ?>
+				<?php endif; ?>
+				<?php if ( techstore_opt( 'company_reg' ) ) : ?>
+					· <?php echo esc_html( (string) techstore_opt( 'company_reg' ) ); ?>
+				<?php endif; ?>
+				<?php if ( techstore_opt( 'company_address' ) ) : ?>
+					· <?php echo esc_html( (string) techstore_opt( 'company_address' ) ); ?>
+				<?php endif; ?>
+			</p>
+		</div>
+	</section>
+	<?php
+}
+
+/**
+ * Linkurile din coloana „Magazin”: toate produsele, configuratorul, categoriile principale.
+ */
+function techstore_footer_shop_links() {
+	if ( function_exists( 'wc_get_page_permalink' ) ) {
+		echo '<li><a href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">' . esc_html__( 'Toate produsele', 'techstore' ) . '</a></li>';
+	}
+	$configurator = get_page_by_path( 'configurator-pc' );
+	if ( $configurator && 'publish' === $configurator->post_status ) {
+		echo '<li><a href="' . esc_url( get_permalink( $configurator ) ) . '">' . esc_html__( 'Configurator PC', 'techstore' ) . '</a></li>';
+	}
+	if ( ! taxonomy_exists( 'product_cat' ) ) {
+		return;
+	}
+	$terms = get_terms(
+		array(
+			'taxonomy'   => 'product_cat',
+			'parent'     => 0,
+			'hide_empty' => true,
+			'number'     => 6,
+			'exclude'    => array( (int) get_option( 'default_product_cat' ) ),
+		)
+	);
+	if ( is_wp_error( $terms ) ) {
+		return;
+	}
+	foreach ( $terms as $term ) {
+		echo '<li><a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a></li>';
+	}
+}

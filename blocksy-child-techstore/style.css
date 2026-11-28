@@ -1,0 +1,19 @@
+/*
+Theme Name:   Tech Store (Blocksy Child)
+Theme URI:    https://example.com/
+Description:  Temă copil pentru Blocksy, gândită pentru un magazin WooCommerce de componente PC și periferice: întunecată, rapidă, cu accent albastru, carduri de produs clare, badge-uri de stoc și livrare, specificații tehnice evidențiate. Include panou de setări (Tech Store) cu design, monedă, module de depanare, resetare și backup.
+Author:       Tech Store
+Template:     blocksy
+Version:      2.7.1
+Requires at least: 6.5
+Requires PHP: 8.1
+Text Domain:  techstore
+License:      GPLv2 or later
+License URI:  https://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+/*
+ * Stilurile temei sunt în assets/css/ și sunt încărcate din functions.php,
+ * după stilurile Blocksy și WooCommerce. Acest fișier conține doar antetul
+ * de care WordPress are nevoie ca să recunoască tema copil.
+ */

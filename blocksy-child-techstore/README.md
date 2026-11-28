@@ -1,0 +1,190 @@
+# Tech Store – temă copil Blocksy (v2.7.1)
+
+Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v2.7.1 – „Elimină tot” în Configuratorul PC
+
+- **Buton „Elimină tot”** deasupra listei de componente (cu iconiță de coș, roșu), alături de contor: „3 din 8 componente alese”. Apare doar când e aleasă cel puțin o piesă. Un click, apoi confirmare („Eliminați toate cele 3 componente alese?”), și configurația e golită: toate piesele, bifa de asamblare, totalul și mesajele de compatibilitate. Fără confirmare nu se schimbă nimic.
+- Același buton, sub numele „Elimină tot”, înlocuiește micul link „Resetează” din rezumat (aceeași acțiune, un singur nume).
+- Dacă configurația fusese deschisă dintr-un link (`?config=…`), parametrul se scoate din adresă, ca piesele să nu revină la reîncărcarea paginii. Configurația salvată în browser se golește și ea.
+- Accesibilitate: după eliminare, un anunț pentru cititoarele de ecran („Toate componentele au fost eliminate.”), iar focusul trece pe primul buton „Alege …”.
+- Butonul „Elimină” de pe fiecare piesă rămâne neschimbat.
+
+## v2.7.0 – butonul configurabil și cardurile de contact
+
+- **Cardurile din pagina Contact** stau acum unul sub altul, pe toată lățimea: iconița în stânga, eticheta și valoarea (telefon, email, adresă…) în mijloc, butonul („Sună acum”, „Trimite un email”…) în dreapta. Pe telefon butonul coboară sub text, ca valorile lungi (email, adresă) să încapă pe toată lățimea.
+- **Buton configurabil deasupra butonului WhatsApp** (dreapta jos). Se setează din **Tech Store → Setări → Contact și header**: activ/oprit, text, link și iconiță. Linkul poate fi o pagină din site (`/contact/`), o adresă completă (`https://…`, se deschide în tab nou), `tel:0732123456` sau `mailto:adresa@exemplu.ro`. Fără text sau fără link butonul nu apare. Pe telefon se vede doar iconița, ca la WhatsApp. Implicit: „Configurator PC”, spre `/configurator-pc/`, cu iconița de procesor.
+- Cele două butoane stau într-un container comun (`.ts-fabs`): butonul „înapoi sus” al Blocksy și ultimul rând din footer urcă/lasă loc în funcție de câte butoane sunt active; panoul de filtre și pagina de configurator îl tratează ca pe un singur element.
+
+## v2.6.1 – pagina Contact
+
+Pagina Contact afișa „Completați telefonul și emailul în Tech Store → Setări…” chiar și după ce câmpurile erau completate. Cauza: Configurarea inițială crease pagina o singură dată, cu textul scris în ea (în acel moment telefonul și emailul erau goale), iar tema nu o mai actualiza. Telefonul și emailul din setări funcționau (bara de sus, footer, WhatsApp), doar pagina era text fix.
+
+- Pagina conține acum shortcode-ul **`[techstore_contact]`**, care citește de fiecare dată valorile curente din Tech Store → Setări: telefon (link „Sună acum”), WhatsApp, email, program și adresă (din tabul Firmă), ca patru-cinci carduri. Câmpurile goale nu apar. Dacă nu e completat nimic, vizitatorii nu văd nimic stricat, iar administratorul vede o indicație.
+- **Pagina existentă se repară singură**: imediat după încărcarea temei, textul vechi este înlocuit la afișare cu cardurile. La prima vizită în administrare, pagina din baza de date este actualizată o singură dată (versiunea veche rămâne în Revizii). O pagină Contact editată manual nu se modifică; notificarea explică să adăugați acolo `[techstore_contact]`.
+- Configurarea inițială creează de acum pagina Contact cu shortcode-ul.
+
+## v2.6.0 – sursa stocului din administrare
+
+Până acum „Stoc propriu” / „Stoc furnizor” se putea seta doar din câmpul ascuns `_ts_stock_source` (scris de pluginul de sincronizare sau de produsele demo). Acum se poate din interfață:
+
+- **Pe un produs:** Produse → editați produsul → Date produs → **Inventar**, sub „Stare stoc”:
+  - **Sursa stocului:** *Automat* (fără etichetă de sursă, apare doar „În stoc”), *Stoc propriu* (eticheta verde „În stoc” și termenul „Livrare în 24–48h”), *Stoc furnizor* (eticheta albastră „Stoc furnizor” și termenul „Livrare în 2–5 zile lucrătoare”).
+  - **Termen de livrare** (opțional): un text doar pentru produsul respectiv. Gol = termenul implicit al sursei. Maximum 120 de caractere.
+  Pentru a scoate „Stoc furnizor” de pe un produs, alegeți *Stoc propriu* sau *Automat*, apoi Actualizează.
+- **Pe mai multe produse:** Produse → bifați produsele → Acțiuni în masă → Editează → Aplică → **Sursă stoc** (implicit „Fără schimbare”) → Actualizează. Termenele personalizate ale produselor rămân neatinse.
+- **În lista de produse:** coloana nouă **Sursă stoc** (Propriu / Furnizor / Automat) și termenul personalizat, dacă există.
+- **Filtrul „În stoc (livrare rapidă)”** din magazin include acum și produsele cu sursa *Automat* (care se afișează ca „În stoc”), nu doar pe cele marcate explicit ca stoc propriu. „Stoc furnizor” arată doar produsele marcate ca furnizor.
+
+Textele etichetelor și termenele implicite rămân în Tech Store → Setări → Magazin. Același loc are și opțiunile: „Filtru de disponibilitate” (oprit = dispare filtrul), „Badge-uri de stoc” (oprit = dispar toate etichetele de stoc) și, în Tech Store → Configurare inițială, ștergerea produselor demo (singurele care au implicit „Stoc furnizor”).
+
+## v2.5.1
+
+Contorul „Showing all 4 results” rămăsese în engleză și după v2.3.1: WooCommerce 10 folosește textul `Showing all %1$d result(s)` (cu `%1$d` pozițional), nu `%d`. Acum sunt acoperite ambele forme. Verificat pe site-ul live după v2.5.0: panoul unic de filtre, hero-ul, bannerul „Asamblare PC” și FPS Brands (adăugat automat de actualizarea paginii principale) funcționează.
+
+## v2.5.0
+
+1. **Un singur buton „Filtre”.** Toate filtrele din magazin și din categorii (preț, disponibilitate, reduceri, atribute) stau acum sub un singur buton, pe desktop și pe mobil. Butonul deschide un panou lateral cu toate filtrele. După alegerea unui filtru panoul se redeschide singur, cu aceleași secțiuni deschise. Filtrele active rămân ca etichete sub buton. Dispare „Mai multe filtre” din v2.3 și setarea „Filtre afișate direct”.
+2. **Hero:** titlul, textul și butoanele („Vezi produsele”, „Configurează-ți PC-ul”) au aceeași lățime (680px), deci marginile se aliniază; butoanele sunt egale ca lățime și mai mari (62px înălțime). Pe mobil se așază unul sub altul.
+3. **Asamblare:** eticheta „Asamblare & service” devine „Asamblare PC”, iar tot bannerul e centrat.
+4. **FPS Brands (secțiune nouă sub Asamblare):** 4 carduri cu linkuri către celelalte site-uri și un panou de service („FPS oferă servicii de service atât hardware, cât și software pentru console și laptopuri”, cu etichete Hardware / Software / Console / Laptopuri și buton „Cere service”). Se editează din **Tech Store → Setări → FPS Brands**: titlu, descriere, link, text buton și iconiță pentru fiecare card. Un card fără link arată „În curând”, un card fără titlu nu se afișează. Linkurile către alte site-uri se deschid în tab nou; sunt acceptate https://, link-uri din acest site (/contact/), mailto: și tel:.
+
+**Actualizarea paginii principale.** Pagina principală e salvată în baza de date, deci fișierele temei nu o schimbă singure. La prima vizită în administrare după actualizare, tema modifică pagina o singură dată: înlocuiește bannerul de asamblare (dacă nu l-ați editat) și adaugă secțiunea FPS Brands sub el; restul paginii rămâne neatins. Înainte de scriere verifică pe conținutul real că rescrierea blocurilor nu pierde nimic. Rezultatul apare într-o notificare, iar versiunea veche a paginii rămâne în Revizii (Pagini → Acasă → Revizii). Dacă bannerul a fost editat, rămâne cum e și se adaugă doar FPS Brands. Dacă pagina nu poate fi actualizată sigur, nu se modifică nimic și notificarea explică cum adăugați manual secțiunea: Patterns → Tech Store → „FPS Brands”. Secțiunea se poate muta oriunde cu shortcode-ul `[techstore_brands]`.
+
+## v2.4.0
+
+Corecții pe mobil și pe pagina de produs, găsite la verificarea live a v2.3.0:
+
+- **Panoul de filtre pe mobil** era acoperit de header (titlul „Filtre” și butonul de închidere nu se vedeau), iar butonul WhatsApp stătea peste „Vezi produsele”. Cauza: `z-index: 20` pe containerul filtrelor închidea panoul într-un strat sub header. Pe mobil, containerul nu mai are strat propriu, iar WhatsApp și bara fixă dispar cât timp panoul e deschis.
+- **Două bare „Adaugă în coș” pe mobil** (bara „Floating bar” Blocksy sus și bara temei jos): pe mobil rămâne doar cea a temei. Pe desktop rămâne bara Blocksy.
+- **Butonul „înapoi sus” Blocksy** acoperea butonul WhatsApp: acum stă deasupra lui.
+- **Ultimul rând din footer** (datele firmei) nu mai e acoperit de butonul WhatsApp sau de bara fixă pe mobil.
+- „… quantity” (text pentru cititoare de ecran) tradus; imaginea de rezervă nu mai folosește încărcare leneșă (e un fișier mic și se vedea gol pentru o clipă).
+
+## v2.3.1
+
+Corecții după verificarea v2.3.0 pe site-ul live: contorul „Showing all 8 results” rămăsese în engleză (cheia WooCommerce corectă e „Showing all %d result”), iar din Blocksy mai apăreau în engleză login, căutare, favorite, comparare, previzualizare și recenzii. Toate sunt acum în lista de traduceri de rezervă (`inc/localization.php`, filtrabilă cu `techstore_ro_strings`).
+
+## Noutăți în v2.3.0
+
+Îmbunătățiri pornite din analiza site-ului live (pagina de magazin și homepage):
+
+| Problemă văzută | Ce s-a schimbat |
+|---|---|
+| Texte în engleză: „Add to cart”, „Default sorting”, „SHOWING ALL 8 RESULTS”, „Original price was…”, titlul „Shop” | Modul nou `inc/localization.php`: traduceri de rezervă în română, active doar dacă limba site-ului nu e română și doar pentru textele rămase netraduse. Titlul „Shop” devine „Magazin” (setare). Soluția completă rămâne Setări → General → Limba site-ului → Română (verificată acum în Instrumente și status). |
+| Produse fără poză: pătrat gri cu iconiță generică | Imagine de rezervă a temei (`assets/img/placeholder.svg`: pictogramă de componentă și „Imagine în curând”), fără padding și blend-mode. Dispare singură când produsul primește poză. |
+| Antet de 250px cu titlul „Shop” împinge produsele sub prima fereastră | Antet compact pe magazin și categorii (≈100px). |
+| 17 filtre pe 3 rânduri pentru 8 produse | Filtrele care nu restrâng nimic (o singură valoare, la toate produsele) nu se mai afișează. Primele 6 rămân la vedere (Preț, Disponibilitate, Reduceri, apoi atributele), restul sub „Mai multe filtre (N)” pe desktop. Pe mobil, tot în panou. Număr reglabil în Magazin → „Filtre afișate direct”. |
+| Copyright afișat de două ori în footer | Rândul de copyright Blocksy se ascunde cât timp footer-ul cu informații e activ (setare, pornită implicit). |
+| Titluri de produs tăiate la 2 rânduri | 3 rânduri pe card (numele componentelor sunt lungi). |
+
+Setările noi (Contact și header → „Ascunde rândul de copyright Blocksy”; Magazin → „Filtre afișate direct”, „Imagine de rezervă”, „Traduceri de rezervă în română”, „Titlul paginii de magazin”) se adaugă singure la actualizare, cu valorile implicite de mai sus; setările existente rămân neschimbate.
+
+Neschimbat, dar de verificat pe site: numărul de telefon din antet pare provizoriu (0740123456), iar meniul principal se strânge în „MORE” pe lățimi mici (se reglează din Blocksy → Header Builder).
+
+## Instalare / actualizare
+
+1. Blocksy (tema părinte) trebuie să fie instalată. Recomandat: Blocksy Companion (Pro) și WooCommerce.
+2. **Aspect → Teme → Adaugă → Încarcă temă** → `blocksy-child-techstore.zip`.
+   La actualizare, alegeți **„Înlocuiește versiunea curentă cu cea încărcată”**. Setările se păstrează. Cele din v1 (Customizer) se preiau automat.
+3. Activați tema. În meniul din stânga apare **Tech Store**.
+4. **Tech Store → Configurare inițială** creează paginile, meniul, categoriile și, opțional, produse demo.
+
+## Panoul Tech Store → Setări
+
+| Tab | Ce conține |
+|---|---|
+| Contact și header | Bara de sus, telefon, email, WhatsApp |
+| Design | Schemă întunecată/deschisă, culoare de accent, culoare reducere, fundal imagini, colțuri, lățime conținut, font |
+| Magazin | Badge-uri stoc propriu/furnizor, specificații pe card, reducere în %, casetă de încredere, bară fixă pe mobil, livrare gratuită |
+| FPS Brands | Secțiunea de pe pagina principală: 4 carduri cu linkuri către celelalte site-uri și panoul de service |
+| Monedă și prețuri | Monedă, simbol („lei”), poziție, separatori, zecimale, ascunde „,00”, text după preț („TVA inclus”), preț aproximativ în EUR (curs BNR automat sau manual) |
+| Module și depanare | Mod sigur și oprirea pe rând a fiecărei părți a temei |
+| Instrumente și status | Verificare automată a sistemului, resetare totală, restaurare, export/import, raport pentru suport |
+
+Culorile pentru hover și contrast se calculează automat din culoarea de accent: dacă alegeți o culoare prea deschisă pentru text alb, butoanele o închid singure, cu contrast minim 4,5:1.
+
+## Dacă ceva nu merge
+
+1. **Tech Store → Instrumente și status**: verificați punctele galbene și roșii. Majoritatea au un buton care duce direct la rezolvare.
+2. **Pornește Modul sigur.** Dacă problema dispare, cauza e în tema copil. Opriți Modul sigur și dezactivați modulele pe rând din „Module și depanare”, până găsiți vinovatul.
+3. **Goliți cache-ul** (pluginul de cache, Cloudflare). Multe „probleme de design” sunt de fapt versiuni vechi păstrate în cache.
+4. **„Resetează acest tab”** sau **„Resetează tot la implicit”**. Înainte de fiecare reset se salvează automat o copie, pe care o recuperați cu **„Restaurează setările de dinainte”**.
+5. Pentru ajutor, copiați **Raportul pentru suport** de la finalul paginii Instrumente. Nu conține parole sau date de contact.
+
+## Moneda
+
+Moneda, poziția, separatorii și zecimalele sunt chiar opțiunile WooCommerce, sincronizate în ambele direcții. Se aplică deci peste tot: coș, checkout, emailuri.
+Prețul în a doua monedă e doar informativ (ex. „≈ 884 €”). Cursul BNR se descarcă zilnic, după ora 14:30 UTC (după ce BNR publică cursul). Dacă descărcarea eșuează, se păstrează ultimul curs bun. Dacă nu există niciun curs, nu se afișează nimic.
+
+## Configurator PC (v2.1)
+
+Pagina **Configurator PC** (creată de Configurarea inițială, shortcode `[techstore_configurator]`): clientul alege procesor, placă de bază, RAM, placă video, stocare, sursă, carcasă și răcire. Vede doar piesele compatibile, cu totalul calculat pe loc, apoi adaugă totul în coș dintr-un click. Configurația se păstrează în browser și se poate trimite prin link sau pe WhatsApp, pentru verificare.
+
+Compatibilitatea se verifică din atributele produselor. Fără ele, verificarea respectivă nu se face (apare o atenționare):
+
+| Atribut | Pe ce produse | Folosit pentru |
+|---|---|---|
+| `Socket` | procesor, placă de bază, cooler (toate socket-urile suportate) | procesor ↔ placă de bază ↔ cooler |
+| `Tip memorie` | placă de bază, RAM, opțional procesor | DDR4 / DDR5 |
+| `Format` | placă de bază (ATX, Micro-ATX, Mini-ITX, E-ATX), carcasă (toate formatele suportate) | placa încape în carcasă |
+| `Putere` | procesor (TDP), placă video (consum), sursă (W) | sursa ≥ consum estimat × 1,4 |
+
+Categoriile folosite (slug): `procesoare, placi-de-baza, memorii-ram, placi-video, ssd-stocare, surse, carcase, racire` (filtrul `techstore_configurator_slots`). Serviciul de asamblare se activează din Setări → Magazin → „Produs Asamblare PC (ID)”.
+
+## Filtre automate (v2.2)
+
+Pe pagina magazinului și pe fiecare categorie apar automat filtre deasupra produselor, fără widget-uri:
+
+- câte un filtru pentru fiecare atribut din **Tech Store → Setări → Magazin → Atribute folosite ca filtre** (implicit: producător, socket, chipset, tip memorie, capacitate, frecvență, memorie video, nuclee, putere, certificare, format, diagonală, rată refresh, interfață);
+- preț (de la / până la), disponibilitate (stoc propriu / stoc furnizor) și „Doar produse la reducere”.
+
+Apar doar valorile existente în categoria curentă, cu numărul de produse, calculat de WooCommerce ca la widget-ul „Filter by attribute”. Toate filtrele stau sub un singur buton „Filtre”, care deschide un panou lateral (desktop și mobil). Filtrele active apar ca etichete care se pot șterge. Link-urile folosesc parametrii standard WooCommerce (`filter_socket=am5`, `min_price` etc.).
+
+Butonul „Filter” al Blocksy (panoul cu widget-uri) se ascunde automat. Se poate reactiva din setări.
+
+## Pagini legale și footer (v2.1)
+
+Completați **Tech Store → Setări → Firmă**, apoi rulați **Configurare inițială → Pagini legale + footer**. Se publică Termeni și condiții, Politica de confidențialitate, Politica de cookies (cu lista Complianz, dacă e activ), Politica de retur, Livrare și plată, Garanție și Despre noi. Datele firmei sunt inserate automat și se actualizează când le schimbați. Paginile editate manual nu mai sunt suprascrise. Textele sunt un punct de plecare și trebuie verificate de un jurist.
+
+Footer-ul cu informații (contact, categorii, pagini legale, ANPC SAL) apare deasupra barei de copyright Blocksy. Linkurile legale vin din meniul **Footer – Informații** (Aspect → Meniuri).
+
+## Ce adaugă tema pe site
+
+- Bară de contact deasupra headerului și buton WhatsApp. Pe pagina de produs, mesajul WhatsApp include produsul.
+- Carduri de produs cu imaginea pe fond deschis, specificații cheie și badge de stoc.
+- Badge-uri **În stoc / Stoc furnizor / La comandă / Epuizat**, cu termen de livrare.
+- Reducere în procente, tabul „Specificații tehnice” primul, casetă de încredere.
+- Bară fixă „Adaugă în coș” pe mobil și progres spre livrarea gratuită.
+- Șablonul de pagină **„Tech Store – pagină completă”**: fără titlu, fără sidebar, pe toată lățimea.
+- Secțiuni gata făcute: editor → „+” → Patterns → Tech Store.
+
+## Date folosite (le scrie pluginul de sincronizare)
+
+| Meta produs | Valori | Efect |
+|---|---|---|
+| `_ts_stock_source` | `own` / `supplier` | Badge „În stoc” (verde) sau „Stoc furnizor” (albastru) |
+| `_ts_delivery_text` | text | Înlocuiește termenul implicit pentru produsul respectiv |
+
+Specificațiile de pe card vin din atributele globale cu slug-urile: `socket, chipset, nuclee, memorie-video, tip-memorie, capacitate, frecventa, putere, certificare, format, diagonala, rata-refresh, interfata` (filtrul `techstore_card_spec_attributes`).
+
+## Structura fișierelor
+
+```
+functions.php            încarcă modulele
+inc/settings-schema.php  lista tuturor setărilor (tab, tip, valoare implicită)
+inc/settings.php         citire, validare, salvare, reset, backup, export/import
+inc/design.php           culorile calculate din setări
+inc/currency.php         simbol, sufix, a doua monedă, curs BNR
+inc/woocommerce.php      badge-uri, specificații, casetă încredere, bară mobil
+inc/header.php           bara de sus, WhatsApp
+inc/localization.php     traduceri de rezervă în română, titlul „Magazin”
+inc/brands.php           secțiunea FPS Brands (shortcode [techstore_brands])
+inc/contact.php          pagina Contact din setări (shortcode [techstore_contact])
+inc/admin/migrations.php actualizarea unică a paginii principale la schimbarea versiunii
+inc/admin/product-stock.php câmpurile „Sursa stocului” și „Termen de livrare” (produs, editare în masă, coloană în listă)
+inc/admin/               panoul de setări, status sistem, configurare inițială
+assets/css/              tokens, paleta Blocksy, general, header/footer, WooCommerce, admin
+patterns/                secțiunile paginii principale
+template-landing.php     șablonul de pagină pe toată lățimea
+```

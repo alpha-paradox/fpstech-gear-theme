@@ -1,0 +1,16 @@
+# Arhivele generate (se refac cu scripts/make_zip.py)
+dist/
+*.zip
+
+# Sistem / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Niciodată în repo: parole, chei, exporturi de setări cu date reale
+.env
+.env.*
+*.sql
+*.sql.gz
+techstore-settings-*.json

@@ -1,0 +1,135 @@
+/* ==========================================================================
+   Tech Store – headerul și footerul Blocksy
+   Se dezactivează din Tech Store → Module și depanare.
+   ========================================================================== */
+
+/* ---- Header Blocksy ----------------------------------------------------- */
+
+#header [data-row] {
+	background-color: var(--ts-header-bg);
+	border-bottom: 1px solid var(--ts-line);
+}
+
+#header [data-row*="middle"] {
+	backdrop-filter: saturate(140%) blur(14px);
+	-webkit-backdrop-filter: saturate(140%) blur(14px);
+}
+
+#header .menu > li > a {
+	font-weight: 600;
+	color: var(--ts-text-2);
+}
+
+
+
+/* Mega-meniu / submeniuri */
+#header .sub-menu {
+	/* Blocksy colorează textul submeniului cu variabilele lui (implicit alb): le suprascriem */
+	--theme-link-initial-color: var(--ts-text);
+	--theme-link-hover-color: var(--ts-accent-solid);
+	--theme-link-active-color: var(--ts-accent-solid);
+	--dropdown-items-spacing: 12px;
+	padding: 8px;
+	background: var(--ts-surface) !important;
+	border: 1px solid var(--ts-line-strong);
+	border-radius: var(--ts-radius-sm);
+	box-shadow: var(--ts-shadow);
+}
+
+/* Elementele din meniul derulant: negre pe schema deschisă, albe pe cea întunecată */
+#header .sub-menu .menu-item > a,
+#header .sub-menu .ct-menu-link {
+	color: var(--ts-text) !important;
+	border-radius: var(--ts-radius-xs);
+	font-weight: 600;
+	transition: color 0.15s, background-color 0.15s;
+}
+
+/* Hover, focus și pagina curentă: albastru */
+#header .sub-menu .menu-item > a:hover,
+#header .sub-menu .menu-item > a:focus-visible,
+#header .sub-menu .ct-menu-link:hover,
+#header .sub-menu .current-menu-item > a,
+#header .sub-menu .current-menu-item > .ct-menu-link,
+#header .sub-menu .current-menu-ancestor > a {
+	color: var(--ts-accent-solid) !important;
+	background: var(--ts-accent-soft);
+}
+
+.ts-scheme-dark #header .sub-menu .menu-item > a:hover,
+.ts-scheme-dark #header .sub-menu .menu-item > a:focus-visible,
+.ts-scheme-dark #header .sub-menu .ct-menu-link:hover,
+.ts-scheme-dark #header .sub-menu .current-menu-item > a,
+.ts-scheme-dark #header .sub-menu .current-menu-item > .ct-menu-link {
+	color: var(--ts-accent-bright) !important;
+}
+
+/* Elementele de pe primul nivel: aceeași regulă de culoare */
+#header .menu > .menu-item > a,
+#header .menu > .menu-item > .ct-menu-link {
+	color: var(--ts-text-2);
+}
+
+#header .menu > .menu-item:hover > a,
+#header .menu > .menu-item:hover > .ct-menu-link,
+#header .menu > .current-menu-item > a,
+#header .menu > .current-menu-ancestor > a,
+#header .menu > .current-menu-item > .ct-menu-link,
+#header .menu > .current-menu-ancestor > .ct-menu-link {
+	color: var(--ts-accent-solid) !important;
+}
+
+.ts-scheme-dark #header .menu > .menu-item:hover > a,
+.ts-scheme-dark #header .menu > .menu-item:hover > .ct-menu-link,
+.ts-scheme-dark #header .menu > .current-menu-item > a,
+.ts-scheme-dark #header .menu > .current-menu-ancestor > a {
+	color: var(--ts-accent-bright) !important;
+}
+
+/* Meniul de pe mobil (panoul off-canvas Blocksy) */
+#offcanvas .ct-panel-inner,
+#offcanvas .ct-panel-content {
+	background: var(--ts-surface);
+}
+
+#offcanvas .menu-item > a,
+#offcanvas .ct-menu-link {
+	color: var(--ts-text) !important;
+}
+
+#offcanvas .menu-item > a:hover,
+#offcanvas .current-menu-item > a,
+#offcanvas .current-menu-item > .ct-menu-link {
+	color: var(--ts-accent-solid) !important;
+}
+
+.ts-scheme-dark #offcanvas .menu-item > a:hover,
+.ts-scheme-dark #offcanvas .current-menu-item > a {
+	color: var(--ts-accent-bright) !important;
+}
+
+/* Căutarea din header: câmp lat, vizibil */
+#header .ct-search-form input[type="search"] {
+	border-radius: 999px;
+}
+
+/* ---- Footer Blocksy ----------------------------------------------------- */
+
+#footer,
+.ct-footer {
+	background: var(--ts-deep);
+	border-top: 1px solid var(--ts-line);
+	color: var(--ts-deep-text);
+}
+
+#footer [data-row] {
+	background: transparent;
+}
+
+#footer a {
+	color: var(--ts-deep-link);
+}
+
+#footer a:hover {
+	color: var(--ts-deep-strong);
+}

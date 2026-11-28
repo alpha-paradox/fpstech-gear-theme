@@ -1,0 +1,11 @@
+# Sfarsituri de linie identice pe orice calculator (Windows, Mac, Linux),
+# ca arhivele generate cu scripts/make_zip.py sa fie aceleasi peste tot.
+* text=auto eol=lf
+
+# Fisiere binare: neatinse
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.zip binary

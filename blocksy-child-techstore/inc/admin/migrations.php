@@ -1,0 +1,261 @@
+<?php
+/**
+ * Actualizări de conținut la schimbarea versiunii temei.
+ *
+ * Pagina principală e salvată în baza de date (a fost creată din pattern-uri), deci
+ * fișierele temei nu o schimbă singure. La prima vizită în administrare după actualizare,
+ * versiunea 2.5.0 aduce pagina existentă la forma nouă:
+ *
+ *  - bannerul „Asamblare & service” devine „Asamblare PC” (doar dacă nu a fost editat);
+ *  - sub banner se adaugă secțiunea „FPS Brands”.
+ *
+ * Restul paginii rămâne neatins. Înainte de scriere se verifică, pe conținutul real,
+ * că parsarea și rescrierea blocurilor nu pierd nimic (altfel nu se scrie nimic).
+ * WordPress păstrează automat o revizie a paginii, de unde se poate reveni.
+ *
+ * @package techstore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const TECHSTORE_MIGRATION_VERSION = '2.6.1';
+
+add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
+/**
+ * Rulează pașii de actualizare încă neefectuați, o singură dată, pentru administratori.
+ *
+ *  - 2.5.0: pagina principală (banner „Asamblare PC” + FPS Brands);
+ *  - 2.6.1: pagina Contact citește datele din setări (în loc de text fix).
+ */
+function techstore_maybe_migrate() {
+	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+		return;
+	}
+	$done = (string) get_option( 'techstore_migrated', '0' );
+	if ( version_compare( $done, TECHSTORE_MIGRATION_VERSION, '>=' ) ) {
+		return;
+	}
+	update_option( 'techstore_migrated', TECHSTORE_MIGRATION_VERSION, false ); // Înainte: nu se repetă dacă ceva eșuează.
+
+	$notices = array();
+	if ( version_compare( $done, '2.5.0', '<' ) ) {
+		$notices[] = techstore_migrate_home_sections();
+	}
+	if ( version_compare( $done, '2.6.1', '<' ) ) {
+		$result = techstore_migrate_contact_page();
+		if ( $result ) {
+			$notices[] = $result;
+		}
+	}
+	if ( $notices ) {
+		update_option( 'techstore_migration_notice', $notices, false );
+	}
+}
+
+add_action( 'admin_notices', 'techstore_migration_notice' );
+/**
+ * Rezultatul actualizărilor, afișat o singură dată.
+ */
+function techstore_migration_notice() {
+	$notices = get_option( 'techstore_migration_notice' );
+	if ( ! is_array( $notices ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	delete_option( 'techstore_migration_notice' );
+	if ( isset( $notices['message'] ) ) { // Formatul din 2.5.0: o singură notificare.
+		$notices = array( $notices );
+	}
+	foreach ( $notices as $notice ) {
+		if ( empty( $notice['message'] ) ) {
+			continue;
+		}
+		printf(
+			'<div class="notice notice-%1$s is-dismissible"><p><strong>%2$s</strong> %3$s</p></div>',
+			esc_attr( 'success' === ( $notice['type'] ?? '' ) ? 'success' : 'warning' ),
+			esc_html__( 'Tech Store:', 'techstore' ),
+			esc_html( $notice['message'] )
+		);
+	}
+}
+
+/**
+ * Banner de asamblare needitat (are încă eticheta „Asamblare & service”)?
+ *
+ * @param array $block Blocul.
+ * @return bool
+ */
+function techstore_block_is_stock_banner( $block ) {
+	$html = serialize_block( $block );
+	return false !== strpos( $html, 'Asamblare &amp; service' ) || false !== strpos( $html, 'Asamblare & service' );
+}
+
+/**
+ * Blocul de top are clasa dată?
+ *
+ * @param array  $block Blocul.
+ * @param string $class Clasa.
+ * @return bool
+ */
+function techstore_block_has_class( $block, $class ) {
+	$names = isset( $block['attrs']['className'] ) ? preg_split( '/\s+/', (string) $block['attrs']['className'] ) : array();
+	return in_array( $class, $names, true );
+}
+
+/**
+ * Aduce conținutul paginii principale la forma nouă.
+ *
+ * @param string $content        Conținutul actual.
+ * @param string $banner_markup  Markup-ul noului banner de asamblare.
+ * @param string $brands_markup  Markup-ul secțiunii FPS Brands.
+ * @return array{status:string,content:string} Status: ok | exists | no_banner | unsafe.
+ */
+function techstore_home_apply_sections( $content, $banner_markup, $brands_markup ) {
+	if ( false !== strpos( $content, 'techstore_brands' ) ) {
+		return array( 'status' => 'exists', 'content' => $content );
+	}
+
+	$blocks = parse_blocks( $content );
+
+	// Rescrierea nu trebuie să schimbe conținutul existent.
+	$round = serialize_blocks( $blocks );
+	if ( abs( strlen( $round ) - strlen( $content ) ) > max( 40, strlen( $content ) * 0.03 ) ) {
+		return array( 'status' => 'unsafe', 'content' => $content );
+	}
+
+	$out   = array();
+	$found = false;
+	foreach ( $blocks as $block ) {
+		if ( ! $found && 'core/group' === $block['blockName'] && techstore_block_has_class( $block, 'ts-banner' ) ) {
+			$found = true;
+			if ( techstore_block_is_stock_banner( $block ) ) {
+				$out = array_merge( $out, parse_blocks( $banner_markup ) );
+			} else {
+				$out[] = $block;
+			}
+			$out[] = array( 'blockName' => null, 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => "\n\n", 'innerContent' => array( "\n\n" ) );
+			$out   = array_merge( $out, parse_blocks( $brands_markup ) );
+			continue;
+		}
+		$out[] = $block;
+	}
+
+	if ( ! $found ) {
+		return array( 'status' => 'no_banner', 'content' => $content );
+	}
+	return array( 'status' => 'ok', 'content' => serialize_blocks( $out ) );
+}
+
+/**
+ * Actualizează pagina principală setată în WordPress.
+ *
+ * @return array{type:string,message:string}
+ */
+function techstore_migrate_home_sections() {
+	$fallback = __( 'Adăugați secțiunea manual: editați pagina principală → „+” → Patterns → Tech Store → „FPS Brands”.', 'techstore' );
+
+	$front_id = (int) get_option( 'page_on_front' );
+	$post     = $front_id ? get_post( $front_id ) : null;
+	if ( ! $post ) {
+		return array( 'type' => 'warning', 'message' => __( 'Nu există o pagină principală setată, deci secțiunea FPS Brands nu a fost adăugată.', 'techstore' ) . ' ' . $fallback );
+	}
+
+	$contact = function_exists( 'techstore_find_page' ) ? techstore_find_page( 'contact' ) : 0;
+	$banner  = techstore_pattern_content( 'service-banner' );
+	$brands  = techstore_pattern_content( 'fps-brands' );
+	if ( $contact ) {
+		$banner = str_replace( 'href="/contact/"', 'href="' . esc_url( get_permalink( $contact ) ) . '"', $banner );
+	}
+
+	$result = techstore_home_apply_sections( (string) $post->post_content, $banner, $brands );
+
+	switch ( $result['status'] ) {
+		case 'ok':
+			$updated = wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $result['content'] ) ), true );
+			if ( is_wp_error( $updated ) ) {
+				return array( 'type' => 'warning', 'message' => __( 'Pagina principală nu a putut fi actualizată.', 'techstore' ) . ' ' . $fallback );
+			}
+			return array( 'type' => 'success', 'message' => __( 'Pagina principală a fost actualizată: bannerul „Asamblare PC” (fără „service”, centrat) și noua secțiune „FPS Brands” sub el. Conținutul se editează din Tech Store → Setări → FPS Brands. Versiunea veche a paginii rămâne în Revizii.', 'techstore' ) );
+		case 'exists':
+			return array( 'type' => 'success', 'message' => __( 'Secțiunea FPS Brands există deja pe pagina principală.', 'techstore' ) );
+		case 'no_banner':
+			return array( 'type' => 'warning', 'message' => __( 'Nu am găsit bannerul de asamblare pe pagina principală, deci nu am modificat-o.', 'techstore' ) . ' ' . $fallback );
+		default:
+			return array( 'type' => 'warning', 'message' => __( 'Structura paginii principale nu poate fi rescrisă sigur automat, deci nu am modificat-o.', 'techstore' ) . ' ' . $fallback );
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * 2.6.1: pagina Contact
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Pagina Contact creată de Configurarea inițială și needitată (paragraful standard
+ * și o listă cu textul de completat sau cu telefonul/emailul scrise fix)?
+ *
+ * @param string $content Conținutul paginii.
+ * @return bool
+ */
+function techstore_contact_is_stock( $content ) {
+	if ( false === strpos( $content, 'Ai nevoie de ajutor să alegi componentele' ) ) {
+		return false;
+	}
+	$has_list_text = false !== strpos( $content, 'Completați telefonul și emailul' )
+		|| false !== strpos( $content, '<strong>Telefon:</strong>' )
+		|| false !== strpos( $content, '<strong>Email:</strong>' );
+	if ( ! $has_list_text ) {
+		return false;
+	}
+	// Doar paragraful și lista: orice alt bloc înseamnă că pagina a fost lucrată manual.
+	$real = array_filter(
+		parse_blocks( $content ),
+		function ( $block ) {
+			return null !== $block['blockName'];
+		}
+	);
+	return count( $real ) <= 2;
+}
+
+/**
+ * Aduce conținutul paginii Contact la forma nouă (shortcode în loc de text fix).
+ *
+ * @param string $content     Conținutul actual.
+ * @param string $new_content Conținutul nou.
+ * @return array{status:string,content:string} Status: ok | exists | custom.
+ */
+function techstore_contact_apply( $content, $new_content ) {
+	if ( false !== strpos( $content, 'techstore_contact' ) ) {
+		return array( 'status' => 'exists', 'content' => $content );
+	}
+	if ( ! techstore_contact_is_stock( $content ) ) {
+		return array( 'status' => 'custom', 'content' => $content );
+	}
+	return array( 'status' => 'ok', 'content' => $new_content );
+}
+
+/**
+ * Actualizează pagina Contact existentă.
+ *
+ * @return array{type:string,message:string}|null Null dacă nu există pagina sau nu e nimic de spus.
+ */
+function techstore_migrate_contact_page() {
+	$id   = function_exists( 'techstore_find_page' ) ? (int) techstore_find_page( 'contact' ) : 0;
+	$post = $id ? get_post( $id ) : null;
+	if ( ! $post ) {
+		return null;
+	}
+
+	$result = techstore_contact_apply( (string) $post->post_content, techstore_contact_page_content() );
+
+	switch ( $result['status'] ) {
+		case 'ok':
+			$updated = wp_update_post( wp_slash( array( 'ID' => $post->ID, 'post_content' => $result['content'] ) ), true );
+			if ( is_wp_error( $updated ) ) {
+				return array( 'type' => 'warning', 'message' => __( 'Pagina Contact nu a putut fi actualizată. Adăugați în ea shortcode-ul [techstore_contact].', 'techstore' ) );
+			}
+			return array( 'type' => 'success', 'message' => __( 'Pagina Contact citește acum telefonul, emailul, WhatsApp-ul, programul și adresa din Tech Store → Setări, deci se actualizează singură când le schimbați. Versiunea veche rămâne în Revizii.', 'techstore' ) );
+		case 'custom':
+			return array( 'type' => 'warning', 'message' => __( 'Pagina Contact a fost editată manual, deci nu am modificat-o. Ca să afișeze datele din setări, adăugați în ea shortcode-ul [techstore_contact].', 'techstore' ) );
+		default:
+			return null;
+	}
+}

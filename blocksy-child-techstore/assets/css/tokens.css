@@ -1,0 +1,65 @@
+/*
+ * Design tokens – valorile implicite (schema întunecată).
+ *
+ * Valorile alese în Tech Store → Design (accent, schemă, raze) sunt adăugate
+ * de PHP imediat după acest fișier și le suprascriu. Nu modificați aici:
+ * folosiți panoul de setări.
+ */
+
+:root {
+	color-scheme: dark;
+
+	/* Fundaluri, de la cel mai închis la cel mai deschis */
+	--ts-bg: #070b12;
+	--ts-bg-soft: #0a101a;
+	--ts-surface: #0d1420;
+	--ts-surface-2: #111a28;
+	--ts-surface-3: #172133;
+
+	/* Linii */
+	--ts-line: rgba(151, 176, 210, 0.14);
+	--ts-line-strong: rgba(151, 176, 210, 0.26);
+	--ts-line-solid: #223047; /* variantă opacă, pentru locurile unde Blocksy folosește culoarea liniilor ca fundal */
+
+	/* Text */
+	--ts-text: #f4f8ff;
+	--ts-text-2: #c9d5e5;
+	--ts-muted: #93a3b8;
+	--ts-strong: #ffffff;
+
+	/* Zone mereu închise: bara de sus și footer-ul */
+	--ts-deep: #05080d;
+	--ts-deep-text: #93a3b8;
+	--ts-deep-link: #c9d5e5;
+	--ts-deep-strong: #ffffff;
+
+	/* Suprafețe semitransparente */
+	--ts-header-bg: rgba(7, 11, 18, 0.88);
+	--ts-overlay: rgba(10, 16, 26, 0.96);
+	--ts-banner-end: #06172d;
+
+	/* Accent. --ts-accent-solid are contrast ≥ 4,5:1 cu text alb (WCAG AA). */
+	--ts-accent: #1682ff;
+	--ts-accent-solid: #1170e4;
+	--ts-accent-hover: #0b62cc;
+	--ts-accent-bright: #4cb8ff;
+	--ts-accent-soft: rgba(22, 130, 255, 0.12);
+
+	/* Stări */
+	--ts-green: #37d68d;
+	--ts-amber: #ffb547;
+	--ts-red: #ff6b75;
+	--ts-sale: #e5384b;
+
+	/* Zona deschisă a imaginilor: pozele furnizorilor au aproape mereu fundal alb. */
+	--ts-image-well: #f3f6fa;
+
+	--ts-radius: 20px;
+	--ts-radius-sm: 12px;
+	--ts-radius-xs: 8px;
+	--ts-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+	--ts-shadow-hover: 0 20px 44px rgba(0, 0, 0, 0.4);
+	--ts-glow: 0 10px 30px rgba(17, 112, 228, 0.35);
+	--ts-shell: 1290px;
+	--ts-font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

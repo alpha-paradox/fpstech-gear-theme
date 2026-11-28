@@ -1,0 +1,1171 @@
+/* ==========================================================================
+   Tech Store – stiluri generale (fără WooCommerce)
+   ========================================================================== */
+
+body {
+	background: var(--ts-bg);
+	color: var(--ts-text-2);
+	font-family: var(--ts-font);
+	-webkit-font-smoothing: antialiased;
+}
+
+/* Lumină discretă în colțul de sus, ca fundal de atmosferă */
+body:not(.ts-no-glow)::before {
+	content: "";
+	position: fixed;
+	inset: 0 0 auto 0;
+	height: 640px;
+	pointer-events: none;
+	background:
+		radial-gradient(60% 70% at 85% 0%, color-mix(in srgb, var(--ts-accent) 14%, transparent), transparent 70%),
+		radial-gradient(40% 50% at 0% 10%, color-mix(in srgb, var(--ts-accent-bright) 6%, transparent), transparent 70%);
+	z-index: -1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	color: var(--ts-text);
+	letter-spacing: -0.025em;
+	font-weight: 750;
+}
+
+::selection {
+	color: #fff;
+	background: color-mix(in srgb, var(--ts-accent) 60%, transparent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--ts-accent-bright);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+.ts-icon {
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.ts-muted {
+	color: var(--ts-muted);
+}
+
+/* ---- Bara de sus -------------------------------------------------------- */
+
+.ts-utility {
+	position: relative;
+	z-index: 60;
+	background: var(--ts-deep);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	color: var(--ts-deep-text);
+	font-size: 13.5px;
+}
+
+.ts-utility__inner {
+	width: min(calc(100% - 32px), var(--ts-shell));
+	margin-inline: auto;
+	min-height: 36px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.ts-utility__status {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.ts-utility__status i {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: var(--ts-green);
+	box-shadow: 0 0 12px var(--ts-green);
+}
+
+.ts-utility__links {
+	display: flex;
+	gap: 20px;
+}
+
+.ts-utility__links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.2s;
+}
+
+.ts-utility__links a:hover {
+	color: var(--ts-deep-strong);
+}
+
+.ts-utility__links .ts-icon {
+	width: 15px;
+	height: 15px;
+	color: var(--ts-accent-bright);
+}
+
+@media (max-width: 720px) {
+	.ts-utility__status {
+		display: none;
+	}
+	.ts-utility__inner {
+		justify-content: center;
+	}
+	.ts-utility__links a:last-child span {
+		display: none;
+	}
+}
+
+/* ---- Butoane ------------------------------------------------------------ */
+
+.wp-block-button .wp-block-button__link,
+.ts-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-height: 50px;
+	padding: 0 24px;
+	border-radius: var(--ts-radius-sm);
+	font-weight: 700;
+	font-size: 15.5px;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1px solid transparent;
+	transition: background-color 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.ts-btn--primary,
+.ts-btn-primary .wp-block-button__link {
+	background: var(--ts-accent-solid);
+	color: #fff;
+	box-shadow: var(--ts-glow);
+}
+
+.ts-btn--primary:hover,
+.ts-btn-primary .wp-block-button__link:hover {
+	background: var(--ts-accent-hover);
+	color: #fff;
+	transform: translateY(-1px);
+}
+
+.ts-btn-ghost .wp-block-button__link,
+.is-style-outline.ts-btn-ghost .wp-block-button__link {
+	background: var(--ts-surface);
+	color: var(--ts-strong);
+	border-color: color-mix(in srgb, var(--ts-accent) 55%, transparent);
+}
+
+.ts-btn-ghost .wp-block-button__link:hover {
+	background: var(--ts-accent-soft);
+	border-color: var(--ts-accent);
+}
+
+/* ---- Secțiuni pattern --------------------------------------------------- */
+
+.ts-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0 0 18px;
+	color: var(--ts-accent-bright);
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+}
+
+.ts-eyebrow::before {
+	content: "";
+	width: 34px;
+	height: 1px;
+	background: currentColor;
+}
+
+.ts-hero {
+	padding-block: clamp(56px, 9vw, 120px) clamp(40px, 6vw, 80px);
+}
+
+.ts-hero__title {
+	max-width: 15ch;
+	margin: 0 0 22px;
+	font-size: clamp(40px, 6.4vw, 78px);
+	line-height: 1.02;
+	letter-spacing: -0.045em;
+	font-weight: 800;
+}
+
+.ts-hero__lead {
+	max-width: 58ch;
+	margin: 0 0 32px;
+	color: var(--ts-muted);
+	font-size: clamp(17px, 1.6vw, 19px);
+	line-height: 1.7;
+}
+
+.ts-hero__actions {
+	gap: 12px;
+}
+
+.ts-hero__points {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 26px;
+	margin: 30px 0 0;
+	padding: 0;
+	list-style: none;
+	color: var(--ts-text-2);
+	font-size: 15px;
+}
+
+.ts-hero__points li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.ts-hero__points li::before {
+	content: "";
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--ts-accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234cb8ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+.ts-section {
+	padding-block: clamp(48px, 7vw, 96px);
+}
+
+.ts-section__title {
+	margin: 0 0 32px;
+	font-size: clamp(30px, 4vw, 48px);
+	line-height: 1.08;
+}
+
+.ts-section__head {
+	margin-bottom: 28px;
+	gap: 16px;
+}
+
+.ts-section__head .ts-section__title {
+	margin: 0;
+}
+
+.ts-link-arrow {
+	margin: 0;
+}
+
+.ts-link-arrow a {
+	color: var(--ts-accent-bright);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* Grila de categorii */
+.ts-cats {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.ts-cat {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 22px;
+	min-height: 150px;
+	background: linear-gradient(180deg, var(--ts-surface-2), var(--ts-surface));
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius);
+	color: var(--ts-text);
+	text-decoration: none;
+	overflow: hidden;
+	transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.ts-cat:hover {
+	border-color: color-mix(in srgb, var(--ts-accent) 55%, transparent);
+	transform: translateY(-3px);
+	box-shadow: var(--ts-shadow-hover);
+	color: var(--ts-strong);
+}
+
+.ts-cat__icon {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 14px;
+	border-radius: 14px;
+	background: var(--ts-accent-soft);
+	border: 1px solid color-mix(in srgb, var(--ts-accent) 25%, transparent);
+	color: var(--ts-accent-bright);
+}
+
+.ts-cat__icon .ts-icon {
+	width: 24px;
+	height: 24px;
+}
+
+.ts-cat__name {
+	font-weight: 750;
+	font-size: 17px;
+}
+
+.ts-cat__meta {
+	color: var(--ts-muted);
+	font-size: 13px;
+	line-height: 1.45;
+}
+
+@media (max-width: 1100px) {
+	.ts-cats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+	.ts-cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+	.ts-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+	.ts-cat { padding: 16px; min-height: 0; }
+	.ts-cat__icon { width: 42px; height: 42px; margin-bottom: 10px; }
+}
+
+/* Banda de încredere */
+.ts-trust-strip {
+	width: min(calc(100% - 32px), var(--ts-shell));
+	margin-inline: auto;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius);
+	overflow: hidden;
+}
+
+.ts-trust-strip__item {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 22px 24px;
+	border-right: 1px solid var(--ts-line);
+}
+
+.ts-trust-strip__item:last-child {
+	border-right: 0;
+}
+
+.ts-trust-strip__item .ts-icon {
+	width: 28px;
+	height: 28px;
+	color: var(--ts-accent-bright);
+}
+
+.ts-trust-strip__item strong {
+	display: block;
+	color: var(--ts-text);
+	font-size: 15.5px;
+}
+
+.ts-trust-strip__item span {
+	display: block;
+	color: var(--ts-muted);
+	font-size: 13.5px;
+	line-height: 1.4;
+}
+
+@media (max-width: 960px) {
+	.ts-trust-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ts-trust-strip__item:nth-child(2) { border-right: 0; }
+	.ts-trust-strip__item:nth-child(-n+2) { border-bottom: 1px solid var(--ts-line); }
+}
+
+@media (max-width: 520px) {
+	.ts-trust-strip { grid-template-columns: 1fr; }
+	.ts-trust-strip__item { border-right: 0; border-bottom: 1px solid var(--ts-line); padding: 16px 18px; }
+	.ts-trust-strip__item:last-child { border-bottom: 0; }
+}
+
+/* Banner */
+.ts-banner {
+	position: relative;
+	margin-block: clamp(32px, 5vw, 64px);
+	padding: clamp(32px, 5vw, 64px) !important;
+	background:
+		radial-gradient(70% 120% at 100% 0%, color-mix(in srgb, var(--ts-accent) 28%, transparent), transparent 60%),
+		linear-gradient(135deg, var(--ts-surface-2), var(--ts-banner-end));
+	border: 1px solid color-mix(in srgb, var(--ts-accent) 30%, transparent);
+	border-radius: calc(var(--ts-radius) + 6px);
+	overflow: hidden;
+}
+
+.ts-banner__title {
+	max-width: 20ch;
+	margin: 0 0 14px;
+	font-size: clamp(28px, 3.6vw, 44px);
+	line-height: 1.1;
+}
+
+.ts-banner p:not(.ts-eyebrow) {
+	max-width: 60ch;
+	color: var(--ts-text-2);
+}
+
+/* FAQ */
+.ts-faq .wp-block-details {
+	margin: 0 0 10px;
+	padding: 0;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius-sm);
+}
+
+.ts-faq .wp-block-details summary {
+	position: relative;
+	padding: 20px 56px 20px 22px;
+	color: var(--ts-text);
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ts-faq .wp-block-details summary::-webkit-details-marker {
+	display: none;
+}
+
+.ts-faq .wp-block-details summary::after {
+	content: "+";
+	position: absolute;
+	right: 22px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--ts-accent-bright);
+	font-size: 22px;
+	font-weight: 400;
+	transition: transform 0.2s;
+}
+
+.ts-faq .wp-block-details[open] summary::after {
+	transform: translateY(-50%) rotate(45deg);
+}
+
+.ts-faq .wp-block-details > p {
+	margin: 0;
+	padding: 0 22px 20px;
+	color: var(--ts-muted);
+}
+
+/* ---- Butoane plutitoare (dreapta jos): butonul configurabil + WhatsApp ----- */
+
+.ts-fabs {
+	position: fixed;
+	right: 18px;
+	bottom: 18px;
+	z-index: 90;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 12px;
+}
+
+.ts-fab {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	padding: 12px 18px;
+	font-weight: 800;
+	font-size: 15px;
+	line-height: 1.3;
+	text-decoration: none;
+	border-radius: 999px;
+	transition: transform 0.2s;
+}
+
+.ts-fab:hover {
+	transform: translateY(-2px);
+}
+
+.ts-whatsapp {
+	background: #25d366;
+	color: #06210f;
+	box-shadow: 0 12px 30px rgba(37, 211, 102, 0.3);
+}
+
+.ts-whatsapp:hover {
+	color: #06210f;
+}
+
+/* Butonul configurabil din Tech Store → Setări → Contact și header */
+.ts-fab--extra {
+	background: var(--ts-accent-solid);
+	color: #fff;
+	box-shadow: var(--ts-glow);
+}
+
+.ts-fab--extra:hover {
+	background: var(--ts-accent-hover);
+	color: #fff;
+}
+
+.ts-fab .ts-icon {
+	width: 22px;
+	height: 22px;
+}
+
+/* Butonul „înapoi sus” al Blocksy stătea peste butoanele plutitoare: îl ridicăm deasupra lor */
+.ts-has-fab .ct-back-to-top {
+	bottom: 84px !important;
+}
+
+.ts-has-fab2 .ct-back-to-top {
+	bottom: 144px !important;
+}
+
+/* Pe mobil, butoanele plutitoare (și bara fixă de pe produs) nu mai acoperă ultimul rând din footer */
+@media (max-width: 600px) {
+	.ts-has-fab .ts-footer__legal,
+	.ts-has-sticky-atc .ts-footer__legal {
+		padding-bottom: 84px;
+	}
+
+	.ts-has-fab2 .ts-footer__legal {
+		padding-bottom: 144px;
+	}
+
+	/* Pe produs, butoanele stau deasupra barei fixe (88px), deci footer-ul are nevoie de mai mult loc */
+	body.single-product.ts-has-fab .ts-footer__legal {
+		padding-bottom: 150px;
+	}
+
+	body.single-product.ts-has-fab2 .ts-footer__legal {
+		padding-bottom: 210px;
+	}
+}
+
+@media (max-width: 600px) {
+	.ts-fab { padding: 13px; }
+	.ts-fab span { display: none; }
+	/* Pe pagina de produs, deasupra barei fixe „Adaugă în coș” */
+	body.single-product .ts-fabs { bottom: 88px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ---- Șablonul „Tech Store – pagină completă” ---------------------------- */
+
+.ts-landing {
+	padding-bottom: clamp(32px, 5vw, 64px);
+}
+
+/* Fiecare secțiune de pe primul nivel stă în containerul site-ului */
+.ts-landing > * {
+	width: min(calc(100% - 32px), var(--ts-shell));
+	max-width: none;
+	margin-inline: auto;
+	margin-block: 0;
+}
+
+/*
+ * Secțiunile imbricate nu primesc lățimea și centrarea „constrained” din WordPress
+ * (max-width + margin auto !important); textele stau aliniate la stânga.
+ */
+.ts-landing .is-layout-constrained > * {
+	max-width: none;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+/* Lățimile de lectură ale textelor (specificitate mai mare decât regula de mai sus) */
+/*
+ * Hero: titlul, textul și butoanele au aceeași lățime (680px ≈ 58 de caractere la 19px),
+ * deci marginile din stânga și din dreapta se aliniază. Butoanele sunt egale și mari.
+ */
+.ts-landing .ts-hero {
+	--ts-hero-w: 680px;
+}
+
+.ts-landing .ts-hero .ts-hero__title,
+.ts-landing .ts-hero .ts-hero__lead,
+.ts-landing .ts-hero .ts-hero__actions {
+	max-width: min(100%, var(--ts-hero-w));
+}
+
+.ts-landing .ts-hero .ts-hero__actions {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.ts-landing .ts-hero .ts-hero__actions .wp-block-button {
+	width: 100%;
+	margin: 0;
+}
+
+.ts-landing .ts-hero .ts-hero__actions .wp-block-button__link {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 62px;
+	padding-inline: 20px;
+	font-size: 17.5px;
+	text-align: center;
+}
+
+@media (max-width: 560px) {
+	.ts-landing .ts-hero .ts-hero__actions {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Secțiunea Asamblare: totul pe centru */
+.ts-banner {
+	text-align: center;
+}
+
+.ts-landing .ts-banner.is-layout-constrained > * {
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.ts-landing .ts-banner .ts-banner__title { max-width: 22ch; }
+.ts-landing .ts-banner p:not(.ts-eyebrow) { max-width: 62ch; }
+
+.ts-landing .ts-banner .ts-eyebrow {
+	justify-content: center;
+}
+
+.ts-banner .ts-eyebrow::after {
+	content: "";
+	width: 34px;
+	height: 1px;
+	background: currentColor;
+}
+
+.ts-landing .ts-banner .wp-block-buttons {
+	justify-content: center;
+}
+
+.ts-landing > .ts-banner {
+	width: min(calc(100% - 32px), var(--ts-shell));
+}
+
+.ts-landing .wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* Lățimea secțiunilor include padding-ul (altfel bannerul iese din container) */
+.ts-landing > *,
+.ts-banner,
+.ts-trust-strip,
+.ts-cat {
+	box-sizing: border-box;
+}
+
+/* Titlu de secțiune + link pe același rând, indiferent de stilurile de layout ale editorului */
+.ts-section__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+}
+
+/* Pe mobil, bara de sus fără telefon/email ar rămâne goală: o ascundem */
+@media (max-width: 720px) {
+	.ts-utility--no-links {
+		display: none;
+	}
+}
+
+/* ---- Footer cu informații ------------------------------------------------ */
+
+.ts-footer {
+	background: var(--ts-deep);
+	color: var(--ts-deep-text);
+	border-top: 1px solid rgba(255, 255, 255, 0.06);
+	font-size: 14.5px;
+}
+
+.ts-footer__inner {
+	width: min(calc(100% - 32px), var(--ts-shell));
+	margin-inline: auto;
+	padding-block: clamp(40px, 6vw, 64px) 32px;
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+	gap: 32px;
+}
+
+.ts-footer__name {
+	margin: 0 0 10px;
+	color: var(--ts-deep-strong);
+	font-size: 22px;
+	font-weight: 800;
+	letter-spacing: -0.02em;
+}
+
+.ts-footer__about {
+	margin: 0 0 16px;
+	max-width: 36ch;
+	line-height: 1.6;
+}
+
+.ts-footer__title {
+	margin: 0 0 14px;
+	color: var(--ts-deep-strong);
+	font-size: 13px;
+	font-weight: 800;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.ts-footer__links,
+.ts-footer__contact {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ts-footer__links li,
+.ts-footer__contact li {
+	margin: 0 0 9px;
+}
+
+.ts-footer__contact li {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.ts-footer a {
+	display: inline-flex;
+	align-items: center;
+	gap: 9px;
+	color: var(--ts-deep-link);
+	text-decoration: none;
+	transition: color 0.15s;
+}
+
+.ts-footer a:hover {
+	color: var(--ts-deep-strong);
+}
+
+.ts-footer .ts-icon {
+	width: 16px;
+	height: 16px;
+	color: var(--ts-accent-bright);
+}
+
+.ts-footer__badges {
+	display: grid;
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.ts-footer .ts-badge-link {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	padding: 10px 14px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: var(--ts-radius-xs);
+	line-height: 1.35;
+}
+
+.ts-footer .ts-badge-link strong {
+	color: var(--ts-deep-strong);
+	font-size: 13px;
+	letter-spacing: 0.08em;
+}
+
+.ts-footer .ts-badge-link span {
+	font-size: 13px;
+}
+
+.ts-footer .ts-badge-link:hover {
+	border-color: rgba(255, 255, 255, 0.25);
+}
+
+.ts-footer__pay {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	margin: 0;
+	font-size: 13.5px;
+}
+
+.ts-footer__legal {
+	width: min(calc(100% - 32px), var(--ts-shell));
+	margin-inline: auto;
+	padding: 18px 0 22px;
+	border-top: 1px solid rgba(255, 255, 255, 0.08);
+	font-size: 13px;
+}
+
+.ts-footer__legal p {
+	margin: 0;
+}
+
+/* Rândul „Copyright © …” din footer-ul Blocksy: dublura copyright-ului de mai sus */
+.ts-hide-blocksy-copyright #footer [data-row="bottom"] {
+	display: none;
+}
+
+@media (max-width: 960px) {
+	.ts-footer__inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+	.ts-footer__inner { grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* ---- Pagini legale ------------------------------------------------------- */
+
+.ts-legal-note {
+	padding: 12px 16px;
+	background: var(--ts-accent-soft);
+	border-left: 3px solid var(--ts-accent);
+	border-radius: var(--ts-radius-xs);
+	color: var(--ts-text-2);
+	font-size: 14px;
+}
+
+.ts-missing {
+	padding: 1px 6px;
+	background: rgba(255, 181, 71, 0.15);
+	border: 1px dashed var(--ts-amber);
+	border-radius: 4px;
+	color: var(--ts-amber) !important;
+	font-size: 0.92em;
+	font-weight: 600;
+	text-decoration: none !important;
+}
+
+/* ---- FPS Brands ---------------------------------------------------------- */
+
+.ts-brands {
+	padding-block: clamp(48px, 7vw, 96px);
+}
+
+.ts-brands .ts-section__title {
+	margin-bottom: 14px;
+}
+
+.ts-brands__lead {
+	max-width: 62ch;
+	margin: 0 0 32px;
+	color: var(--ts-muted);
+	font-size: clamp(16px, 1.5vw, 18px);
+	line-height: 1.65;
+}
+
+.ts-brands__grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 14px;
+}
+
+.ts-brand {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	box-sizing: border-box;
+	min-height: 220px;
+	padding: 24px;
+	background: linear-gradient(180deg, var(--ts-surface-2), var(--ts-surface));
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius);
+	color: var(--ts-text);
+	text-decoration: none;
+	overflow: hidden;
+	transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+a.ts-brand:hover {
+	border-color: color-mix(in srgb, var(--ts-accent) 55%, transparent);
+	transform: translateY(-3px);
+	box-shadow: var(--ts-shadow-hover);
+	color: var(--ts-strong);
+}
+
+.ts-brand__icon {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin-bottom: 12px;
+	border-radius: 14px;
+	background: var(--ts-accent-soft);
+	border: 1px solid color-mix(in srgb, var(--ts-accent) 25%, transparent);
+	color: var(--ts-accent-bright);
+}
+
+.ts-brand__icon .ts-icon {
+	width: 24px;
+	height: 24px;
+}
+
+.ts-brand__name {
+	font-size: 18px;
+	font-weight: 750;
+	letter-spacing: -0.01em;
+}
+
+.ts-brand__text {
+	color: var(--ts-muted);
+	font-size: 14.5px;
+	line-height: 1.55;
+}
+
+.ts-brand__cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: auto;
+	padding-top: 16px;
+	color: var(--ts-accent-bright);
+	font-size: 14.5px;
+	font-weight: 700;
+}
+
+.ts-brand__cta .ts-icon {
+	width: 16px;
+	height: 16px;
+	transition: transform 0.2s;
+}
+
+a.ts-brand:hover .ts-brand__cta .ts-icon {
+	transform: translateX(4px);
+}
+
+.ts-brand.is-soon .ts-brand__cta {
+	color: var(--ts-muted);
+}
+
+/* Panoul de service, sub carduri */
+.ts-brands__service {
+	display: flex;
+	align-items: center;
+	gap: clamp(18px, 3vw, 32px);
+	margin-top: 14px;
+	padding: clamp(22px, 3.5vw, 36px);
+	background:
+		radial-gradient(70% 140% at 100% 0%, color-mix(in srgb, var(--ts-accent) 22%, transparent), transparent 60%),
+		linear-gradient(135deg, var(--ts-surface-2), var(--ts-banner-end));
+	border: 1px solid color-mix(in srgb, var(--ts-accent) 30%, transparent);
+	border-radius: calc(var(--ts-radius) + 6px);
+}
+
+.ts-brands__service-icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 64px;
+	height: 64px;
+	border-radius: 18px;
+	background: var(--ts-accent-soft);
+	border: 1px solid color-mix(in srgb, var(--ts-accent) 30%, transparent);
+	color: var(--ts-accent-bright);
+}
+
+.ts-brands__service-icon .ts-icon {
+	width: 30px;
+	height: 30px;
+}
+
+.ts-brands__service-body {
+	flex: 1;
+	min-width: 0;
+}
+
+.ts-brands__service-body h3 {
+	margin: 0 0 8px;
+	font-size: clamp(20px, 2.2vw, 26px);
+}
+
+.ts-brands__service-body p {
+	max-width: 62ch;
+	margin: 0 0 14px;
+	color: var(--ts-text-2);
+	line-height: 1.65;
+}
+
+.ts-brands__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.ts-brands__chips li {
+	padding: 4px 12px;
+	background: var(--ts-surface);
+	border: 1px solid var(--ts-line-strong);
+	border-radius: 999px;
+	color: var(--ts-text-2);
+	font-size: 13px;
+	font-weight: 650;
+}
+
+.ts-brands__service .ts-btn {
+	flex: none;
+}
+
+@media (max-width: 1100px) {
+	.ts-brands__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+	.ts-brands__service {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.ts-brands__service .ts-btn {
+		width: 100%;
+	}
+}
+
+@media (max-width: 560px) {
+	.ts-brands__grid { grid-template-columns: 1fr; }
+	.ts-brand { min-height: 0; }
+}
+
+/* ---- Pagina Contact ------------------------------------------------------ */
+
+/* Cardurile stau unul sub altul, pe toată lățimea: iconiță, text și buton pe același rând */
+.ts-contact {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 12px;
+	margin: 28px 0;
+}
+
+.ts-contact__card {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	grid-template-areas:
+		"icon label cta"
+		"icon value cta";
+	align-items: center;
+	column-gap: 18px;
+	row-gap: 2px;
+	box-sizing: border-box;
+	padding: 18px 22px;
+	background: linear-gradient(180deg, var(--ts-surface-2), var(--ts-surface));
+	border: 1px solid var(--ts-line);
+	border-radius: var(--ts-radius);
+	color: var(--ts-text);
+	text-decoration: none;
+	transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+a.ts-contact__card:hover {
+	border-color: color-mix(in srgb, var(--ts-accent) 55%, transparent);
+	transform: translateY(-2px);
+	box-shadow: var(--ts-shadow-hover);
+	color: var(--ts-strong);
+}
+
+.ts-contact__icon {
+	grid-area: icon;
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 14px;
+	background: var(--ts-accent-soft);
+	border: 1px solid color-mix(in srgb, var(--ts-accent) 25%, transparent);
+	color: var(--ts-accent-bright);
+}
+
+.ts-contact__icon .ts-icon {
+	width: 24px;
+	height: 24px;
+}
+
+.ts-contact__label {
+	grid-area: label;
+	align-self: end;
+	color: var(--ts-muted);
+	font-size: 12.5px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.ts-contact__value {
+	grid-area: value;
+	align-self: start;
+	font-size: 19px;
+	font-weight: 750;
+	letter-spacing: -0.01em;
+	overflow-wrap: anywhere;
+}
+
+.ts-contact__cta {
+	grid-area: cta;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	color: var(--ts-accent-bright);
+	font-size: 14.5px;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.ts-contact__cta .ts-icon {
+	width: 16px;
+	height: 16px;
+	transition: transform 0.2s;
+}
+
+a.ts-contact__card:hover .ts-contact__cta .ts-icon {
+	transform: translateX(4px);
+}
+
+/* Pe telefon, butonul coboară sub text, ca valoarea (email, adresă) să aibă toată lățimea */
+@media (max-width: 560px) {
+	.ts-contact__card {
+		grid-template-columns: auto minmax(0, 1fr);
+		grid-template-areas:
+			"icon label"
+			"icon value"
+			"cta cta";
+		padding: 16px 18px;
+		column-gap: 14px;
+	}
+
+	.ts-contact__cta {
+		padding-top: 12px;
+	}
+
+	.ts-contact__value {
+		font-size: 17px;
+	}
+}
+
+.ts-contact__empty {
+	padding: 12px 16px;
+	background: var(--ts-accent-soft);
+	border-left: 3px solid var(--ts-accent);
+	border-radius: var(--ts-radius-xs);
+	color: var(--ts-text-2);
+	font-size: 14px;
+}
