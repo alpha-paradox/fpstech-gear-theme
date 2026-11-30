@@ -18,6 +18,35 @@
 	var app = root.querySelector('.tsc__app');
 	var CFG = JSON.parse(cfgEl.textContent);
 	var STORE_KEY = 'ts_configurator_v1';
+	var I18N = CFG.i18n || {};
+
+	// Adresa REST poate avea deja parametri (ex. ?ts_lang=hu): ii pastram si ii combinam cu ai cererii.
+	var REST_PARTS = String(CFG.rest).split('?');
+	function restUrl(path, query) {
+		var qs = [query, REST_PARTS[1]].filter(Boolean).join('&');
+		return REST_PARTS[0] + path + (qs ? '?' + qs : '');
+	}
+
+	/** Traducerea unui text românesc (cheia); fără traducere rămâne textul original. */
+	function t(text) {
+		return Object.prototype.hasOwnProperty.call(I18N, text) ? I18N[text] : text;
+	}
+
+	/** Înlocuiește %1$s, %2$s… în ordinea argumentelor (traducerile pot muta valorile). */
+	function fmt(text) {
+		var args = Array.prototype.slice.call(arguments, 1);
+		return text.replace(/%(\d+)\$s/g, function (m, n) {
+			var v = args[parseInt(n, 10) - 1];
+			return v === undefined ? '' : String(v);
+		});
+	}
+
+	/** Text pentru innerHTML. */
+	function esc(text) {
+		return String(text).replace(/[&<>"']/g, function (c) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+		});
+	}
 
 	var state = {
 		selected: {}, // slot => produs
@@ -73,7 +102,11 @@
 	}
 
 	/** „Memorie RAM” → „memorie RAM” (doar prima literă, ca să rămână RAM, SSD etc.). */
-	function lowerFirst(text) { return text.charAt(0).toLowerCase() + text.slice(1); }
+	/** Prima literă mică, dar nu și la acronime („RAM memória” rămâne așa, nu „rAM memória”). */
+	function lowerFirst(text) {
+		if (/^[A-Z]{2,}/.test(text)) { return text; }
+		return text.charAt(0).toLowerCase() + text.slice(1);
+	}
 
 	function norm(v) { return String(v || '').toUpperCase().replace(/[\s\-_]+/g, ''); }
 
@@ -99,11 +132,11 @@
 		var gpu = 0;
 		if (sel.cpu) {
 			cpu = sel.cpu.watt || 125;
-			if (!sel.cpu.watt) { assumed.push('procesor'); }
+			if (!sel.cpu.watt) { assumed.push(t('procesor')); }
 		}
 		if (sel.gpu) {
 			gpu = sel.gpu.watt || 250;
-			if (!sel.gpu.watt) { assumed.push('placa video'); }
+			if (!sel.gpu.watt) { assumed.push(t('placa video')); }
 		}
 		var estimate = cpu + gpu + 75; // placă de bază, RAM, stocare, ventilatoare
 		var recommended = Math.ceil((estimate * CFG.psuHeadroom) / 50) * 50;
@@ -121,44 +154,44 @@
 		if (sel.cpu && sel.mb) {
 			if (sel.cpu.socket.length && sel.mb.socket.length) {
 				if (!intersects(sel.cpu.socket, sel.mb.socket)) {
-					err('cpu', 'mb', 'Socket diferit: procesorul e ' + sel.cpu.socket.join('/') + ', placa de bază e ' + sel.mb.socket.join('/') + '.');
+					err('cpu', 'mb', fmt(t('Socket diferit: procesorul e %1$s, placa de bază e %2$s.'), sel.cpu.socket.join('/'), sel.mb.socket.join('/')));
 				}
 			} else {
-				warn('cpu', 'mb', 'Socket-ul nu a putut fi verificat (lipsește la ' + (sel.cpu.socket.length ? 'placa de bază' : 'procesor') + ').');
+				warn('cpu', 'mb', fmt(t('Socket-ul nu a putut fi verificat (lipsește la %1$s).'), t(sel.cpu.socket.length ? 'placa de bază' : 'procesor')));
 			}
 		}
 		if (sel.ram && sel.mb) {
 			if (sel.ram.mem.length && sel.mb.mem.length) {
 				if (!intersects(sel.ram.mem, sel.mb.mem)) {
-					err('ram', 'mb', 'Memoria ' + sel.ram.mem.join('/') + ' nu e suportată de placa de bază (' + sel.mb.mem.join('/') + ').');
+					err('ram', 'mb', fmt(t('Memoria %1$s nu e suportată de placa de bază (%2$s).'), sel.ram.mem.join('/'), sel.mb.mem.join('/')));
 				}
 			} else {
-				warn('ram', 'mb', 'Tipul memoriei nu a putut fi verificat cu placa de bază.');
+				warn('ram', 'mb', t('Tipul memoriei nu a putut fi verificat cu placa de bază.'));
 			}
 		}
 		if (sel.ram && sel.cpu && sel.ram.mem.length && sel.cpu.mem.length && !intersects(sel.ram.mem, sel.cpu.mem)) {
-			err('ram', 'cpu', 'Procesorul suportă ' + sel.cpu.mem.join('/') + ', nu ' + sel.ram.mem.join('/') + '.');
+			err('ram', 'cpu', fmt(t('Procesorul suportă %1$s, nu %2$s.'), sel.cpu.mem.join('/'), sel.ram.mem.join('/')));
 		}
 		if (sel.mb && sel.case) {
 			var mbRank = formRank(sel.mb.form, 'min');
 			var caseRank = formRank(sel.case.form, 'max');
 			if (mbRank && caseRank) {
 				if (mbRank > caseRank) {
-					err('mb', 'case', 'Placa de bază (' + sel.mb.form.join('/') + ') nu încape în carcasă (' + sel.case.form.join('/') + ').');
+					err('mb', 'case', fmt(t('Placa de bază (%1$s) nu încape în carcasă (%2$s).'), sel.mb.form.join('/'), sel.case.form.join('/')));
 				}
 			} else {
-				warn('mb', 'case', 'Formatul plăcii de bază nu a putut fi verificat cu carcasa.');
+				warn('mb', 'case', t('Formatul plăcii de bază nu a putut fi verificat cu carcasa.'));
 			}
 		}
 		if (sel.cooler && sel.cpu && sel.cooler.socket.length && sel.cpu.socket.length && !intersects(sel.cpu.socket, sel.cooler.socket)) {
-			err('cooler', 'cpu', 'Coolerul nu suportă socket-ul ' + sel.cpu.socket.join('/') + '.');
+			err('cooler', 'cpu', fmt(t('Coolerul nu suportă socket-ul %1$s.'), sel.cpu.socket.join('/')));
 		}
 		if (sel.psu) {
 			var p = power(sel);
 			if (!sel.psu.watt) {
-				warn('psu', 'psu', 'Puterea sursei nu e specificată; verificați-o manual.');
+				warn('psu', 'psu', t('Puterea sursei nu e specificată; verificați-o manual.'));
 			} else if (p.relevant && sel.psu.watt < p.recommended) {
-				err('psu', sel.gpu ? 'gpu' : 'cpu', 'Sursa de ' + sel.psu.watt + ' W e sub puterea recomandată (' + p.recommended + ' W).');
+				err('psu', sel.gpu ? 'gpu' : 'cpu', fmt(t('Sursa de %1$s W e sub puterea recomandată (%2$s W).'), sel.psu.watt, p.recommended));
 			}
 		}
 		return out;
@@ -187,7 +220,7 @@
 	function loadSlot(slot, search) {
 		var key = slot + '|' + (search || '');
 		if (state.lists[key]) { return Promise.resolve(state.lists[key]); }
-		var url = CFG.rest + 'products?slot=' + encodeURIComponent(slot) + '&search=' + encodeURIComponent(search || '');
+		var url = restUrl('products', 'slot=' + encodeURIComponent(slot) + '&search=' + encodeURIComponent(search || ''));
 		return fetchJSON(url).then(function (data) {
 			state.lists[key] = data.items || [];
 			return state.lists[key];
@@ -220,7 +253,7 @@
 		}
 		var ids = Object.keys(pairs).map(function (k) { return pairs[k]; });
 		if (!ids.length) { return Promise.resolve(); }
-		return fetchJSON(CFG.rest + 'items?ids=' + ids.join(',')).then(function (data) {
+		return fetchJSON(restUrl('items', 'ids=' + ids.join(','))).then(function (data) {
 			var byId = {};
 			(data.items || []).forEach(function (p) { byId[p.id] = p; });
 			Object.keys(pairs).forEach(function (slot) {
@@ -262,14 +295,14 @@
 	function clearAll() {
 		var n = selectedCount();
 		if (!n && !state.assembly) { return; }
-		var question = n > 1 ? 'Eliminați toate cele ' + n + ' componente alese?' : (n === 1 ? 'Eliminați componenta aleasă?' : 'Eliminați serviciul de asamblare ales?');
+		var question = n > 1 ? fmt(t('Eliminați toate cele %1$s componente alese?'), n) : (n === 1 ? t('Eliminați componenta aleasă?') : t('Eliminați serviciul de asamblare ales?'));
 		if (!window.confirm(question)) { return; }
 		state.selected = {};
 		state.assembly = false;
 		save();
 		stripConfigParam();
 		render();
-		announce('Toate componentele au fost eliminate.');
+		announce(t('Toate componentele au fost eliminate.'));
 		var first = app.querySelector('.tsc-choose');
 		if (first && first.focus) { first.focus({ preventScroll: true }); }
 	}
@@ -296,7 +329,7 @@
 		var head = el('div', { class: 'tsc-slot__head' }, [
 			el('span', { class: 'tsc-slot__icon', html: def.icon }),
 			el('div', { class: 'tsc-slot__titles' }, [
-				el('span', { class: 'tsc-slot__label' }, [def.label, def.required ? null : el('em', { class: 'tsc-slot__opt', text: 'opțional' })]),
+				el('span', { class: 'tsc-slot__label' }, [def.label, def.required ? null : el('em', { class: 'tsc-slot__opt', text: t('opțional') })]),
 				el('span', { class: 'tsc-slot__hint', text: def.hint })
 			])
 		]);
@@ -313,14 +346,14 @@
 				el('div', { class: 'tsc-pick__side' }, [
 					el('span', { class: 'tsc-pick__price', text: money(product.price) }),
 					el('div', { class: 'tsc-pick__actions' }, [
-						el('button', { type: 'button', class: 'tsc-link', text: 'Schimbă', onclick: function () { openModal(def.key); } }),
-						el('button', { type: 'button', class: 'tsc-link tsc-link--muted', text: 'Elimină', onclick: function () { delete state.selected[def.key]; save(); render(); } })
+						el('button', { type: 'button', class: 'tsc-link', text: t('Schimbă'), onclick: function () { openModal(def.key); } }),
+						el('button', { type: 'button', class: 'tsc-link tsc-link--muted', text: t('Elimină'), onclick: function () { delete state.selected[def.key]; save(); render(); } })
 					])
 				])
 			]);
 		} else {
 			body = el('button', { type: 'button', class: 'tsc-choose', onclick: function () { openModal(def.key); } }, [
-				el('span', { text: 'Alege ' + lowerFirst(def.label) }),
+				el('span', { text: fmt(t('Alege %1$s'), lowerFirst(def.label)) }),
 				el('span', { class: 'tsc-choose__icon', html: CFG.icons.arrow })
 			]);
 		}
@@ -355,24 +388,24 @@
 
 		var status;
 		if (!count) {
-			status = el('p', { class: 'tsc-status', text: 'Alegeți prima componentă, de preferat procesorul.' });
+			status = el('p', { class: 'tsc-status', text: t('Alegeți prima componentă, de preferat procesorul.') });
 		} else if (errors.length) {
-			status = el('p', { class: 'tsc-status is-error', text: errors.length === 1 ? 'O incompatibilitate de rezolvat.' : errors.length + ' incompatibilități de rezolvat.' });
+			status = el('p', { class: 'tsc-status is-error', text: errors.length === 1 ? t('O incompatibilitate de rezolvat.') : fmt(t('%1$s incompatibilități de rezolvat.'), errors.length) });
 		} else if (missing.length) {
-			status = el('p', { class: 'tsc-status is-info', text: 'Compatibil până acum. Mai lipsesc: ' + missing.join(', ') + '.' });
+			status = el('p', { class: 'tsc-status is-info', text: fmt(t('Compatibil până acum. Mai lipsesc: %1$s.'), missing.join(', ')) });
 		} else {
-			status = el('p', { class: 'tsc-status is-ok', html: CFG.icons.check + '<span>Configurație completă și compatibilă.</span>' });
+			status = el('p', { class: 'tsc-status is-ok', html: CFG.icons.check + '<span>' + esc(t('Configurație completă și compatibilă.')) + '</span>' });
 		}
 
 		var infos = [];
 		if (p.relevant) {
-			infos.push(el('li', { html: CFG.icons.bolt + '<span>Consum estimat ~' + p.estimate + ' W · sursă recomandată ≥ ' + p.recommended + ' W' + (p.assumed.length ? ' (estimare: lipsește consumul pentru ' + p.assumed.join(', ') + ')' : '') + '</span>' }));
+			infos.push(el('li', { html: CFG.icons.bolt + '<span>' + esc(fmt(t('Consum estimat ~%1$s W · sursă recomandată ≥ %2$s W'), p.estimate, p.recommended) + (p.assumed.length ? ' ' + fmt(t('(estimare: lipsește consumul pentru %1$s)'), p.assumed.join(', ')) : '')) + '</span>' }));
 		}
 		if (count && !state.selected.gpu) {
-			infos.push(el('li', { text: 'Fără placă video: procesorul trebuie să aibă grafică integrată.' }));
+			infos.push(el('li', { text: t('Fără placă video: procesorul trebuie să aibă grafică integrată.') }));
 		}
 		if (state.selected.cpu && !state.selected.cooler) {
-			infos.push(el('li', { text: 'Fără cooler separat: verificați că procesorul include cooler în cutie (varianta „Box”).' }));
+			infos.push(el('li', { text: t('Fără cooler separat: verificați că procesorul include cooler în cutie (varianta „Box”).') }));
 		}
 		warns.forEach(function (w) { infos.push(el('li', { class: 'is-warn', text: w.msg })); });
 
@@ -391,32 +424,32 @@
 			type: 'submit',
 			class: 'tsc-btn tsc-btn--primary',
 			disabled: !count || errors.length ? true : null,
-			text: errors.length ? 'Rezolvați incompatibilitățile' : 'Adaugă configurația în coș'
+			text: errors.length ? t('Rezolvați incompatibilitățile') : t('Adaugă configurația în coș')
 		}));
 
 		var assembly = CFG.assembly ? el('label', { class: 'tsc-assembly' }, [
 			el('input', { type: 'checkbox', checked: state.assembly ? true : null, onchange: function (e) { state.assembly = e.target.checked; save(); render(); } }),
-			el('span', { text: 'Adaugă ' + CFG.assembly.name + ' (' + money(CFG.assembly.price) + ')' })
+			el('span', { text: fmt(t('Adaugă %1$s (%2$s)'), CFG.assembly.name, money(CFG.assembly.price)) })
 		]) : null;
 
 		var extra = [];
 		if (count) {
 			if (CFG.whatsapp) {
-				extra.push(el('a', { class: 'tsc-btn tsc-btn--ghost', href: shareText('whatsapp'), target: '_blank', rel: 'noopener', text: 'Cere verificare pe WhatsApp' }));
+				extra.push(el('a', { class: 'tsc-btn tsc-btn--ghost', href: shareText('whatsapp'), target: '_blank', rel: 'noopener', text: t('Cere verificare pe WhatsApp') }));
 			} else if (CFG.email) {
-				extra.push(el('a', { class: 'tsc-btn tsc-btn--ghost', href: shareText('email'), text: 'Cere verificare pe email' }));
+				extra.push(el('a', { class: 'tsc-btn tsc-btn--ghost', href: shareText('email'), text: t('Cere verificare pe email') }));
 			}
 			extra.push(el('div', { class: 'tsc-mini' }, [
-				el('button', { type: 'button', class: 'tsc-link', text: 'Copiază link-ul configurației', onclick: copyLink }),
-				el('button', { type: 'button', class: 'tsc-link tsc-link--muted', text: 'Elimină tot', onclick: clearAll })
+				el('button', { type: 'button', class: 'tsc-link', text: t('Copiază link-ul configurației'), onclick: copyLink }),
+				el('button', { type: 'button', class: 'tsc-link tsc-link--muted', text: t('Elimină tot'), onclick: clearAll })
 			]));
 		}
 
-		return el('aside', { class: 'tsc-summary', 'aria-label': 'Rezumat configurație' }, [
-			el('p', { class: 'tsc-summary__title', text: 'Configurația ta' }),
+		return el('aside', { class: 'tsc-summary', 'aria-label': t('Rezumat configurație') }, [
+			el('p', { class: 'tsc-summary__title', text: t('Configurația ta') }),
 			lines.length ? el('ul', { class: 'tsc-summary__lines' }, lines) : null,
-			el('div', { class: 'tsc-summary__total' }, [el('span', { text: 'Total' }), el('strong', { text: money(total) })]),
-			el('p', { class: 'tsc-summary__vat', text: 'Prețuri cu TVA inclus. Transportul se calculează în coș.' }),
+			el('div', { class: 'tsc-summary__total' }, [el('span', { text: t('Total') }), el('strong', { text: money(total) })]),
+			el('p', { class: 'tsc-summary__vat', text: t('Prețuri cu TVA inclus. Transportul se calculează în coș.') }),
 			status,
 			infos.length ? el('ul', { class: 'tsc-summary__info' }, infos) : null,
 			assembly,
@@ -427,8 +460,8 @@
 	function render() {
 		var problems = checks(state.selected);
 		var toolbar = (selectedCount() || state.assembly) ? el('div', { class: 'tsc-toolbar' }, [
-			el('span', { class: 'tsc-toolbar__count', text: selectedCount() + ' din ' + CFG.slots.length + ' componente alese' }),
-			el('button', { type: 'button', class: 'tsc-btn tsc-btn--ghost tsc-btn--danger tsc-btn--sm tsc-clear', html: TRASH + '<span>Elimină tot</span>', onclick: clearAll })
+			el('span', { class: 'tsc-toolbar__count', text: fmt(t('%1$s din %2$s componente alese'), selectedCount(), CFG.slots.length) }),
+			el('button', { type: 'button', class: 'tsc-btn tsc-btn--ghost tsc-btn--danger tsc-btn--sm tsc-clear', html: TRASH + '<span>' + esc(t('Elimină tot')) + '</span>', onclick: clearAll })
 		]) : null;
 		var slots = el('div', { class: 'tsc-slots' }, [toolbar].concat(CFG.slots.map(function (def) { return renderSlot(def, problems); })));
 		var summary = renderSummary(problems);
@@ -437,8 +470,8 @@
 		Object.keys(state.selected).forEach(function (k) { total += state.selected[k].price; });
 		if (CFG.assembly && state.assembly) { total += CFG.assembly.price; }
 		var mbar = el('div', { class: 'tsc-mbar' }, [
-			el('div', {}, [el('span', { text: 'Total' }), el('strong', { text: money(total) })]),
-			el('button', { type: 'button', class: 'tsc-btn tsc-btn--primary', text: 'Vezi rezumatul', onclick: function () { summary.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })
+			el('div', {}, [el('span', { text: t('Total') }), el('strong', { text: money(total) })]),
+			el('button', { type: 'button', class: 'tsc-btn tsc-btn--primary', text: t('Vezi rezumatul'), onclick: function () { summary.scrollIntoView({ behavior: 'smooth', block: 'start' }); } })
 		]);
 
 		app.innerHTML = '';
@@ -459,10 +492,10 @@
 			'<div class="tsc-modal__backdrop" data-close></div>' +
 			'<div class="tsc-modal__panel">' +
 			'<div class="tsc-modal__head"><h2 id="tsc-modal-title" class="tsc-modal__title"></h2>' +
-			'<button type="button" class="tsc-modal__close" data-close aria-label="Închide">×</button></div>' +
+			'<button type="button" class="tsc-modal__close" data-close aria-label="' + esc(t('Închide')) + '">×</button></div>' +
 			'<div class="tsc-modal__tools">' +
-			'<input type="search" class="tsc-modal__search" placeholder="Caută după nume, model…" aria-label="Caută">' +
-			'<label class="tsc-modal__toggle"><input type="checkbox" class="tsc-modal__all"> <span>Arată și produsele incompatibile</span></label>' +
+			'<input type="search" class="tsc-modal__search" placeholder="' + esc(t('Caută după nume, model…')) + '" aria-label="' + esc(t('Caută')) + '">' +
+			'<label class="tsc-modal__toggle"><input type="checkbox" class="tsc-modal__all"> <span>' + esc(t('Arată și produsele incompatibile')) + '</span></label>' +
 			'</div>' +
 			'<div class="tsc-modal__list" tabindex="-1"></div>' +
 			'</div>';
@@ -489,7 +522,7 @@
 		state.modal.slot = slot;
 		state.modal.search = '';
 		modal.querySelector('.tsc-modal__search').value = '';
-		modal.querySelector('.tsc-modal__title').textContent = 'Alege ' + lowerFirst(slotDef(slot).label);
+		modal.querySelector('.tsc-modal__title').textContent = fmt(t('Alege %1$s'), lowerFirst(slotDef(slot).label));
 		modal.hidden = false;
 		document.documentElement.classList.add('tsc-lock');
 		modal.querySelector('.tsc-modal__search').focus();
@@ -505,7 +538,7 @@
 	function fillModal() {
 		var list = modal.querySelector('.tsc-modal__list');
 		var slot = state.modal.slot;
-		list.innerHTML = '<p class="tsc-modal__empty">Se încarcă produsele…</p>';
+		list.innerHTML = '<p class="tsc-modal__empty">' + esc(t('Se încarcă produsele…')) + '</p>';
 
 		loadSlot(slot, state.modal.search).then(function (items) {
 			if (state.modal.slot !== slot) { return; }
@@ -516,15 +549,15 @@
 
 			list.innerHTML = '';
 			if (!items.length) {
-				list.appendChild(el('p', { class: 'tsc-modal__empty', text: state.modal.search ? 'Niciun produs găsit pentru „' + state.modal.search + '”.' : 'Nu există încă produse disponibile în această categorie.' }));
+				list.appendChild(el('p', { class: 'tsc-modal__empty', text: state.modal.search ? fmt(t('Niciun produs găsit pentru „%1$s”.'), state.modal.search) : t('Nu există încă produse disponibile în această categorie.') }));
 				return;
 			}
 			if (!shown.length) {
-				list.appendChild(el('p', { class: 'tsc-modal__empty', text: 'Niciun produs compatibil cu componentele alese. Bifați „Arată și produsele incompatibile” sau schimbați o componentă aleasă anterior.' }));
+				list.appendChild(el('p', { class: 'tsc-modal__empty', text: t('Niciun produs compatibil cu componentele alese. Bifați „Arată și produsele incompatibile” sau schimbați o componentă aleasă anterior.') }));
 				return;
 			}
 			if (bad.length && !state.modal.showAll) {
-				list.appendChild(el('p', { class: 'tsc-modal__note', text: ok.length + ' compatibile · ' + bad.length + ' ascunse (incompatibile)' }));
+				list.appendChild(el('p', { class: 'tsc-modal__note', text: fmt(t('%1$s compatibile · %2$s ascunse (incompatibile)'), ok.length, bad.length) }));
 			}
 			shown.forEach(function (r) {
 				var p = r.p;
@@ -542,7 +575,7 @@
 							type: 'button',
 							class: 'tsc-btn ' + (r.problems.length ? 'tsc-btn--ghost' : 'tsc-btn--primary') + ' tsc-btn--sm',
 							disabled: r.problems.length ? true : null,
-							text: current ? 'Ales' : (r.problems.length ? 'Incompatibil' : 'Alege'),
+							text: current ? t('Ales') : (r.problems.length ? t('Incompatibil') : t('Alege')),
 							onclick: function () { state.selected[slot] = p; save(); render(); closeModal(); }
 						})
 					])
@@ -550,7 +583,7 @@
 			});
 		}).catch(function () {
 			list.innerHTML = '';
-			list.appendChild(el('p', { class: 'tsc-modal__empty', text: 'Produsele nu au putut fi încărcate. Reîncercați peste câteva secunde.' }));
+			list.appendChild(el('p', { class: 'tsc-modal__empty', text: t('Produsele nu au putut fi încărcate. Reîncercați peste câteva secunde.') }));
 		});
 	}
 
@@ -566,29 +599,29 @@
 	}
 
 	function shareText(channel) {
-		var lines = ['Bună ziua! Vă rog să verificați această configurație:'];
+		var lines = [t('Bună ziua! Vă rog să verificați această configurație:')];
 		var total = 0;
 		CFG.slots.forEach(function (def) {
 			var p = state.selected[def.key];
 			if (p) { total += p.price; lines.push('• ' + def.label + ': ' + p.name + ' – ' + money(p.price)); }
 		});
-		lines.push('Total: ' + money(total));
+		lines.push(fmt(t('Total: %1$s'), money(total)));
 		lines.push(configLink());
 		var text = lines.join('\n');
 		if (channel === 'whatsapp') {
 			return CFG.whatsapp.split('?')[0] + '?text=' + encodeURIComponent(text);
 		}
-		return 'mailto:' + CFG.email + '?subject=' + encodeURIComponent('Verificare configurație PC') + '&body=' + encodeURIComponent(text);
+		return 'mailto:' + CFG.email + '?subject=' + encodeURIComponent(t('Verificare configurație PC')) + '&body=' + encodeURIComponent(text);
 	}
 
 	function copyLink(e) {
 		var btn = e.currentTarget;
 		var link = configLink();
-		var done = function () { btn.textContent = 'Link copiat ✓'; setTimeout(function () { btn.textContent = 'Copiază link-ul configurației'; }, 2000); };
+		var done = function () { btn.textContent = t('Link copiat ✓'); setTimeout(function () { btn.textContent = t('Copiază link-ul configurației'); }, 2000); };
 		if (navigator.clipboard && navigator.clipboard.writeText) {
-			navigator.clipboard.writeText(link).then(done, function () { window.prompt('Copiați link-ul:', link); });
+			navigator.clipboard.writeText(link).then(done, function () { window.prompt(t('Copiați link-ul:'), link); });
 		} else {
-			window.prompt('Copiați link-ul:', link);
+			window.prompt(t('Copiați link-ul:'), link);
 		}
 	}
 

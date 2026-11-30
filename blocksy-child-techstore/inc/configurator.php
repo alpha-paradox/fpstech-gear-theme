@@ -302,6 +302,95 @@ function techstore_configurator_assets() {
 
 add_shortcode( 'techstore_configurator', 'techstore_configurator_shortcode' );
 /**
+ * Textele din configurator.js (cheia = textul românesc din apelurile t('…') din JavaScript).
+ * Lista trebuie să rămână identică cu literalele t('…') din assets/js/configurator.js
+ * (verificat de tests/test_i18n_catalog.py).
+ *
+ * @return string[]
+ */
+function techstore_configurator_js_strings() {
+	return array(
+		'procesor',
+		'placa video',
+		'Socket diferit: procesorul e %1$s, placa de bază e %2$s.',
+		'Socket-ul nu a putut fi verificat (lipsește la %1$s).',
+		'Memoria %1$s nu e suportată de placa de bază (%2$s).',
+		'Tipul memoriei nu a putut fi verificat cu placa de bază.',
+		'Procesorul suportă %1$s, nu %2$s.',
+		'Placa de bază (%1$s) nu încape în carcasă (%2$s).',
+		'Formatul plăcii de bază nu a putut fi verificat cu carcasa.',
+		'Coolerul nu suportă socket-ul %1$s.',
+		'Puterea sursei nu e specificată; verificați-o manual.',
+		'Sursa de %1$s W e sub puterea recomandată (%2$s W).',
+		'Eliminați toate cele %1$s componente alese?',
+		'Eliminați componenta aleasă?',
+		'Eliminați serviciul de asamblare ales?',
+		'Toate componentele au fost eliminate.',
+		'opțional',
+		'Schimbă',
+		'Elimină',
+		'Alege %1$s',
+		'Alegeți prima componentă, de preferat procesorul.',
+		'O incompatibilitate de rezolvat.',
+		'%1$s incompatibilități de rezolvat.',
+		'Compatibil până acum. Mai lipsesc: %1$s.',
+		'Configurație completă și compatibilă.',
+		'Consum estimat ~%1$s W · sursă recomandată ≥ %2$s W',
+		'(estimare: lipsește consumul pentru %1$s)',
+		'Fără placă video: procesorul trebuie să aibă grafică integrată.',
+		'Fără cooler separat: verificați că procesorul include cooler în cutie (varianta „Box”).',
+		'Rezolvați incompatibilitățile',
+		'Adaugă configurația în coș',
+		'Adaugă %1$s (%2$s)',
+		'Cere verificare pe WhatsApp',
+		'Cere verificare pe email',
+		'Copiază link-ul configurației',
+		'Elimină tot',
+		'Rezumat configurație',
+		'Configurația ta',
+		'Total',
+		'Prețuri cu TVA inclus. Transportul se calculează în coș.',
+		'%1$s din %2$s componente alese',
+		'Vezi rezumatul',
+		'Închide',
+		'Caută după nume, model…',
+		'Caută',
+		'Arată și produsele incompatibile',
+		'Se încarcă produsele…',
+		'Niciun produs găsit pentru „%1$s”.',
+		'Nu există încă produse disponibile în această categorie.',
+		'Niciun produs compatibil cu componentele alese. Bifați „Arată și produsele incompatibile” sau schimbați o componentă aleasă anterior.',
+		'%1$s compatibile · %2$s ascunse (incompatibile)',
+		'Ales',
+		'Incompatibil',
+		'Alege',
+		'Produsele nu au putut fi încărcate. Reîncercați peste câteva secunde.',
+		'Bună ziua! Vă rog să verificați această configurație:',
+		'Total: %1$s',
+		'Verificare configurație PC',
+		'Link copiat ✓',
+		'Copiați link-ul:',
+		'placa de bază',
+	);
+}
+
+/**
+ * Traducerile pentru JavaScript: în română nu trimitem nimic (textele din JS sunt deja în română).
+ *
+ * @return array<string, string>
+ */
+function techstore_configurator_i18n() {
+	if ( ! techstore_is_translated_lang() ) {
+		return array();
+	}
+	$map = array();
+	foreach ( techstore_configurator_js_strings() as $text ) {
+		$map[ $text ] = techstore_t( $text );
+	}
+	return $map;
+}
+
+/**
  * Containerul configuratorului; restul interfeței e construit de configurator.js.
  *
  * @return string
@@ -330,7 +419,9 @@ function techstore_configurator_shortcode() {
 	}
 
 	$config = array(
-		'rest'     => esc_url_raw( rest_url( 'techstore/v1/configurator/' ) ),
+		'rest'     => esc_url_raw( techstore_is_translated_lang() ? add_query_arg( 'ts_lang', techstore_lang(), rest_url( 'techstore/v1/configurator/' ) ) : rest_url( 'techstore/v1/configurator/' ) ),
+		'lang'     => techstore_lang(),
+		'i18n'     => techstore_configurator_i18n(),
 		'cartUrl'  => esc_url_raw( wc_get_cart_url() ),
 		'slots'    => $slots,
 		'assembly' => $assembly,

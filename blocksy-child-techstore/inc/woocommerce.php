@@ -379,7 +379,18 @@ function techstore_placeholder_src( $src ) {
 	if ( ! techstore_module_on( 'placeholder_img' ) ) {
 		return $src;
 	}
-	return TECHSTORE_URI . '/assets/img/placeholder.svg';
+	return techstore_placeholder_url();
+}
+
+/**
+ * Adresa imaginii de rezervă, în limba curentă (textul „Imagine în curând” e în imagine).
+ *
+ * @return string
+ */
+function techstore_placeholder_url() {
+	$lang = techstore_lang();
+	$file = in_array( $lang, array( 'en', 'hu' ), true ) ? 'placeholder-' . $lang . '.svg' : 'placeholder.svg';
+	return TECHSTORE_URI . '/assets/img/' . $file;
 }
 
 add_filter( 'woocommerce_placeholder_img', 'techstore_placeholder_markup', 20, 3 );
@@ -397,7 +408,7 @@ function techstore_placeholder_markup( $html, $size = 'woocommerce_thumbnail', $
 	}
 	$w = isset( $dimensions['width'] ) ? (int) $dimensions['width'] : 600;
 	$h = isset( $dimensions['height'] ) ? (int) $dimensions['height'] : 600;
-	return '<img src="' . esc_url( TECHSTORE_URI . '/assets/img/placeholder.svg' ) . '" alt="' . esc_attr__( 'Imagine în curând', 'techstore' ) . '" width="' . max( 1, $w ) . '" height="' . max( 1, $h ) . '" class="woocommerce-placeholder wp-post-image ts-placeholder" decoding="async" />';
+	return '<img src="' . esc_url( techstore_placeholder_url() ) . '" alt="' . esc_attr__( 'Imagine în curând', 'techstore' ) . '" width="' . max( 1, $w ) . '" height="' . max( 1, $h ) . '" class="woocommerce-placeholder wp-post-image ts-placeholder" decoding="async" />';
 }
 
 /* -------------------------------------------------------------------------

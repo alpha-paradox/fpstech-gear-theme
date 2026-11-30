@@ -26,9 +26,21 @@ const TECHSTORE_LEGAL_MARKER = 'techstore-legal-template';
 /**
  * Paginile legale: slug => [titlu, conținut].
  *
+ * @param string|null $lang Limba (en, hu) sau null pentru română.
  * @return array<string, array{0:string,1:string}>
  */
-function techstore_legal_pages() {
+function techstore_legal_pages( $lang = null ) {
+	// Engleză și maghiară: șabloane traduse (aceeași structură), din inc/i18n/.
+	if ( null !== $lang && TECHSTORE_LANG_DEFAULT !== $lang ) {
+		$file = TECHSTORE_DIR . '/inc/i18n/legal-' . sanitize_key( $lang ) . '.php';
+		if ( is_readable( $file ) ) {
+			$translated = include $file;
+			if ( is_array( $translated ) ) {
+				return $translated;
+			}
+		}
+	}
+
 	$pages = array();
 
 	$pages['termeni-si-conditii'] = array(

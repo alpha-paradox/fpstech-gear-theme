@@ -40,6 +40,14 @@ function techstore_settings_tabs() {
 			'title' => __( 'FPS Brands', 'techstore' ),
 			'intro' => __( 'Secțiunea „FPS Brands” de pe pagina principală: 4 carduri cu linkuri către celelalte site-uri și proiecte, plus panoul de service. Un card fără titlu nu se afișează; un card fără link apare cu „În curând”.', 'techstore' ),
 		),
+		'languages' => array(
+			'title' => __( 'Limbi', 'techstore' ),
+			'intro' => __( 'Română (implicită), engleză și maghiară, cu comutator în bara de sus. Româna rămâne pe adresele de acum; engleza și maghiara au prefix în adresă (/en/, /hu/). Textele temei sunt traduse complet; textele scrise de dumneavoastră în pagini și în setări se traduc în „Traduceri proprii”.', 'techstore' ),
+		),
+		'security' => array(
+			'title' => __( 'Securitate', 'techstore' ),
+			'intro' => __( 'Întăriri de securitate pentru partea publică a site-ului: antete de securitate, închiderea unor căi folosite de atacatori și limitarea încercărilor de autentificare. Sunt pornite implicit. Ce ține de server (SSL, backup, firewall) nu se poate face din temă: vezi raportul de securitate.', 'techstore' ),
+		),
 		'currency' => array(
 			'title' => __( 'Monedă și prețuri', 'techstore' ),
 			'intro' => __( 'Moneda magazinului și formatul prețului. Primele câmpuri sunt aceleași cu cele din WooCommerce → Setări → General și se sincronizează.', 'techstore' ),
@@ -142,7 +150,7 @@ function techstore_settings_fields() {
 		'filter_sale'          => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Filtru „Doar reduceri”', 'techstore' ) ),
 		'hide_blocksy_filter'  => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Ascunde butonul „Filter” al Blocksy', 'techstore' ), 'desc' => __( 'Butonul Blocksy deschide un panou care afișează doar widget-uri. Cu filtrele automate active, nu mai e nevoie de el.', 'techstore' ) ),
 		'placeholder_img'      => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Imagine de rezervă pentru produse fără poză', 'techstore' ), 'desc' => __( 'Înlocuiește pătratul gri implicit cu o imagine curată, cu pictogramă de componentă și textul „Imagine în curând”. Dispare singură când produsul primește poză.', 'techstore' ) ),
-		'ro_fallback'          => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Traduceri de rezervă în română', 'techstore' ), 'desc' => __( 'Dacă site-ul e setat pe engleză, traduce textele rămase în engleză („Add to cart”, „Default sorting”, „Showing all 8 results”, titlul „Shop”). Soluția completă: Setări → General → Limba site-ului → Română. Cu româna instalată, opțiunea nu mai face nimic, în afară de titlul paginii de magazin.', 'techstore' ) ),
+		'ro_fallback'          => array( 'tab' => 'shop', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Traduceri de rezervă (română și maghiară)', 'techstore' ), 'desc' => __( 'Traduce textele WooCommerce, Blocksy și WordPress rămase în engleză („Add to cart”, „Default sorting”, formularul de plată, autentificarea, recenziile) în română și în maghiară, dacă pachetele de limbă ale pluginurilor nu sunt instalate. Soluția completă: Tech Store → Instrumente → „Instalează limbile”. Cu pachetele instalate, opțiunea nu mai face nimic.', 'techstore' ) ),
 		'shop_title'           => array( 'tab' => 'shop', 'type' => 'text', 'default' => 'Magazin', 'label' => __( 'Titlul paginii de magazin', 'techstore' ), 'desc' => __( 'Înlocuiește „Shop” doar dacă pagina încă are titlul implicit. Un titlu schimbat manual în pagină rămâne neatins.', 'techstore' ) ),
 		'assembly_product_id'  => array( 'tab' => 'shop', 'type' => 'number', 'default' => 0, 'min' => 0, 'max' => 99999999, 'label' => __( 'Produs „Asamblare PC” (ID)', 'techstore' ), 'desc' => __( 'Opțional. ID-ul unui produs de tip serviciu; în configurator apare bifa „Adaugă asamblare”. 0 = fără.', 'techstore' ) ),
 		'free_shipping_min'    => array( 'tab' => 'shop', 'type' => 'number', 'default' => 500, 'min' => 0, 'max' => 100000, 'label' => __( 'Prag livrare gratuită', 'techstore' ), 'desc' => __( 'În moneda magazinului. 0 = bara nu apare.', 'techstore' ) ),
@@ -201,6 +209,26 @@ function techstore_settings_fields() {
 	$fields['service_chips'] = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Hardware, Software, Console, Laptopuri', 'label' => __( 'Service – etichete', 'techstore' ), 'desc' => __( 'Separate prin virgulă. Gol = fără etichete.', 'techstore' ) );
 	$fields['service_cta']   = array( 'tab' => 'brands', 'type' => 'text', 'default' => 'Cere service', 'label' => __( 'Service – text buton', 'techstore' ) );
 	$fields['service_url']   = array( 'tab' => 'brands', 'type' => 'text', 'default' => '/contact/', 'label' => __( 'Service – link buton', 'techstore' ) );
+
+	/* ---- Limbi ---- */
+	$fields['lang_enabled']   = array( 'tab' => 'languages', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Limbi multiple', 'techstore' ), 'desc' => __( 'Pornește adresele /en/ și /hu/, schimbarea limbii și comutatorul. Oprit = site doar în română, ca înainte. Oprire de urgență: define( \'TECHSTORE_DISABLE_I18N\', true ); în wp-config.php.', 'techstore' ) );
+	$fields['lang_en']        = array( 'tab' => 'languages', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Engleză (English)', 'techstore' ) );
+	$fields['lang_hu']        = array( 'tab' => 'languages', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Maghiară (Magyar)', 'techstore' ) );
+	$fields['lang_switcher']  = array( 'tab' => 'languages', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Comutator în bara de sus', 'techstore' ), 'desc' => __( 'Butoanele RO · EN · HU din bara de sus. Îl puteți pune oriunde cu shortcode-ul [techstore_lang_switcher].', 'techstore' ) );
+	$fields['lang_custom_en'] = array( 'tab' => 'languages', 'type' => 'textarea', 'default' => '', 'label' => __( 'Traduceri proprii – engleză', 'techstore' ), 'desc' => __( 'Câte o pereche pe rând: text românesc => traducere. Folosește-le pentru textele scrise de dumneavoastră (pagini, titluri, valori din setări, numele categoriilor). Textul românesc trebuie să fie identic cu cel din pagină. Rândurile care încep cu # sunt comentarii.', 'techstore' ) );
+	$fields['lang_custom_hu'] = array( 'tab' => 'languages', 'type' => 'textarea', 'default' => '', 'label' => __( 'Traduceri proprii – maghiară', 'techstore' ), 'desc' => __( 'Același format: text românesc => traducere în maghiară.', 'techstore' ) );
+
+	/* ---- Securitate ---- */
+	$fields['sec_headers']     = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Antete de securitate', 'techstore' ), 'desc' => __( 'X-Content-Type-Options, X-Frame-Options (împotriva încadrării site-ului în alte pagini), Referrer-Policy și Permissions-Policy (camera, microfon, locație oprite).', 'techstore' ) );
+	$fields['sec_hsts']        = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'HTTPS obligatoriu (HSTS)', 'techstore' ), 'desc' => __( 'Cere browserelor să folosească doar HTTPS pentru acest domeniu, 1 an. Se trimite doar pe conexiuni HTTPS. Opriți-l dacă site-ul ar trebui vreodată servit fără HTTPS.', 'techstore' ) );
+	$fields['sec_xmlrpc']      = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Oprește XML-RPC', 'techstore' ), 'desc' => __( 'xmlrpc.php e o țintă frecventă pentru atacuri de ghicit parole. WooCommerce nu îl folosește. Opriți-l doar dacă folosiți o aplicație veche de blog (nu e cazul magazinului).', 'techstore' ) );
+	$fields['sec_users']       = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Ascunde lista de utilizatori', 'techstore' ), 'desc' => __( 'Blochează aflarea numelor de utilizator din /wp-json/wp/v2/users, ?author=1 și harta site-ului. Fără nume de utilizator, ghicirea parolelor e mai grea.', 'techstore' ) );
+	$fields['sec_login_msg']   = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Mesaj de autentificare generic', 'techstore' ), 'desc' => __( 'La o autentificare greșită nu se mai spune dacă numele de utilizator există sau doar parola e greșită.', 'techstore' ) );
+	$fields['sec_file_edit']   = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Fără editor de fișiere în administrare', 'techstore' ), 'desc' => __( 'Scoate Aspect → Editor de fișiere temă și Pluginuri → Editor: dacă cineva intră în cont, nu poate modifica codul de aici. Temele și pluginurile se instalează în continuare normal (încărcare zip).', 'techstore' ) );
+	$fields['sec_version']     = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Ascunde versiunea WordPress', 'techstore' ), 'desc' => __( 'Scoate eticheta „generator” (WordPress x.y) din pagini și din fluxuri.', 'techstore' ) );
+	$fields['sec_login_limit'] = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Limitează încercările de autentificare', 'techstore' ), 'desc' => __( 'După prea multe încercări greșite, același nume de la aceeași adresă IP e blocat temporar.', 'techstore' ) );
+	$fields['sec_login_max']   = array( 'tab' => 'security', 'type' => 'number', 'default' => 8, 'min' => 3, 'max' => 50, 'label' => __( 'Încercări greșite permise', 'techstore' ) );
+	$fields['sec_login_min']   = array( 'tab' => 'security', 'type' => 'number', 'default' => 15, 'min' => 1, 'max' => 1440, 'label' => __( 'Durata blocării (minute)', 'techstore' ) );
 
 	return $fields;
 }

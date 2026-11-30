@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="A kép hamarosan">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8eef6"/>
+      <stop offset="1" stop-color="#d5dfec"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <g fill="none" stroke="#8fa6c2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="215" y="195" width="170" height="170" rx="22"/>
+    <rect x="262" y="242" width="76" height="76" rx="10" stroke-width="8"/>
+    <path d="M250 195v-34M300 195v-34M350 195v-34M250 365v34M300 365v34M350 365v34M215 245h-34M215 295h-34M215 345h-34M385 245h34M385 295h34M385 345h34"/>
+  </g>
+  <text x="300" y="468" text-anchor="middle" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="38" font-weight="600" letter-spacing="0.5" fill="#7d94b3">A kép hamarosan</text>
+</svg>

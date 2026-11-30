@@ -1,12 +1,15 @@
 <?php
 /**
- * Limba română pe front-end, chiar dacă site-ul e setat pe engleză.
+ * Texte de rezervă pentru WooCommerce, Blocksy și WordPress, în română și maghiară.
  *
- * Dacă limba site-ului nu e română (Setări → General → Limba site-ului),
- * WooCommerce și Blocksy afișează „Add to cart”, „Default sorting”,
- * „Showing all 8 results” etc. Soluția corectă e instalarea limbii române.
- * Până atunci, acest modul traduce doar textele vizibile cele mai importante,
- * și numai pe cele rămase netraduse. Cu limba română instalată nu face nimic.
+ * Când pachetul de limbă al unui plugin lipsește (ex. site-ul e setat pe engleză și limba
+ * română sau maghiară nu e instalată), WooCommerce afișează „Add to cart”, „Default sorting”,
+ * „Showing all 8 results”, formularul de plată în engleză etc. Soluția completă e instalarea
+ * pachetelor de limbă (Tech Store → Instrumente → „Instalează limbile”). Până atunci, acest
+ * modul traduce textele vizibile, doar pe cele rămase netraduse. Cu pachetul instalat nu face nimic.
+ *
+ * Limba vine din inc/i18n.php (română fără prefix, maghiara pe /hu/). Engleza nu are nevoie de
+ * rezervă (textele originale sunt în engleză). Listele sunt în inc/i18n/fallback.php.
  *
  * Modulul se oprește din Tech Store → Magazin → „Traduceri de rezervă”.
  *
@@ -16,12 +19,34 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Site-ul rulează deja în română?
+ * Lista [română, maghiară] pentru fiecare text în engleză.
  *
- * @return bool
+ * @return array<string, array{0:string,1:string}>
  */
-function techstore_site_is_romanian() {
-	return 0 === strpos( (string) determine_locale(), 'ro' );
+function techstore_fallback_map() {
+	static $map = null;
+	if ( null === $map ) {
+		$file = TECHSTORE_DIR . '/inc/i18n/fallback.php';
+		$map  = is_readable( $file ) ? include $file : array();
+		$map  = apply_filters( 'techstore_fallback_strings', is_array( $map ) ? $map : array() );
+	}
+	return $map;
+}
+
+/**
+ * Coloana din listă pentru limba curentă: 0 = română, 1 = maghiară, null = fără rezervă (engleză).
+ *
+ * @return int|null
+ */
+function techstore_fallback_index() {
+	switch ( techstore_lang() ) {
+		case 'ro':
+			return 0;
+		case 'hu':
+			return 1;
+		default:
+			return null;
+	}
 }
 
 /**
@@ -30,7 +55,7 @@ function techstore_site_is_romanian() {
  * @return bool
  */
 function techstore_ro_fallback_active() {
-	if ( ! techstore_module_on( 'ro_fallback' ) || techstore_site_is_romanian() ) {
+	if ( ! techstore_module_on( 'ro_fallback' ) ) {
 		return false;
 	}
 	// Administrarea rămâne în limba aleasă de utilizator; AJAX-ul (coș, filtre) trebuie tradus.
@@ -38,115 +63,33 @@ function techstore_ro_fallback_active() {
 }
 
 /**
- * Textele traduse: original (engleză) → română.
- *
- * @return array<string, string>
- */
-function techstore_ro_strings() {
-	return apply_filters(
-		'techstore_ro_strings',
-		array(
-			// Carduri și listări.
-			'Add to cart'                    => 'Adaugă în coș',
-			'Read more'                      => 'Vezi detalii',
-			'Select options'                 => 'Alege opțiunile',
-			'View cart'                      => 'Vezi coșul',
-			'View Cart'                      => 'Vezi coșul',
-			'Sale!'                          => 'Reducere!',
-			'Out of stock'                   => 'Stoc epuizat',
-			'In stock'                       => 'În stoc',
-			'Home'                           => 'Acasă',
-			'Shop'                           => 'Magazin',
-			'Default sorting'                => 'Sortare implicită',
-			'Sort by popularity'             => 'Sortează după popularitate',
-			'Sort by average rating'         => 'Sortează după evaluare',
-			'Sort by latest'                 => 'Sortează după cele mai noi',
-			'Sort by price: low to high'     => 'Preț: de la mic la mare',
-			'Sort by price: high to low'     => 'Preț: de la mare la mic',
-			'Original price was: %s.'        => 'Prețul inițial a fost: %s.',
-			'Current price is: %s.'          => 'Prețul curent este: %s.',
-			'No products were found matching your selection.' => 'Nu am găsit produse care să corespundă selecției tale.',
-			// Pagina de produs.
-			'Description'                    => 'Descriere',
-			'Additional information'         => 'Informații suplimentare',
-			'Related products'               => 'Produse similare',
-			'Choose an option'               => 'Alege o opțiune',
-			'Clear'                          => 'Șterge',
-			'Quantity'                       => 'Cantitate',
-			'SKU:'                           => 'Cod produs:',
-			// Coș și checkout.
-			'Cart'                           => 'Coș',
-			'Checkout'                       => 'Finalizare comandă',
-			'My account'                     => 'Contul meu',
-			'Your cart is currently empty.'  => 'Coșul tău este gol.',
-			'Return to shop'                 => 'Înapoi la magazin',
-			'Update cart'                    => 'Actualizează coșul',
-			'Apply coupon'                   => 'Aplică cuponul',
-			'Coupon code'                    => 'Cod cupon',
-			'Cart totals'                    => 'Total coș',
-			'Subtotal'                       => 'Subtotal',
-			'Total'                          => 'Total',
-			'Proceed to checkout'            => 'Finalizează comanda',
-			'Billing details'                => 'Detalii de facturare',
-			'Your order'                     => 'Comanda ta',
-			'Place order'                    => 'Plasează comanda',
-			'Product'                        => 'Produs',
-			'Price'                          => 'Preț',
-			'Shipping'                       => 'Livrare',
-			'Remove this item'               => 'Șterge acest produs',
-			// Contorul de rezultate (cazul cu un singur rezultat; restul e în techstore_ro_ngettext).
-			'Showing the single result'      => 'Se afișează singurul rezultat',
-			// Textele Blocksy din header, carduri și pagina de produs.
-			'Login'                          => 'Autentificare',
-			'Shopping cart'                  => 'Coș de cumpărături',
-			'Search for...'                  => 'Caută...',
-			'Search button'                  => 'Buton căutare',
-			'Add to wishlist'                => 'Adaugă la favorite',
-			'Add to compare'                 => 'Adaugă la comparare',
-			'Quick view'                     => 'Previzualizare',
-			'Quick view icon'                => 'Previzualizare',
-			'Quick view toggle'              => 'Previzualizare rapidă',
-			'Wishlist'                       => 'Favorite',
-			'Compare'                        => 'Compară',
-			'Share your love'                => 'Distribuie produsul',
-			'Product quantity'               => 'Cantitatea produsului',
-			'%s quantity'                    => 'Cantitate %s',
-			'Add to cart: &ldquo;%s&rdquo;'  => 'Adaugă în coș: &ldquo;%s&rdquo;',
-			// Recenzii.
-			'Reviews'                        => 'Recenzii',
-			'Reviews (%d)'                   => 'Recenzii (%d)',
-			'There are no reviews yet.'      => 'Nu există recenzii încă.',
-			'Be the first to review &ldquo;%s&rdquo;' => 'Fii primul care evaluează &ldquo;%s&rdquo;',
-			'Your rating'                    => 'Evaluarea ta',
-			'Your review'                    => 'Recenzia ta',
-			'Your email address will not be published.' => 'Adresa ta de email nu va fi publicată.',
-			'Save my name, email, and website in this browser for the next time I comment.' => 'Salvează numele, emailul și site-ul în acest browser pentru data viitoare.',
-		)
-	);
-}
-
-/**
- * Domeniile de traducere în care înlocuim textele.
+ * Domeniile de traducere în care înlocuim textele (WordPress = „default”).
  *
  * @return string[]
  */
-function techstore_ro_domains() {
-	return array( 'woocommerce', 'blocksy', 'blocksy-companion' );
+function techstore_fallback_domains() {
+	return array( 'woocommerce', 'blocksy', 'blocksy-companion', 'default' );
 }
 
-add_action( 'after_setup_theme', 'techstore_ro_fallback_init', 40 );
+add_action( 'after_setup_theme', 'techstore_fallback_init', 40 );
 /**
  * Atașează filtrele de traducere, doar dacă sunt necesare.
  */
-function techstore_ro_fallback_init() {
+function techstore_fallback_init() {
 	if ( ! techstore_ro_fallback_active() ) {
 		return;
 	}
 
-	add_filter( 'gettext', 'techstore_ro_gettext', 20, 3 );
-	add_filter( 'gettext_with_context', 'techstore_ro_gettext_context', 20, 4 );
-	add_filter( 'ngettext', 'techstore_ro_ngettext', 20, 5 );
-	add_filter( 'ngettext_with_context', 'techstore_ro_ngettext_context', 20, 6 );
+	add_filter( 'gettext', 'techstore_fallback_gettext', 20, 3 );
+	add_filter( 'gettext_with_context', 'techstore_fallback_gettext_context', 20, 4 );
+	add_filter( 'ngettext', 'techstore_fallback_ngettext', 20, 5 );
+	add_filter( 'ngettext_with_context', 'techstore_fallback_ngettext_context', 20, 6 );
+
+	// Titluri și descrieri salvate în baza de date de WooCommerce (nu trec prin gettext).
+	add_filter( 'woocommerce_gateway_title', 'techstore_fallback_text', 20 );
+	add_filter( 'woocommerce_gateway_description', 'techstore_fallback_text', 20 );
+	add_filter( 'woocommerce_cart_shipping_method_full_label', 'techstore_fallback_shipping_label', 20 );
+	add_filter( 'woocommerce_get_terms_and_conditions_checkbox_text', 'techstore_fallback_text', 20 );
 }
 
 /**
@@ -157,15 +100,16 @@ function techstore_ro_fallback_init() {
  * @param string $domain      Domeniul.
  * @return string
  */
-function techstore_ro_gettext( $translation, $text, $domain ) {
-	if ( $translation !== $text || ! in_array( $domain, techstore_ro_domains(), true ) ) {
+function techstore_fallback_gettext( $translation, $text, $domain ) {
+	if ( $translation !== $text || ! in_array( $domain, techstore_fallback_domains(), true ) ) {
 		return $translation;
 	}
-	static $map = null;
-	if ( null === $map ) {
-		$map = techstore_ro_strings();
+	$idx = techstore_fallback_index();
+	if ( null === $idx ) {
+		return $translation;
 	}
-	return $map[ $text ] ?? $translation;
+	$map = techstore_fallback_map();
+	return $map[ $text ][ $idx ] ?? $translation;
 }
 
 /**
@@ -177,13 +121,88 @@ function techstore_ro_gettext( $translation, $text, $domain ) {
  * @param string $domain      Domeniul.
  * @return string
  */
-function techstore_ro_gettext_context( $translation, $text, $context, $domain ) {
+function techstore_fallback_gettext_context( $translation, $text, $context, $domain ) {
 	unset( $context );
-	return techstore_ro_gettext( $translation, $text, $domain );
+	return techstore_fallback_gettext( $translation, $text, $domain );
+}
+
+/**
+ * Un text salvat în baza de date (ex. titlul metodei de plată).
+ *
+ * @param string $text Textul.
+ * @return string
+ */
+function techstore_fallback_text( $text ) {
+	$idx = techstore_fallback_index();
+	if ( null === $idx || ! is_string( $text ) ) {
+		return $text;
+	}
+	$map = techstore_fallback_map();
+	return $map[ $text ][ $idx ] ?? $text;
+}
+
+/**
+ * Eticheta metodei de livrare din coș („Free shipping: 0 lei”): se traduce doar numele metodei.
+ *
+ * @param string $label Eticheta completă.
+ * @return string
+ */
+function techstore_fallback_shipping_label( $label ) {
+	$idx = techstore_fallback_index();
+	if ( null === $idx || ! is_string( $label ) ) {
+		return $label;
+	}
+	$map = techstore_fallback_map();
+	foreach ( array( 'Free shipping', 'Flat rate', 'Local pickup' ) as $name ) {
+		if ( false !== strpos( $label, $name ) && isset( $map[ $name ][ $idx ] ) ) {
+			return str_replace( $name, $map[ $name ][ $idx ], $label );
+		}
+	}
+	return $label;
 }
 
 /**
  * Textele cu singular/plural: contorul de rezultate și etichetele de categorii.
+ * Cheia = singularul original; valoarea = [ română [singular, plural], maghiară [singular, plural] ].
+ *
+ * @return array<string, array<int, array{0:string,1:string}>>
+ */
+function techstore_fallback_plurals() {
+	return array(
+		// WooCommerce 10: _n( 'Showing all %1$d result', 'Showing all %1$d results', $total ) (forma veche: %d).
+		'Showing all %1$d result'                => array(
+			array( 'Se afișează singurul rezultat', 'Se afișează toate cele %1$d rezultate' ),
+			array( 'Egyetlen találat', 'Összesen %1$d találat' ),
+		),
+		'Showing all %d result'                  => array(
+			array( 'Se afișează singurul rezultat', 'Se afișează toate cele %d rezultate' ),
+			array( 'Egyetlen találat', 'Összesen %d találat' ),
+		),
+		'Showing %1$d&ndash;%2$d of %3$d result' => array(
+			array( 'Se afișează %1$d–%2$d din %3$d rezultat', 'Se afișează %1$d–%2$d din %3$d rezultate' ),
+			array( '%1$d–%2$d / %3$d találat', '%1$d–%2$d / %3$d találat' ),
+		),
+		'Category:'                              => array(
+			array( 'Categorie:', 'Categorii:' ),
+			array( 'Kategória:', 'Kategóriák:' ),
+		),
+		'Tag:'                                   => array(
+			array( 'Etichetă:', 'Etichete:' ),
+			array( 'Címke:', 'Címkék:' ),
+		),
+		'%s item'                                => array(
+			array( '%s produs', '%s produse' ),
+			array( '%s termék', '%s termék' ),
+		),
+		'%d item'                                => array(
+			array( '%d produs', '%d produse' ),
+			array( '%d termék', '%d termék' ),
+		),
+	);
+}
+
+/**
+ * Singular/plural netradus → traducere.
  *
  * @param string $translation Textul curent.
  * @param string $single      Singularul original.
@@ -192,24 +211,16 @@ function techstore_ro_gettext_context( $translation, $text, $context, $domain ) 
  * @param string $domain      Domeniul.
  * @return string
  */
-function techstore_ro_ngettext( $translation, $single, $plural, $number, $domain ) {
-	if ( ! in_array( $domain, techstore_ro_domains(), true ) ) {
+function techstore_fallback_ngettext( $translation, $single, $plural, $number, $domain ) {
+	$idx = techstore_fallback_index();
+	if ( null === $idx || ! in_array( $domain, techstore_fallback_domains(), true ) ) {
 		return $translation;
 	}
-	$map = array(
-		// WooCommerce 10: _n( 'Showing all %1$d result', 'Showing all %1$d results', $total ) (formă veche: %d).
-		'Showing all %1$d result'                            => array( 'Se afișează singurul rezultat', 'Se afișează toate cele %1$d rezultate' ),
-		'Showing all %d result'                              => array( 'Se afișează singurul rezultat', 'Se afișează toate cele %d rezultate' ),
-		'Showing %1$d&ndash;%2$d of %3$d result'             => array( 'Se afișează %1$d–%2$d din %3$d rezultat', 'Se afișează %1$d–%2$d din %3$d rezultate' ),
-		'Category:'                                          => array( 'Categorie:', 'Categorii:' ),
-		'Tag:'                                               => array( 'Etichetă:', 'Etichete:' ),
-		'%s item'                                            => array( '%s produs', '%s produse' ),
-		'%d item'                                            => array( '%d produs', '%d produse' ),
-	);
-	if ( ! isset( $map[ $single ] ) || $translation !== ( 1 === (int) $number ? $single : $plural ) ) {
+	$map = techstore_fallback_plurals();
+	if ( ! isset( $map[ $single ][ $idx ] ) || $translation !== ( 1 === (int) $number ? $single : $plural ) ) {
 		return $translation;
 	}
-	return 1 === (int) $number ? $map[ $single ][0] : $map[ $single ][1];
+	return 1 === (int) $number ? $map[ $single ][ $idx ][0] : $map[ $single ][ $idx ][1];
 }
 
 /**
@@ -223,13 +234,13 @@ function techstore_ro_ngettext( $translation, $single, $plural, $number, $domain
  * @param string $domain      Domeniul.
  * @return string
  */
-function techstore_ro_ngettext_context( $translation, $single, $plural, $number, $context, $domain ) {
+function techstore_fallback_ngettext_context( $translation, $single, $plural, $number, $context, $domain ) {
 	unset( $context );
-	return techstore_ro_ngettext( $translation, $single, $plural, $number, $domain );
+	return techstore_fallback_ngettext( $translation, $single, $plural, $number, $domain );
 }
 
 /* -------------------------------------------------------------------------
- * Titlul paginii de magazin: „Shop” → „Magazin”
+ * Titlurile paginilor WooCommerce
  * ---------------------------------------------------------------------- */
 
 /**
@@ -247,14 +258,42 @@ function techstore_shop_title( $title ) {
 	return '' === $custom ? $title : $custom;
 }
 
+/**
+ * Paginile Coș, Finalizare comandă și Contul meu: dacă au încă titlul implicit în engleză,
+ * pe site-ul în română se afișează în română (în engleză și maghiară traduce catalogul temei).
+ *
+ * @param string $title   Titlul.
+ * @param int    $post_id Pagina.
+ * @return string
+ */
+function techstore_wc_page_title( $title, $post_id ) {
+	if ( ! techstore_module_on( 'ro_fallback' ) || TECHSTORE_LANG_DEFAULT !== techstore_lang() || ! function_exists( 'wc_get_page_id' ) ) {
+		return $title;
+	}
+	$map = array(
+		'cart'      => array( 'Cart', 'Coș' ),
+		'checkout'  => array( 'Checkout', 'Finalizare comandă' ),
+		'myaccount' => array( 'My account', 'Contul meu' ),
+	);
+	foreach ( $map as $page => $names ) {
+		if ( (int) $post_id === (int) wc_get_page_id( $page ) && trim( wp_strip_all_tags( (string) $title ) ) === $names[0] ) {
+			return $names[1];
+		}
+	}
+	return $title;
+}
+
 add_filter(
 	'the_title',
 	function ( $title, $post_id = 0 ) {
 		// În administrare (lista de pagini) titlul real rămâne vizibil.
-		if ( ( is_admin() && ! wp_doing_ajax() ) || ! function_exists( 'wc_get_page_id' ) || (int) $post_id !== (int) wc_get_page_id( 'shop' ) ) {
+		if ( is_admin() && ! wp_doing_ajax() ) {
 			return $title;
 		}
-		return techstore_shop_title( $title );
+		if ( function_exists( 'wc_get_page_id' ) && (int) $post_id === (int) wc_get_page_id( 'shop' ) ) {
+			return techstore_shop_title( $title );
+		}
+		return techstore_wc_page_title( $title, (int) $post_id );
 	},
 	20,
 	2

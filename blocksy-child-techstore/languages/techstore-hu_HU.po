@@ -1,0 +1,779 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tech Store 2.8.0\n"
+"Language: hu_HU\n"
+"Language-Team: Magyar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-Language: ro_RO\n"
+
+#. ===== Texte din cod (vizibile pe site) =====
+
+msgid "Date de autentificare incorecte."
+msgstr "Hibás bejelentkezési adatok."
+
+#, php-format
+msgid "Prea multe încercări greșite. Reîncercați peste %d minute."
+msgstr "Túl sok sikertelen próbálkozás. Próbálja újra %d perc múlva."
+
+msgid "În curând"
+msgstr "Hamarosan"
+
+msgid "Alege componentele în ordine. Îți arătăm doar piesele compatibile cu ce ai ales deja, iar prețul total se actualizează pe loc."
+msgstr "Válassza ki az alkatrészeket sorrendben. Csak a már kiválasztottakkal kompatibilis alkatrészeket mutatjuk, és a végösszeg azonnal frissül."
+
+msgid "Carcasă"
+msgstr "Számítógépház"
+
+msgid "Configurator PC"
+msgstr "PC-konfigurátor"
+
+msgid "Configuratorul are nevoie de JavaScript activat."
+msgstr "A konfigurátorhoz engedélyezni kell a JavaScriptet."
+
+msgid "Configurează-ți calculatorul, piesă cu piesă."
+msgstr "Állítsa össze számítógépét, alkatrészenként."
+
+msgid "DDR4 sau DDR5, după placa de bază."
+msgstr "DDR4 vagy DDR5, az alaplaptól függően."
+
+msgid "Memorie RAM"
+msgstr "RAM memória"
+
+#, php-format
+msgid "Nu au putut fi adăugate (stoc epuizat sau indisponibile): %s"
+msgstr "Ezeket nem sikerült hozzáadni (elfogyott vagy nem elérhető): %s"
+
+msgid "Opțională dacă procesorul are grafică integrată."
+msgstr "Opcionális, ha a processzor integrált grafikával rendelkezik."
+
+msgid "Opțională dacă procesorul vine cu cooler în cutie."
+msgstr "Opcionális, ha a processzorhoz dobozos hűtő jár."
+
+msgid "Placă de bază"
+msgstr "Alaplap"
+
+msgid "Placă video"
+msgstr "Videókártya"
+
+msgid "Poziție necunoscută."
+msgstr "Ismeretlen pozíció."
+
+msgid "Procesor"
+msgstr "Processzor"
+
+msgid "Puterea recomandată se calculează automat."
+msgstr "Az ajánlott teljesítményt automatikusan számoljuk."
+
+msgid "Recomandat: SSD NVMe pentru sistem."
+msgstr "Ajánlott: NVMe SSD a rendszerhez."
+
+msgid "Răcire procesor"
+msgstr "Processzorhűtés"
+
+msgid "Se încarcă configuratorul…"
+msgstr "A konfigurátor betöltése…"
+
+msgid "Stocare (SSD)"
+msgstr "Tárhely (SSD)"
+
+msgid "Sursă"
+msgstr "Tápegység"
+
+msgid "Trebuie să aibă același socket ca procesorul."
+msgstr "Ugyanazzal a foglalattal kell rendelkeznie, mint a processzornak."
+
+msgid "Trebuie să suporte formatul plăcii de bază."
+msgstr "Támogatnia kell az alaplap formátumát."
+
+msgid "Începeți cu procesorul: stabilește socket-ul plăcii de bază."
+msgstr "Kezdje a processzorral: ez határozza meg az alaplap foglalatát."
+
+msgid "Adresă"
+msgstr "Cím"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Program"
+msgstr "Nyitvatartás"
+
+msgid "Scrie-ne pe WhatsApp"
+msgstr "Írjon nekünk WhatsAppon"
+
+msgid "Sună acum"
+msgstr "Hívjon most"
+
+msgid "Telefon"
+msgstr "Telefon"
+
+msgid "Trimite un email"
+msgstr "E-mail küldése"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "de la"
+msgstr "-tól"
+
+msgid "Aplică"
+msgstr "Alkalmaz"
+
+msgid "De la"
+msgstr "Ettől"
+
+msgid "Disponibilitate"
+msgstr "Elérhetőség"
+
+msgid "Doar produse la reducere"
+msgstr "Csak akciós termékek"
+
+msgid "Filtre"
+msgstr "Szűrők"
+
+msgid "La reducere"
+msgstr "Akciós"
+
+msgid "Preț"
+msgstr "Ár"
+
+msgid "Până la"
+msgstr "Eddig"
+
+msgid "Reduceri"
+msgstr "Akciók"
+
+msgid "Vezi produsele"
+msgstr "Termékek megtekintése"
+
+msgid "livrare rapidă"
+msgstr "gyors szállítás"
+
+msgid "Închide filtrele"
+msgstr "Szűrők bezárása"
+
+msgid "Șterge filtrele"
+msgstr "Szűrők törlése"
+
+msgid "Șterge tot"
+msgstr "Összes törlése"
+
+msgid "CUI"
+msgstr "Adószám (CUI)"
+
+msgid "Card, ramburs, transfer bancar"
+msgstr "Kártya, utánvét, banki átutalás"
+
+msgid "Depune o reclamație SAL"
+msgstr "SAL panasz benyújtása"
+
+msgid "Informații"
+msgstr "Információk"
+
+msgid "Informații magazin"
+msgstr "Webáruház-információk"
+
+msgid "Magazin"
+msgstr "Webáruház"
+
+msgid "Protecția consumatorului"
+msgstr "Fogyasztóvédelem"
+
+msgid "Soluționarea alternativă a litigiilor (SAL)"
+msgstr "Alternatív vitarendezés (SAL)"
+
+msgid "Toate produsele"
+msgstr "Összes termék"
+
+#, php-format
+msgid "Bună ziua! Am o întrebare despre produsul: %s"
+msgstr "Jó napot! Kérdésem van a következő termékkel kapcsolatban: %s"
+
+msgid "Informații de contact"
+msgstr "Elérhetőségek"
+
+msgid "Limba site-ului"
+msgstr "Az oldal nyelve"
+
+msgid "Lista detaliată a cookie-urilor (nume, scop, durată) este afișată în bannerul de cookie-uri, la „Preferințe”."
+msgstr "A sütik részletes listája (név, cél, időtartam) a süti-sávban, a „Beállítások” alatt látható."
+
+#, php-format
+msgid "Pentru comenzile de peste %s, livrarea este gratuită."
+msgstr "%s feletti rendeléseknél a szállítás ingyenes."
+
+#, php-format
+msgid "[completați %s]"
+msgstr "[töltse ki: %s]"
+
+msgid "adresa pentru retururi"
+msgstr "visszaküldési cím"
+
+msgid "denumirea firmei"
+msgstr "cégnév"
+
+msgid "emailul"
+msgstr "e-mail-cím"
+
+msgid "nr. Reg. Com."
+msgstr "cégjegyzékszám"
+
+msgid "programul"
+msgstr "nyitvatartás"
+
+msgid "sediul social"
+msgstr "székhely"
+
+msgid "telefonul"
+msgstr "telefonszám"
+
+msgid "Adaugă în coș"
+msgstr "Kosárba"
+
+msgid "Ai livrare gratuită pentru această comandă"
+msgstr "Erre a rendelésre ingyenes a szállítás"
+
+msgid "Alege opțiunea"
+msgstr "Válasszon opciót"
+
+msgid "Imagine în curând"
+msgstr "A kép hamarosan"
+
+msgid "La comandă"
+msgstr "Rendelésre"
+
+#, php-format
+msgid "Mai adaugă produse de %s pentru livrare gratuită"
+msgstr "Adjon hozzá még %s értékben terméket az ingyenes szállításhoz"
+
+msgid "Specificații tehnice"
+msgstr "Műszaki adatok"
+
+msgid "Stoc epuizat"
+msgstr "Elfogyott"
+
+msgid "Termen confirmat telefonic"
+msgstr "A szállítási határidőt telefonon egyeztetjük"
+
+msgid "În stoc"
+msgstr "Raktáron"
+
+#. ===== Valori implicite din Tech Store → Setări =====
+
+msgid "Livrare în toată țara prin curier"
+msgstr "Szállítás egész Romániában futárral"
+
+msgid "Bună ziua! Am o întrebare despre un produs."
+msgstr "Jó napot! Kérdésem van egy termékkel kapcsolatban."
+
+msgid "Componente PC, periferice și sisteme gaming, cu verificare de compatibilitate și consultanță tehnică."
+msgstr "PC-alkatrészek, perifériák és gamer gépek, kompatibilitás-ellenőrzéssel és műszaki tanácsadással."
+
+msgid "Luni – Vineri, 09:00 – 18:00"
+msgstr "Hétfő – Péntek, 09:00 – 18:00"
+
+msgid "Livrare în 24–48h"
+msgstr "Szállítás 24–48 órán belül"
+
+msgid "Stoc furnizor"
+msgstr "Beszállítói készlet"
+
+msgid "Livrare în 2–5 zile lucrătoare"
+msgstr "Szállítás 2–5 munkanapon belül"
+
+msgid "Garanție 24 luni pentru persoane fizice"
+msgstr "24 hónap garancia magánszemélyeknek"
+
+msgid "Retur gratuit în 14 zile"
+msgstr "Ingyenes visszaküldés 14 napon belül"
+
+msgid "Plată cu cardul, ramburs sau în rate"
+msgstr "Fizetés kártyával, utánvéttel vagy részletekben"
+
+msgid "Consultanță tehnică înainte de comandă"
+msgstr "Műszaki tanácsadás rendelés előtt"
+
+msgid "În stoc (livrare rapidă)"
+msgstr "Raktáron (gyors szállítás)"
+
+msgid "Un singur nume, mai multe servicii."
+msgstr "Egy név, több szolgáltatás."
+
+msgid "FPS înseamnă mai mult decât un magazin. Alege proiectul sau serviciul de care ai nevoie."
+msgstr "Az FPS több, mint egy webáruház. Válassza ki az Önnek szükséges projektet vagy szolgáltatást."
+
+msgid "Un alt proiect din familia FPS. Detalii în curând."
+msgstr "Egy másik projekt az FPS családból. Részletek hamarosan."
+
+msgid "Vizitează site-ul"
+msgstr "Weboldal megtekintése"
+
+msgid "Service hardware și software"
+msgstr "Hardver- és szoftverszerviz"
+
+msgid "FPS oferă servicii de service atât hardware, cât și software pentru console și laptopuri: diagnoză, reparații, curățare, înlocuire de componente, instalări și optimizări."
+msgstr "Az FPS hardver- és szoftverszervizt is kínál konzolokhoz és laptopokhoz: diagnosztika, javítás, tisztítás, alkatrészcsere, telepítés és optimalizálás."
+
+msgid "Hardware, Software, Console, Laptopuri"
+msgstr "Hardver, Szoftver, Konzolok, Laptopok"
+
+msgid "Cere service"
+msgstr "Szerviz kérése"
+
+msgid "Service"
+msgstr "Szerviz"
+
+msgid "FPSTech Service"
+msgstr "FPSTech Szerviz"
+
+msgid "FPSTech Macbook Service"
+msgstr "FPSTech Macbook Szerviz"
+
+msgid "FPSTech Consola Service"
+msgstr "FPSTech Konzol Szerviz"
+
+#. ===== Pagina principală, Contact, întrebări frecvente =====
+
+msgid "Componente PC · Periferice · Sisteme gaming"
+msgstr "PC-alkatrészek · Perifériák · Gamer gépek"
+
+msgid "Piese de calculator alese corect."
+msgstr "Számítógép-alkatrészek, helyesen kiválasztva."
+
+msgid "Livrate rapid."
+msgstr "Gyorsan szállítva."
+
+msgid "Procesoare, plăci video, memorii, SSD-uri și tot ce trebuie pentru un sistem stabil. Verificăm compatibilitatea înainte de livrare și te ajutăm să alegi."
+msgstr "Processzorok, videókártyák, memóriák, SSD-k és minden, ami egy stabil rendszerhez kell. Szállítás előtt ellenőrizzük a kompatibilitást, és segítünk a választásban."
+
+msgid "Configurează-ți PC-ul"
+msgstr "Állítsa össze a PC-jét"
+
+msgid "Verificare compatibilitate gratuită"
+msgstr "Ingyenes kompatibilitás-ellenőrzés"
+
+msgid "Garanție și retur în 14 zile"
+msgstr "Garancia és 14 napos visszaküldés"
+
+msgid "Livrare rapidă"
+msgstr "Gyors szállítás"
+
+msgid "24–48h din stoc propriu"
+msgstr "24–48 óra saját készletből"
+
+msgid "Garanție oficială"
+msgstr "Hivatalos garancia"
+
+msgid "Factură și certificat de garanție"
+msgstr "Számla és garanciajegy"
+
+msgid "Retur 14 zile"
+msgstr "14 napos visszaküldés"
+
+msgid "Simplu, fără explicații"
+msgstr "Egyszerűen, indoklás nélkül"
+
+msgid "Consultanță tehnică"
+msgstr "Műszaki tanácsadás"
+
+msgid "Te ajutăm să alegi compatibil"
+msgstr "Segítünk kompatibilis alkatrészeket választani"
+
+msgid "Categorii"
+msgstr "Kategóriák"
+
+msgid "Tot ce trebuie pentru sistemul tău."
+msgstr "Minden, ami a rendszeréhez kell."
+
+msgid "Coolere aer · AIO"
+msgstr "Léghűtők · AIO"
+
+msgid "Tastaturi · Mouse · Căști"
+msgstr "Billentyűzetek · Egerek · Fejhallgatók"
+
+msgid "Recomandate acum"
+msgstr "Most ajánlott"
+
+msgid "Toate produsele →"
+msgstr "Összes termék →"
+
+msgid "Asamblare PC"
+msgstr "PC-összeszerelés"
+
+msgid "Asamblare & service"
+msgstr "Összeszerelés és szerviz"
+
+msgid "Comanzi piesele, noi le asamblăm și le testăm."
+msgstr "Ön megrendeli az alkatrészeket, mi összeszereljük és kipróbáljuk őket."
+
+msgid "Asamblare profesională, management de cabluri, instalare Windows și drivere, test de stres înainte de livrare. Sistemul ajunge gata de folosit."
+msgstr "Szakszerű összeszerelés, kábelmenedzsment, Windows és illesztőprogramok telepítése, stressztesztelés a szállítás előtt. A rendszer használatra készen érkezik."
+
+msgid "Cere o ofertă"
+msgstr "Árajánlatot kérek"
+
+msgid "Întrebări frecvente"
+msgstr "Gyakran ismételt kérdések"
+
+msgid "Ce înseamnă „În stoc” și „Stoc furnizor”?"
+msgstr "Mit jelent a „Raktáron” és a „Beszállítói készlet”?"
+
+msgid "Produsele „În stoc” sunt în depozitul nostru și pleacă în 24–48h. Cele cu „Stoc furnizor” sunt disponibile la partenerii noștri și ajung în 2–5 zile lucrătoare. Termenul exact apare pe pagina fiecărui produs."
+msgstr "A „Raktáron” lévő termékek a raktárunkban vannak, és 24–48 órán belül indulnak. A „Beszállítói készlet” jelölésűek partnereinknél érhetők el, és 2–5 munkanap alatt érkeznek. A pontos határidő az egyes termékek oldalán látható."
+
+msgid "Mă ajutați să verific compatibilitatea pieselor?"
+msgstr "Segítenek ellenőrizni az alkatrészek kompatibilitását?"
+
+msgid "Da. Folosește configuratorul sau trimite-ne lista de componente, iar noi verificăm socket-ul, memoria, sursa și dimensiunile înainte de livrare."
+msgstr "Igen. Használja a konfigurátort, vagy küldje el az alkatrészlistát, mi pedig szállítás előtt ellenőrizzük a foglalatot, a memóriát, a tápegységet és a méreteket."
+
+msgid "Cum funcționează garanția?"
+msgstr "Hogyan működik a garancia?"
+
+msgid "Toate produsele au factură și garanție. Dacă apare o problemă, ne contactezi și ne ocupăm noi de relația cu producătorul sau distribuitorul."
+msgstr "Minden termékhez tartozik számla és garancia. Ha probléma merül fel, keressen minket, és mi intézzük a gyártóval vagy a forgalmazóval."
+
+msgid "Pot returna un produs?"
+msgstr "Visszaküldhetek egy terméket?"
+
+msgid "Da, în 14 zile de la primire, conform legii. Produsul trebuie să fie complet, în ambalajul original."
+msgstr "Igen, az átvételtől számított 14 napon belül, a jogszabályok szerint. A terméknek hiánytalannak kell lennie, az eredeti csomagolásban."
+
+msgid "Ai nevoie de ajutor să alegi componentele sau vrei o ofertă pentru o configurație completă? Scrie-ne și îți răspundem în aceeași zi lucrătoare."
+msgstr "Segítségre van szüksége az alkatrészek kiválasztásához, vagy árajánlatot kér egy teljes konfigurációra? Írjon nekünk, és ugyanazon a munkanapon válaszolunk."
+
+msgid "Text de început generat de tema Tech Store. Verificați-l cu un jurist și adaptați-l la modul real de lucru al firmei."
+msgstr "A Tech Store sablon által generált kiinduló szöveg. Ellenőriztesse jogásszal, és igazítsa a cég tényleges működéséhez."
+
+#. ===== Titluri de pagini, meniuri, categorii, atribute =====
+
+msgid "Acasă"
+msgstr "Főoldal"
+
+msgid "Contact"
+msgstr "Kapcsolat"
+
+msgid "Despre noi"
+msgstr "Rólunk"
+
+msgid "Garanție"
+msgstr "Garancia"
+
+msgid "Livrare și plată"
+msgstr "Szállítás és fizetés"
+
+msgid "Politica de cookies"
+msgstr "Süti-szabályzat"
+
+msgid "Politica de retur"
+msgstr "Visszaküldési szabályzat"
+
+msgid "Politica de confidențialitate"
+msgstr "Adatvédelmi tájékoztató"
+
+msgid "Termeni și Condiții"
+msgstr "Általános szerződési feltételek"
+
+msgid "Termeni și condiții"
+msgstr "Általános szerződési feltételek"
+
+msgid "Shop"
+msgstr "Webáruház"
+
+msgid "Cart"
+msgstr "Kosár"
+
+msgid "Coș"
+msgstr "Kosár"
+
+msgid "Checkout"
+msgstr "Pénztár"
+
+msgid "Finalizare comandă"
+msgstr "Pénztár"
+
+msgid "My account"
+msgstr "Fiókom"
+
+msgid "Contul meu"
+msgstr "Fiókom"
+
+msgid "Componente PC"
+msgstr "PC-alkatrészek"
+
+msgid "Procesoare"
+msgstr "Processzorok"
+
+msgid "Plăci video"
+msgstr "Videókártyák"
+
+msgid "Plăci de bază"
+msgstr "Alaplapok"
+
+msgid "Memorii RAM"
+msgstr "RAM memóriák"
+
+msgid "SSD & stocare"
+msgstr "SSD és tárhely"
+
+msgid "Surse"
+msgstr "Tápegységek"
+
+msgid "Carcase"
+msgstr "Számítógépházak"
+
+msgid "Răcire"
+msgstr "Hűtés"
+
+msgid "Monitoare"
+msgstr "Monitorok"
+
+msgid "Periferice"
+msgstr "Perifériák"
+
+msgid "Producător"
+msgstr "Gyártó"
+
+msgid "Socket"
+msgstr "Foglalat"
+
+msgid "Chipset"
+msgstr "Chipkészlet"
+
+msgid "Tip memorie"
+msgstr "Memóriatípus"
+
+msgid "Capacitate"
+msgstr "Kapacitás"
+
+msgid "Frecvență"
+msgstr "Frekvencia"
+
+msgid "Memorie video"
+msgstr "Videomemória"
+
+msgid "Nuclee"
+msgstr "Magok"
+
+msgid "Putere"
+msgstr "Teljesítmény"
+
+msgid "Certificare"
+msgstr "Tanúsítvány"
+
+msgid "Format"
+msgstr "Formátum"
+
+msgid "Diagonală"
+msgstr "Képátló"
+
+msgid "Rată refresh"
+msgstr "Képfrissítés"
+
+msgid "Interfață"
+msgstr "Csatoló"
+
+#. ===== Configurator PC (JavaScript) =====
+
+msgid "procesor"
+msgstr "processzor"
+
+msgid "placa video"
+msgstr "videókártya"
+
+msgid "placa de bază"
+msgstr "alaplap"
+
+#, php-format
+msgid "Socket diferit: procesorul e %1$s, placa de bază e %2$s."
+msgstr "Eltérő foglalat: a processzor %1$s, az alaplap %2$s."
+
+#, php-format
+msgid "Socket-ul nu a putut fi verificat (lipsește la %1$s)."
+msgstr "A foglalat nem ellenőrizhető (hiányzik itt: %1$s)."
+
+#, php-format
+msgid "Memoria %1$s nu e suportată de placa de bază (%2$s)."
+msgstr "A(z) %1$s memóriát az alaplap nem támogatja (%2$s)."
+
+msgid "Tipul memoriei nu a putut fi verificat cu placa de bază."
+msgstr "A memóriatípus nem ellenőrizhető az alaplappal."
+
+#, php-format
+msgid "Procesorul suportă %1$s, nu %2$s."
+msgstr "A processzor %1$s memóriát támogat, nem %2$s-t."
+
+#, php-format
+msgid "Placa de bază (%1$s) nu încape în carcasă (%2$s)."
+msgstr "Az alaplap (%1$s) nem fér el a házban (%2$s)."
+
+msgid "Formatul plăcii de bază nu a putut fi verificat cu carcasa."
+msgstr "Az alaplap formátuma nem ellenőrizhető a házzal."
+
+#, php-format
+msgid "Coolerul nu suportă socket-ul %1$s."
+msgstr "A hűtő nem támogatja a(z) %1$s foglalatot."
+
+msgid "Puterea sursei nu e specificată; verificați-o manual."
+msgstr "A tápegység teljesítménye nincs megadva; kérjük, ellenőrizze kézzel."
+
+#, php-format
+msgid "Sursa de %1$s W e sub puterea recomandată (%2$s W)."
+msgstr "A(z) %1$s W-os tápegység az ajánlott teljesítmény (%2$s W) alatt van."
+
+#, php-format
+msgid "Eliminați toate cele %1$s componente alese?"
+msgstr "Eltávolítja mind a(z) %1$s kiválasztott alkatrészt?"
+
+msgid "Eliminați componenta aleasă?"
+msgstr "Eltávolítja a kiválasztott alkatrészt?"
+
+msgid "Eliminați serviciul de asamblare ales?"
+msgstr "Eltávolítja a kiválasztott összeszerelési szolgáltatást?"
+
+msgid "Toate componentele au fost eliminate."
+msgstr "Az összes alkatrészt eltávolítottuk."
+
+msgid "opțional"
+msgstr "opcionális"
+
+msgid "Schimbă"
+msgstr "Csere"
+
+msgid "Elimină"
+msgstr "Eltávolítás"
+
+#, php-format
+msgid "Alege %1$s"
+msgstr "Válasszon: %1$s"
+
+msgid "Alegeți prima componentă, de preferat procesorul."
+msgstr "Válassza ki az első alkatrészt, lehetőleg a processzort."
+
+msgid "O incompatibilitate de rezolvat."
+msgstr "Egy inkompatibilitást kell megoldani."
+
+#, php-format
+msgid "%1$s incompatibilități de rezolvat."
+msgstr "%1$s inkompatibilitást kell megoldani."
+
+#, php-format
+msgid "Compatibil până acum. Mai lipsesc: %1$s."
+msgstr "Eddig kompatibilis. Még hiányzik: %1$s."
+
+msgid "Configurație completă și compatibilă."
+msgstr "Teljes és kompatibilis konfiguráció."
+
+#, php-format
+msgid "Consum estimat ~%1$s W · sursă recomandată ≥ %2$s W"
+msgstr "Becsült fogyasztás ~%1$s W · ajánlott tápegység ≥ %2$s W"
+
+#, php-format
+msgid "(estimare: lipsește consumul pentru %1$s)"
+msgstr "(becslés: hiányzik a fogyasztás ehhez: %1$s)"
+
+msgid "Fără placă video: procesorul trebuie să aibă grafică integrată."
+msgstr "Videókártya nélkül: a processzornak integrált grafikával kell rendelkeznie."
+
+msgid "Fără cooler separat: verificați că procesorul include cooler în cutie (varianta „Box”)."
+msgstr "Külön hűtő nélkül: ellenőrizze, hogy a processzorhoz jár dobozos hűtő („Box” változat)."
+
+msgid "Rezolvați incompatibilitățile"
+msgstr "Oldja meg az inkompatibilitásokat"
+
+msgid "Adaugă configurația în coș"
+msgstr "Konfiguráció kosárba helyezése"
+
+#, php-format
+msgid "Adaugă %1$s (%2$s)"
+msgstr "%1$s hozzáadása (%2$s)"
+
+msgid "Cere verificare pe WhatsApp"
+msgstr "Ellenőrzés kérése WhatsAppon"
+
+msgid "Cere verificare pe email"
+msgstr "Ellenőrzés kérése e-mailben"
+
+msgid "Copiază link-ul configurației"
+msgstr "Konfiguráció linkjének másolása"
+
+msgid "Elimină tot"
+msgstr "Összes eltávolítása"
+
+msgid "Rezumat configurație"
+msgstr "Konfiguráció összegzése"
+
+msgid "Configurația ta"
+msgstr "Az Ön konfigurációja"
+
+msgid "Total"
+msgstr "Összesen"
+
+msgid "Prețuri cu TVA inclus. Transportul se calculează în coș."
+msgstr "Az árak az áfát tartalmazzák. A szállítási költséget a kosárban számoljuk."
+
+#, php-format
+msgid "%1$s din %2$s componente alese"
+msgstr "%1$s / %2$s alkatrész kiválasztva"
+
+msgid "Vezi rezumatul"
+msgstr "Összegzés megtekintése"
+
+msgid "Închide"
+msgstr "Bezárás"
+
+msgid "Caută după nume, model…"
+msgstr "Keresés név, modell szerint…"
+
+msgid "Caută"
+msgstr "Keresés"
+
+msgid "Arată și produsele incompatibile"
+msgstr "Az inkompatibilis termékek mutatása is"
+
+msgid "Se încarcă produsele…"
+msgstr "Termékek betöltése…"
+
+#, php-format
+msgid "Niciun produs găsit pentru „%1$s”."
+msgstr "Nem található termék erre: „%1$s”."
+
+msgid "Nu există încă produse disponibile în această categorie."
+msgstr "Ebben a kategóriában még nincs elérhető termék."
+
+msgid "Niciun produs compatibil cu componentele alese. Bifați „Arată și produsele incompatibile” sau schimbați o componentă aleasă anterior."
+msgstr "Nincs a kiválasztott alkatrészekkel kompatibilis termék. Jelölje be az „Az inkompatibilis termékek mutatása is” lehetőséget, vagy cseréljen ki egy korábban kiválasztott alkatrészt."
+
+#, php-format
+msgid "%1$s compatibile · %2$s ascunse (incompatibile)"
+msgstr "%1$s kompatibilis · %2$s rejtett (inkompatibilis)"
+
+msgid "Ales"
+msgstr "Kiválasztva"
+
+msgid "Incompatibil"
+msgstr "Inkompatibilis"
+
+msgid "Alege"
+msgstr "Kiválaszt"
+
+msgid "Produsele nu au putut fi încărcate. Reîncercați peste câteva secunde."
+msgstr "A termékeket nem sikerült betölteni. Kérjük, próbálja újra néhány másodperc múlva."
+
+msgid "Bună ziua! Vă rog să verificați această configurație:"
+msgstr "Jó napot! Kérem, ellenőrizzék ezt a konfigurációt:"
+
+#, php-format
+msgid "Total: %1$s"
+msgstr "Összesen: %1$s"
+
+msgid "Verificare configurație PC"
+msgstr "PC-konfiguráció ellenőrzése"
+
+msgid "Link copiat ✓"
+msgstr "Link másolva ✓"
+
+msgid "Copiați link-ul:"
+msgstr "Másolja ki a linket:"

@@ -80,21 +80,32 @@ function techstore_system_checks() {
 		$add( 'error', __( 'Tema părinte Blocksy', 'techstore' ), __( 'Blocksy nu este instalată. Tema copil are nevoie de ea.', 'techstore' ), admin_url( 'theme-install.php?search=blocksy' ), __( 'Instalează Blocksy', 'techstore' ) );
 	}
 
-	// Limba site-ului: textele WooCommerce și Blocksy apar în engleză dacă nu e română.
-	$locale = (string) determine_locale();
-	if ( 0 === strpos( $locale, 'ro' ) ) {
-		$add( 'ok', __( 'Limba site-ului', 'techstore' ), $locale );
+	// Limbile vitrinei: tema trece singură pe româna / maghiara / engleza în funcție de adresă;
+	// pachetele de limbă ale WooCommerce și Blocksy trebuie instalate, altfel acționează traducerile de rezervă.
+	$needed    = array( 'ro_RO' => 'română' );
+	$installed = (array) get_available_languages();
+	if ( function_exists( 'techstore_i18n_active' ) && techstore_i18n_active() && in_array( 'hu', techstore_i18n_enabled_codes(), true ) ) {
+		$needed['hu_HU'] = 'maghiară';
+	}
+	$lacking = array();
+	foreach ( $needed as $loc => $name ) {
+		if ( ! in_array( $loc, $installed, true ) ) {
+			$lacking[] = $name . ' (' . $loc . ')';
+		}
+	}
+	if ( ! $lacking ) {
+		$add( 'ok', __( 'Pachete de limbă', 'techstore' ), implode( ', ', array_keys( $needed ) ) . ' – ' . __( 'instalate', 'techstore' ) );
 	} else {
 		$add(
 			'warn',
-			__( 'Limba site-ului', 'techstore' ),
+			__( 'Pachete de limbă', 'techstore' ),
 			sprintf(
-				/* translators: %s: codul limbii */
-				__( 'Site-ul este setat pe „%s”, deci „Add to cart”, sortarea și contorul de rezultate apar în engleză. Alegeți „Română” la Limba site-ului. Până atunci, „Traduceri de rezervă” din Magazin acoperă textele principale.', 'techstore' ),
-				$locale
+				/* translators: %s: limbile lipsă */
+				__( 'Lipsesc pachetele pentru: %s. Până se instalează, „Traduceri de rezervă” din Magazin acoperă textele principale ale WooCommerce și Blocksy. Instrumente → „Instalează limbile” le descarcă.', 'techstore' ),
+				implode( ', ', $lacking )
 			),
-			admin_url( 'options-general.php' ),
-			__( 'Setări → General', 'techstore' )
+			admin_url( 'admin.php?page=techstore&tab=tools' ),
+			__( 'Instrumente', 'techstore' )
 		);
 	}
 

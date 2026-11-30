@@ -37,7 +37,7 @@ function techstore_filter_attributes() {
 		$all[ $attr->attribute_name ] = array(
 			'taxonomy' => wc_attribute_taxonomy_name( $attr->attribute_name ),
 			'slug'     => $attr->attribute_name,
-			'label'    => $attr->attribute_label,
+			'label'    => techstore_t( $attr->attribute_label ),
 		);
 	}
 

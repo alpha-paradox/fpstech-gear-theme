@@ -70,7 +70,14 @@ function techstore_settings( $refresh = false ) {
  */
 function techstore_opt( $key ) {
 	$settings = techstore_settings();
-	return $settings[ $key ] ?? null;
+	$value    = $settings[ $key ] ?? null;
+
+	// În engleză și maghiară, textele din setări (ex. „Livrare în 24–48h”) se afișează traduse.
+	// Setările „lang_*” nu se traduc (sunt chiar traducerile proprii; altfel am intra într-un ciclu).
+	if ( is_string( $value ) && 0 !== strpos( (string) $key, 'lang_' ) && function_exists( 'techstore_i18n_translate_option' ) ) {
+		return techstore_i18n_translate_option( $key, $value );
+	}
+	return $value;
 }
 
 /**
@@ -191,6 +198,11 @@ function techstore_settings_sanitize( $input, $fill_defaults = false, $only_keys
 
 			case 'email':
 				$clean[ $key ] = sanitize_email( (string) $raw );
+				break;
+
+			case 'textarea':
+				// Text pe mai multe rânduri (ex. traducerile proprii); fără etichete HTML, limitat ca mărime.
+				$clean[ $key ] = mb_substr( sanitize_textarea_field( (string) $raw ), 0, 20000 );
 				break;
 
 			default:

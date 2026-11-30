@@ -98,6 +98,8 @@ function techstore_admin_message() {
 		'romania'   => array( 'success', __( 'Moneda a fost setată la valorile pentru România: lei, 1.299,00 lei.', 'techstore' ) ),
 		'fx_ok'     => array( 'success', __( 'Cursul BNR a fost actualizat.', 'techstore' ) ),
 		'cache'     => array( 'success', __( 'Cache-ul temei, cache-ul LiteSpeed și regulile de link-uri au fost regenerate.', 'techstore' ) ),
+		'langs_ok'  => array( 'success', __( 'Pachetele de limbă (română, maghiară) sunt instalate. Goliți cache-ul LiteSpeed.', 'techstore' ) ),
+		'langs_fail' => array( 'error', __( 'Pachetele de limbă nu au putut fi descărcate (serverul nu ajunge la WordPress.org sau directorul wp-content/languages nu e scriibil). Traducerile de rezervă ale temei rămân active.', 'techstore' ) ),
 		'error'     => array( 'error', __( 'A apărut o eroare.', 'techstore' ) ),
 	);
 	$custom = get_transient( 'techstore_admin_msg_' . get_current_user_id() );
@@ -237,6 +239,17 @@ function techstore_render_field( $key, $field, $value, $woo ) {
 
 				case 'color':
 					printf( '<input type="text" class="ts-color" id="%s" name="%s" value="%s" data-default-color="%s">', esc_attr( $id ), esc_attr( $name ), esc_attr( (string) $value ), esc_attr( (string) $field['default'] ) );
+					break;
+
+				case 'textarea':
+					printf(
+						'<textarea class="large-text code" rows="8" id="%s" name="%s" placeholder="%s" %s>%s</textarea>',
+						esc_attr( $id ),
+						esc_attr( $name ),
+						esc_attr( "Exemplu:\nCerere ofertă => Árajánlatkérés" ),
+						disabled( $disabled, true, false ),
+						esc_textarea( (string) $value )
+					);
 					break;
 
 				case 'number':
@@ -426,8 +439,9 @@ function techstore_render_tools_tab() {
 						<button type="submit" name="tool" value="safe_on" class="button" data-confirm="<?php esc_attr_e( 'Porniți Modul sigur? Site-ul va arăta ca Blocksy simplu până îl opriți.', 'techstore' ); ?>"><?php esc_html_e( 'Pornește Modul sigur', 'techstore' ); ?></button>
 					<?php endif; ?>
 					<button type="submit" name="tool" value="cache" class="button"><?php esc_html_e( 'Regenerează cache-ul și link-urile', 'techstore' ); ?></button>
+					<button type="submit" name="tool" value="install_langs" class="button"><?php esc_html_e( 'Instalează limbile (română, maghiară)', 'techstore' ); ?></button>
 				</form>
-				<p class="description"><?php esc_html_e( 'Modul sigur arată dacă o problemă vine din tema copil. Regenerarea rezolvă erorile 404 pe pagini sau categorii noi.', 'techstore' ); ?></p>
+				<p class="description"><?php esc_html_e( 'Modul sigur arată dacă o problemă vine din tema copil. Regenerarea rezolvă erorile 404 pe pagini sau categorii noi. „Instalează limbile” descarcă din WordPress.org traducerile oficiale ale WordPress, WooCommerce și Blocksy în română și maghiară (administrarea rămâne în limba dumneavoastră).', 'techstore' ); ?></p>
 				<p><a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=techstore-setup' ) ); ?>"><?php esc_html_e( 'Configurare inițială (pagini, meniu, categorii)', 'techstore' ); ?></a></p>
 			</div>
 
@@ -545,6 +559,10 @@ function techstore_handle_tool() {
 			techstore_admin_redirect( 'tools', 'cache' );
 			break;
 
+		case 'install_langs':
+			techstore_admin_redirect( 'tools', techstore_install_languages() ? 'langs_ok' : 'langs_fail' );
+			break;
+
 		case 'fx_refresh':
 			$result = techstore_fx_fetch();
 			if ( is_wp_error( $result ) ) {
@@ -560,4 +578,35 @@ function techstore_handle_tool() {
 			break;
 	}
 	techstore_admin_redirect( 'tools', 'error' );
+}
+
+/**
+ * Descarcă pachetele de limbă oficiale (WordPress, WooCommerce, Blocksy) pentru română și maghiară.
+ * Nu schimbă limba site-ului sau a administrării: vitrina trece singură pe limba din adresă.
+ *
+ * @return bool Adevărat dacă ambele limbi sunt instalate la final.
+ */
+function techstore_install_languages() {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/misc.php';
+	require_once ABSPATH . 'wp-admin/includes/translation-install.php';
+	require_once ABSPATH . 'wp-admin/includes/class-wp-upgrader.php';
+	require_once ABSPATH . 'wp-admin/includes/update.php';
+
+	$wanted = array( 'ro_RO', 'hu_HU' );
+	foreach ( $wanted as $locale ) {
+		if ( ! in_array( $locale, (array) get_available_languages(), true ) ) {
+			wp_download_language_pack( $locale );
+		}
+	}
+
+	// Traducerile pluginurilor și ale temelor se oferă doar pentru limbile deja instalate.
+	wp_clean_update_cache();
+	wp_update_plugins();
+	wp_update_themes();
+	$upgrader = new Language_Pack_Upgrader( new Automatic_Upgrader_Skin() );
+	$upgrader->bulk_upgrade();
+
+	$installed = (array) get_available_languages();
+	return ! array_diff( $wanted, $installed );
 }

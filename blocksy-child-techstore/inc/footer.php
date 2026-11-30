@@ -182,6 +182,6 @@ function techstore_footer_shop_links() {
 		return;
 	}
 	foreach ( $terms as $term ) {
-		echo '<li><a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a></li>';
+		echo '<li><a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( techstore_t( $term->name ) ) . '</a></li>';
 	}
 }

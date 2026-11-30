@@ -22,8 +22,9 @@ function techstore_utility_bar() {
 	$text  = (string) techstore_opt( 'utility_text' );
 	$phone = (string) techstore_opt( 'phone' );
 	$email = (string) techstore_opt( 'email' );
+	$has_switch = techstore_opt( 'lang_switcher' ) && techstore_i18n_active();
 	?>
-	<div class="ts-utility<?php echo ( $phone || $email ) ? '' : ' ts-utility--no-links'; ?>" role="region" aria-label="<?php esc_attr_e( 'Informații de contact', 'techstore' ); ?>">
+	<div class="ts-utility<?php echo ( $phone || $email || $has_switch ) ? '' : ' ts-utility--no-links'; ?>" role="region" aria-label="<?php esc_attr_e( 'Informații de contact', 'techstore' ); ?>">
 		<div class="ts-utility__inner">
 			<?php if ( $text ) : ?>
 				<p class="ts-utility__status"><i aria-hidden="true"></i><?php echo esc_html( $text ); ?></p>
@@ -34,6 +35,9 @@ function techstore_utility_bar() {
 				<?php endif; ?>
 				<?php if ( $email ) : ?>
 					<a href="<?php echo esc_url( 'mailto:' . $email ); ?>"><?php echo techstore_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $email ); ?></span></a>
+				<?php endif; ?>
+				<?php if ( $has_switch ) : ?>
+					<?php echo techstore_language_switcher_html(); // phpcs:ignore WordPress.Security.EscapeOutput -- construit și escapat în funcție. ?>
 				<?php endif; ?>
 			</div>
 		</div>

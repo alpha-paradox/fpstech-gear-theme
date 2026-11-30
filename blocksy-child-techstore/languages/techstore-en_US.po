@@ -1,0 +1,779 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Tech Store 2.8.0\n"
+"Language: en_US\n"
+"Language-Team: English\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Source-Language: ro_RO\n"
+
+#. ===== Texte din cod (vizibile pe site) =====
+
+msgid "Date de autentificare incorecte."
+msgstr "Incorrect login details."
+
+#, php-format
+msgid "Prea multe încercări greșite. Reîncercați peste %d minute."
+msgstr "Too many failed attempts. Please try again in %d minutes."
+
+msgid "În curând"
+msgstr "Coming soon"
+
+msgid "Alege componentele în ordine. Îți arătăm doar piesele compatibile cu ce ai ales deja, iar prețul total se actualizează pe loc."
+msgstr "Choose the components in order. We only show you the parts that are compatible with what you have already chosen, and the total price updates instantly."
+
+msgid "Carcasă"
+msgstr "Case"
+
+msgid "Configurator PC"
+msgstr "PC configurator"
+
+msgid "Configuratorul are nevoie de JavaScript activat."
+msgstr "The configurator needs JavaScript to be enabled."
+
+msgid "Configurează-ți calculatorul, piesă cu piesă."
+msgstr "Build your computer, part by part."
+
+msgid "DDR4 sau DDR5, după placa de bază."
+msgstr "DDR4 or DDR5, depending on the motherboard."
+
+msgid "Memorie RAM"
+msgstr "RAM memory"
+
+#, php-format
+msgid "Nu au putut fi adăugate (stoc epuizat sau indisponibile): %s"
+msgstr "These could not be added (out of stock or unavailable): %s"
+
+msgid "Opțională dacă procesorul are grafică integrată."
+msgstr "Optional if the processor has integrated graphics."
+
+msgid "Opțională dacă procesorul vine cu cooler în cutie."
+msgstr "Optional if the processor comes with a boxed cooler."
+
+msgid "Placă de bază"
+msgstr "Motherboard"
+
+msgid "Placă video"
+msgstr "Graphics card"
+
+msgid "Poziție necunoscută."
+msgstr "Unknown position."
+
+msgid "Procesor"
+msgstr "Processor"
+
+msgid "Puterea recomandată se calculează automat."
+msgstr "The recommended wattage is calculated automatically."
+
+msgid "Recomandat: SSD NVMe pentru sistem."
+msgstr "Recommended: NVMe SSD for the system."
+
+msgid "Răcire procesor"
+msgstr "CPU cooling"
+
+msgid "Se încarcă configuratorul…"
+msgstr "Loading the configurator…"
+
+msgid "Stocare (SSD)"
+msgstr "Storage (SSD)"
+
+msgid "Sursă"
+msgstr "Power supply"
+
+msgid "Trebuie să aibă același socket ca procesorul."
+msgstr "Must have the same socket as the processor."
+
+msgid "Trebuie să suporte formatul plăcii de bază."
+msgstr "Must support the motherboard form factor."
+
+msgid "Începeți cu procesorul: stabilește socket-ul plăcii de bază."
+msgstr "Start with the processor: it determines the motherboard socket."
+
+msgid "Adresă"
+msgstr "Address"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Program"
+msgstr "Opening hours"
+
+msgid "Scrie-ne pe WhatsApp"
+msgstr "Message us on WhatsApp"
+
+msgid "Sună acum"
+msgstr "Call now"
+
+msgid "Telefon"
+msgstr "Phone"
+
+msgid "Trimite un email"
+msgstr "Send an email"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "de la"
+msgstr "from"
+
+msgid "Aplică"
+msgstr "Apply"
+
+msgid "De la"
+msgstr "From"
+
+msgid "Disponibilitate"
+msgstr "Availability"
+
+msgid "Doar produse la reducere"
+msgstr "Discounted products only"
+
+msgid "Filtre"
+msgstr "Filters"
+
+msgid "La reducere"
+msgstr "On sale"
+
+msgid "Preț"
+msgstr "Price"
+
+msgid "Până la"
+msgstr "To"
+
+msgid "Reduceri"
+msgstr "Discounts"
+
+msgid "Vezi produsele"
+msgstr "View products"
+
+msgid "livrare rapidă"
+msgstr "fast delivery"
+
+msgid "Închide filtrele"
+msgstr "Close filters"
+
+msgid "Șterge filtrele"
+msgstr "Clear filters"
+
+msgid "Șterge tot"
+msgstr "Clear all"
+
+msgid "CUI"
+msgstr "Tax ID (CUI)"
+
+msgid "Card, ramburs, transfer bancar"
+msgstr "Card, cash on delivery, bank transfer"
+
+msgid "Depune o reclamație SAL"
+msgstr "File an SAL complaint"
+
+msgid "Informații"
+msgstr "Information"
+
+msgid "Informații magazin"
+msgstr "Shop information"
+
+msgid "Magazin"
+msgstr "Shop"
+
+msgid "Protecția consumatorului"
+msgstr "Consumer protection"
+
+msgid "Soluționarea alternativă a litigiilor (SAL)"
+msgstr "Alternative dispute resolution (SAL)"
+
+msgid "Toate produsele"
+msgstr "All products"
+
+#, php-format
+msgid "Bună ziua! Am o întrebare despre produsul: %s"
+msgstr "Hello! I have a question about this product: %s"
+
+msgid "Informații de contact"
+msgstr "Contact information"
+
+msgid "Limba site-ului"
+msgstr "Site language"
+
+msgid "Lista detaliată a cookie-urilor (nume, scop, durată) este afișată în bannerul de cookie-uri, la „Preferințe”."
+msgstr "The detailed list of cookies (name, purpose, duration) is shown in the cookie banner, under “Preferences”."
+
+#, php-format
+msgid "Pentru comenzile de peste %s, livrarea este gratuită."
+msgstr "Delivery is free for orders over %s."
+
+#, php-format
+msgid "[completați %s]"
+msgstr "[please fill in %s]"
+
+msgid "adresa pentru retururi"
+msgstr "return address"
+
+msgid "denumirea firmei"
+msgstr "company name"
+
+msgid "emailul"
+msgstr "email address"
+
+msgid "nr. Reg. Com."
+msgstr "Trade Register no."
+
+msgid "programul"
+msgstr "opening hours"
+
+msgid "sediul social"
+msgstr "registered office"
+
+msgid "telefonul"
+msgstr "phone number"
+
+msgid "Adaugă în coș"
+msgstr "Add to cart"
+
+msgid "Ai livrare gratuită pentru această comandă"
+msgstr "You get free delivery on this order"
+
+msgid "Alege opțiunea"
+msgstr "Choose an option"
+
+msgid "Imagine în curând"
+msgstr "Image coming soon"
+
+msgid "La comandă"
+msgstr "On request"
+
+#, php-format
+msgid "Mai adaugă produse de %s pentru livrare gratuită"
+msgstr "Add %s more to get free delivery"
+
+msgid "Specificații tehnice"
+msgstr "Technical specifications"
+
+msgid "Stoc epuizat"
+msgstr "Out of stock"
+
+msgid "Termen confirmat telefonic"
+msgstr "Delivery time confirmed by phone"
+
+msgid "În stoc"
+msgstr "In stock"
+
+#. ===== Valori implicite din Tech Store → Setări =====
+
+msgid "Livrare în toată țara prin curier"
+msgstr "Delivery nationwide by courier"
+
+msgid "Bună ziua! Am o întrebare despre un produs."
+msgstr "Hello! I have a question about a product."
+
+msgid "Componente PC, periferice și sisteme gaming, cu verificare de compatibilitate și consultanță tehnică."
+msgstr "PC components, peripherals and gaming systems, with compatibility checks and technical advice."
+
+msgid "Luni – Vineri, 09:00 – 18:00"
+msgstr "Monday – Friday, 09:00 – 18:00"
+
+msgid "Livrare în 24–48h"
+msgstr "Delivery in 24–48h"
+
+msgid "Stoc furnizor"
+msgstr "Supplier stock"
+
+msgid "Livrare în 2–5 zile lucrătoare"
+msgstr "Delivery in 2–5 working days"
+
+msgid "Garanție 24 luni pentru persoane fizice"
+msgstr "24-month warranty for individuals"
+
+msgid "Retur gratuit în 14 zile"
+msgstr "Free returns within 14 days"
+
+msgid "Plată cu cardul, ramburs sau în rate"
+msgstr "Pay by card, cash on delivery or in instalments"
+
+msgid "Consultanță tehnică înainte de comandă"
+msgstr "Technical advice before you order"
+
+msgid "În stoc (livrare rapidă)"
+msgstr "In stock (fast delivery)"
+
+msgid "Un singur nume, mai multe servicii."
+msgstr "One name, many services."
+
+msgid "FPS înseamnă mai mult decât un magazin. Alege proiectul sau serviciul de care ai nevoie."
+msgstr "FPS is more than a shop. Choose the project or service you need."
+
+msgid "Un alt proiect din familia FPS. Detalii în curând."
+msgstr "Another project from the FPS family. Details coming soon."
+
+msgid "Vizitează site-ul"
+msgstr "Visit the website"
+
+msgid "Service hardware și software"
+msgstr "Hardware and software service"
+
+msgid "FPS oferă servicii de service atât hardware, cât și software pentru console și laptopuri: diagnoză, reparații, curățare, înlocuire de componente, instalări și optimizări."
+msgstr "FPS offers both hardware and software service for consoles and laptops: diagnostics, repairs, cleaning, component replacement, installations and optimisations."
+
+msgid "Hardware, Software, Console, Laptopuri"
+msgstr "Hardware, Software, Consoles, Laptops"
+
+msgid "Cere service"
+msgstr "Request service"
+
+msgid "Service"
+msgstr "Service"
+
+msgid "FPSTech Service"
+msgstr "FPSTech Service"
+
+msgid "FPSTech Macbook Service"
+msgstr "FPSTech Macbook Service"
+
+msgid "FPSTech Consola Service"
+msgstr "FPSTech Console Service"
+
+#. ===== Pagina principală, Contact, întrebări frecvente =====
+
+msgid "Componente PC · Periferice · Sisteme gaming"
+msgstr "PC components · Peripherals · Gaming systems"
+
+msgid "Piese de calculator alese corect."
+msgstr "Computer parts, chosen right."
+
+msgid "Livrate rapid."
+msgstr "Delivered fast."
+
+msgid "Procesoare, plăci video, memorii, SSD-uri și tot ce trebuie pentru un sistem stabil. Verificăm compatibilitatea înainte de livrare și te ajutăm să alegi."
+msgstr "Processors, graphics cards, memory, SSDs and everything you need for a stable system. We check compatibility before delivery and help you choose."
+
+msgid "Configurează-ți PC-ul"
+msgstr "Build your PC"
+
+msgid "Verificare compatibilitate gratuită"
+msgstr "Free compatibility check"
+
+msgid "Garanție și retur în 14 zile"
+msgstr "Warranty and 14-day returns"
+
+msgid "Livrare rapidă"
+msgstr "Fast delivery"
+
+msgid "24–48h din stoc propriu"
+msgstr "24–48h from our own stock"
+
+msgid "Garanție oficială"
+msgstr "Official warranty"
+
+msgid "Factură și certificat de garanție"
+msgstr "Invoice and warranty certificate"
+
+msgid "Retur 14 zile"
+msgstr "14-day returns"
+
+msgid "Simplu, fără explicații"
+msgstr "Simple, no questions asked"
+
+msgid "Consultanță tehnică"
+msgstr "Technical advice"
+
+msgid "Te ajutăm să alegi compatibil"
+msgstr "We help you choose compatible parts"
+
+msgid "Categorii"
+msgstr "Categories"
+
+msgid "Tot ce trebuie pentru sistemul tău."
+msgstr "Everything you need for your system."
+
+msgid "Coolere aer · AIO"
+msgstr "Air coolers · AIO"
+
+msgid "Tastaturi · Mouse · Căști"
+msgstr "Keyboards · Mice · Headsets"
+
+msgid "Recomandate acum"
+msgstr "Featured now"
+
+msgid "Toate produsele →"
+msgstr "All products →"
+
+msgid "Asamblare PC"
+msgstr "PC assembly"
+
+msgid "Asamblare & service"
+msgstr "Assembly & service"
+
+msgid "Comanzi piesele, noi le asamblăm și le testăm."
+msgstr "You order the parts, we assemble and test them."
+
+msgid "Asamblare profesională, management de cabluri, instalare Windows și drivere, test de stres înainte de livrare. Sistemul ajunge gata de folosit."
+msgstr "Professional assembly, cable management, Windows and driver installation, stress testing before delivery. The system arrives ready to use."
+
+msgid "Cere o ofertă"
+msgstr "Request a quote"
+
+msgid "Întrebări frecvente"
+msgstr "Frequently asked questions"
+
+msgid "Ce înseamnă „În stoc” și „Stoc furnizor”?"
+msgstr "What do “In stock” and “Supplier stock” mean?"
+
+msgid "Produsele „În stoc” sunt în depozitul nostru și pleacă în 24–48h. Cele cu „Stoc furnizor” sunt disponibile la partenerii noștri și ajung în 2–5 zile lucrătoare. Termenul exact apare pe pagina fiecărui produs."
+msgstr "“In stock” products are in our warehouse and ship within 24–48h. Those marked “Supplier stock” are available from our partners and arrive in 2–5 working days. The exact time is shown on each product page."
+
+msgid "Mă ajutați să verific compatibilitatea pieselor?"
+msgstr "Can you help me check that the parts are compatible?"
+
+msgid "Da. Folosește configuratorul sau trimite-ne lista de componente, iar noi verificăm socket-ul, memoria, sursa și dimensiunile înainte de livrare."
+msgstr "Yes. Use the configurator or send us your component list, and we will check the socket, memory, power supply and dimensions before delivery."
+
+msgid "Cum funcționează garanția?"
+msgstr "How does the warranty work?"
+
+msgid "Toate produsele au factură și garanție. Dacă apare o problemă, ne contactezi și ne ocupăm noi de relația cu producătorul sau distribuitorul."
+msgstr "All products come with an invoice and a warranty. If a problem comes up, contact us and we deal with the manufacturer or distributor for you."
+
+msgid "Pot returna un produs?"
+msgstr "Can I return a product?"
+
+msgid "Da, în 14 zile de la primire, conform legii. Produsul trebuie să fie complet, în ambalajul original."
+msgstr "Yes, within 14 days of receipt, as required by law. The product must be complete, in its original packaging."
+
+msgid "Ai nevoie de ajutor să alegi componentele sau vrei o ofertă pentru o configurație completă? Scrie-ne și îți răspundem în aceeași zi lucrătoare."
+msgstr "Need help choosing components, or want a quote for a complete build? Write to us and we will reply on the same working day."
+
+msgid "Text de început generat de tema Tech Store. Verificați-l cu un jurist și adaptați-l la modul real de lucru al firmei."
+msgstr "Starting text generated by the Tech Store theme. Have a lawyer review it and adapt it to how the company actually works."
+
+#. ===== Titluri de pagini, meniuri, categorii, atribute =====
+
+msgid "Acasă"
+msgstr "Home"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Despre noi"
+msgstr "About us"
+
+msgid "Garanție"
+msgstr "Warranty"
+
+msgid "Livrare și plată"
+msgstr "Delivery and payment"
+
+msgid "Politica de cookies"
+msgstr "Cookie policy"
+
+msgid "Politica de retur"
+msgstr "Returns policy"
+
+msgid "Politica de confidențialitate"
+msgstr "Privacy policy"
+
+msgid "Termeni și Condiții"
+msgstr "Terms and conditions"
+
+msgid "Termeni și condiții"
+msgstr "Terms and conditions"
+
+msgid "Shop"
+msgstr "Shop"
+
+msgid "Cart"
+msgstr "Cart"
+
+msgid "Coș"
+msgstr "Cart"
+
+msgid "Checkout"
+msgstr "Checkout"
+
+msgid "Finalizare comandă"
+msgstr "Checkout"
+
+msgid "My account"
+msgstr "My account"
+
+msgid "Contul meu"
+msgstr "My account"
+
+msgid "Componente PC"
+msgstr "PC components"
+
+msgid "Procesoare"
+msgstr "Processors"
+
+msgid "Plăci video"
+msgstr "Graphics cards"
+
+msgid "Plăci de bază"
+msgstr "Motherboards"
+
+msgid "Memorii RAM"
+msgstr "RAM memory"
+
+msgid "SSD & stocare"
+msgstr "SSD & storage"
+
+msgid "Surse"
+msgstr "Power supplies"
+
+msgid "Carcase"
+msgstr "Cases"
+
+msgid "Răcire"
+msgstr "Cooling"
+
+msgid "Monitoare"
+msgstr "Monitors"
+
+msgid "Periferice"
+msgstr "Peripherals"
+
+msgid "Producător"
+msgstr "Manufacturer"
+
+msgid "Socket"
+msgstr "Socket"
+
+msgid "Chipset"
+msgstr "Chipset"
+
+msgid "Tip memorie"
+msgstr "Memory type"
+
+msgid "Capacitate"
+msgstr "Capacity"
+
+msgid "Frecvență"
+msgstr "Frequency"
+
+msgid "Memorie video"
+msgstr "Video memory"
+
+msgid "Nuclee"
+msgstr "Cores"
+
+msgid "Putere"
+msgstr "Power"
+
+msgid "Certificare"
+msgstr "Certification"
+
+msgid "Format"
+msgstr "Form factor"
+
+msgid "Diagonală"
+msgstr "Screen size"
+
+msgid "Rată refresh"
+msgstr "Refresh rate"
+
+msgid "Interfață"
+msgstr "Interface"
+
+#. ===== Configurator PC (JavaScript) =====
+
+msgid "procesor"
+msgstr "processor"
+
+msgid "placa video"
+msgstr "graphics card"
+
+msgid "placa de bază"
+msgstr "motherboard"
+
+#, php-format
+msgid "Socket diferit: procesorul e %1$s, placa de bază e %2$s."
+msgstr "Socket mismatch: the processor is %1$s, the motherboard is %2$s."
+
+#, php-format
+msgid "Socket-ul nu a putut fi verificat (lipsește la %1$s)."
+msgstr "The socket could not be checked (missing on the %1$s)."
+
+#, php-format
+msgid "Memoria %1$s nu e suportată de placa de bază (%2$s)."
+msgstr "%1$s memory is not supported by the motherboard (%2$s)."
+
+msgid "Tipul memoriei nu a putut fi verificat cu placa de bază."
+msgstr "The memory type could not be checked against the motherboard."
+
+#, php-format
+msgid "Procesorul suportă %1$s, nu %2$s."
+msgstr "The processor supports %1$s, not %2$s."
+
+#, php-format
+msgid "Placa de bază (%1$s) nu încape în carcasă (%2$s)."
+msgstr "The motherboard (%1$s) does not fit in the case (%2$s)."
+
+msgid "Formatul plăcii de bază nu a putut fi verificat cu carcasa."
+msgstr "The motherboard form factor could not be checked against the case."
+
+#, php-format
+msgid "Coolerul nu suportă socket-ul %1$s."
+msgstr "The cooler does not support the %1$s socket."
+
+msgid "Puterea sursei nu e specificată; verificați-o manual."
+msgstr "The power supply wattage is not specified; please check it manually."
+
+#, php-format
+msgid "Sursa de %1$s W e sub puterea recomandată (%2$s W)."
+msgstr "The %1$s W power supply is below the recommended wattage (%2$s W)."
+
+#, php-format
+msgid "Eliminați toate cele %1$s componente alese?"
+msgstr "Remove all %1$s chosen components?"
+
+msgid "Eliminați componenta aleasă?"
+msgstr "Remove the chosen component?"
+
+msgid "Eliminați serviciul de asamblare ales?"
+msgstr "Remove the chosen assembly service?"
+
+msgid "Toate componentele au fost eliminate."
+msgstr "All components have been removed."
+
+msgid "opțional"
+msgstr "optional"
+
+msgid "Schimbă"
+msgstr "Change"
+
+msgid "Elimină"
+msgstr "Remove"
+
+#, php-format
+msgid "Alege %1$s"
+msgstr "Choose %1$s"
+
+msgid "Alegeți prima componentă, de preferat procesorul."
+msgstr "Choose the first component, preferably the processor."
+
+msgid "O incompatibilitate de rezolvat."
+msgstr "One incompatibility to resolve."
+
+#, php-format
+msgid "%1$s incompatibilități de rezolvat."
+msgstr "%1$s incompatibilities to resolve."
+
+#, php-format
+msgid "Compatibil până acum. Mai lipsesc: %1$s."
+msgstr "Compatible so far. Still missing: %1$s."
+
+msgid "Configurație completă și compatibilă."
+msgstr "Complete and compatible configuration."
+
+#, php-format
+msgid "Consum estimat ~%1$s W · sursă recomandată ≥ %2$s W"
+msgstr "Estimated consumption ~%1$s W · recommended power supply ≥ %2$s W"
+
+#, php-format
+msgid "(estimare: lipsește consumul pentru %1$s)"
+msgstr "(estimate: consumption missing for %1$s)"
+
+msgid "Fără placă video: procesorul trebuie să aibă grafică integrată."
+msgstr "No graphics card: the processor must have integrated graphics."
+
+msgid "Fără cooler separat: verificați că procesorul include cooler în cutie (varianta „Box”)."
+msgstr "No separate cooler: check that the processor includes a boxed cooler (the “Box” version)."
+
+msgid "Rezolvați incompatibilitățile"
+msgstr "Resolve the incompatibilities"
+
+msgid "Adaugă configurația în coș"
+msgstr "Add the configuration to the cart"
+
+#, php-format
+msgid "Adaugă %1$s (%2$s)"
+msgstr "Add %1$s (%2$s)"
+
+msgid "Cere verificare pe WhatsApp"
+msgstr "Ask for a check on WhatsApp"
+
+msgid "Cere verificare pe email"
+msgstr "Ask for a check by email"
+
+msgid "Copiază link-ul configurației"
+msgstr "Copy the configuration link"
+
+msgid "Elimină tot"
+msgstr "Remove all"
+
+msgid "Rezumat configurație"
+msgstr "Configuration summary"
+
+msgid "Configurația ta"
+msgstr "Your configuration"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Prețuri cu TVA inclus. Transportul se calculează în coș."
+msgstr "Prices include VAT. Shipping is calculated in the cart."
+
+#, php-format
+msgid "%1$s din %2$s componente alese"
+msgstr "%1$s of %2$s components chosen"
+
+msgid "Vezi rezumatul"
+msgstr "View summary"
+
+msgid "Închide"
+msgstr "Close"
+
+msgid "Caută după nume, model…"
+msgstr "Search by name, model…"
+
+msgid "Caută"
+msgstr "Search"
+
+msgid "Arată și produsele incompatibile"
+msgstr "Also show incompatible products"
+
+msgid "Se încarcă produsele…"
+msgstr "Loading products…"
+
+#, php-format
+msgid "Niciun produs găsit pentru „%1$s”."
+msgstr "No products found for “%1$s”."
+
+msgid "Nu există încă produse disponibile în această categorie."
+msgstr "There are no products available in this category yet."
+
+msgid "Niciun produs compatibil cu componentele alese. Bifați „Arată și produsele incompatibile” sau schimbați o componentă aleasă anterior."
+msgstr "No product is compatible with the chosen components. Tick “Also show incompatible products” or change a component you chose earlier."
+
+#, php-format
+msgid "%1$s compatibile · %2$s ascunse (incompatibile)"
+msgstr "%1$s compatible · %2$s hidden (incompatible)"
+
+msgid "Ales"
+msgstr "Chosen"
+
+msgid "Incompatibil"
+msgstr "Incompatible"
+
+msgid "Alege"
+msgstr "Choose"
+
+msgid "Produsele nu au putut fi încărcate. Reîncercați peste câteva secunde."
+msgstr "The products could not be loaded. Please try again in a few seconds."
+
+msgid "Bună ziua! Vă rog să verificați această configurație:"
+msgstr "Hello! Please check this configuration:"
+
+#, php-format
+msgid "Total: %1$s"
+msgstr "Total: %1$s"
+
+msgid "Verificare configurație PC"
+msgstr "PC configuration check"
+
+msgid "Link copiat ✓"
+msgstr "Link copied ✓"
+
+msgid "Copiați link-ul:"
+msgstr "Copy the link:"

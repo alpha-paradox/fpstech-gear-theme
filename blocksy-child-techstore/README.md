@@ -1,6 +1,39 @@
-# Tech Store – temă copil Blocksy (v2.7.1)
+# Tech Store – temă copil Blocksy (v2.8.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v2.8.0 – română, engleză și maghiară + securitate
+
+### Limbi: comutator RO / EN / HU
+- **Adrese separate pe limbă**: româna rămâne pe adresele de acum (fără prefix), engleza e pe `/en/…`, maghiara pe `/hu/…`. Fiecare limbă are propriul link și propriul cache LiteSpeed, iar motoarele de căutare primesc `hreflang` (inclusiv `x-default`).
+- **Comutator în bara de sus** (RO · EN · HU, limba curentă marcată), și shortcode-ul `[techstore_lang_switcher]` pentru alte locuri. Duce pe aceeași pagină în limba aleasă.
+- **Traducere completă a vitrinei**, în engleză și maghiară: tema (header, footer, filtre, carduri de produs, Contact, FPS Brands, Configurator PC cu toate mesajele de compatibilitate), pagina principală, meniurile, numele categoriilor și al atributelor, titlurile paginilor, valorile din Tech Store → Setări (ex. „Livrare în 24–48h”) și **cele 7 pagini legale** (Termeni, Confidențialitate, Retur, Livrare și plată, Garanție, Cookies, Despre noi), scrise integral în ambele limbi, cu datele firmei completate automat ca în română.
+- **WooCommerce, Blocksy și WordPress** (Coș, Finalizare comandă, formulare, contorul de rezultate, metodele de livrare și plată) se traduc din pachetele oficiale de limbă, iar până la instalarea lor din lista de rezervă a temei (~150 de texte, română și maghiară). **Tech Store → Instrumente → „Instalează limbile”** descarcă pachetele oficiale pentru română și maghiară; „Status sistem” arată dacă lipsesc.
+- Prețuri pe limbă: `1.299,00 lei` (RO), `1 299,00 lej` (HU), `RON 1,299.00` (EN).
+- **Setări noi** în Tech Store → Setări → **Limbi**: pornire/oprire sistem, engleza și maghiara separat, comutatorul din bara de sus și **„Traduceri proprii”**: un text scris de dumneavoastră (ex. descrierea unui produs) se traduce adăugând o linie `text în română => traducere`.
+- **Ce nu se traduce singur**: conținutul scris în baza de date, care nu e în catalog (descrieri și titluri de produse, articole, pagini editate manual). Pentru acestea folosiți „Traduceri proprii” sau un plugin de traducere a conținutului. Administrarea (panoul Tech Store) rămâne în română. Emailurile către clienți nu fac parte din această versiune.
+- **Română neatinsă**: fără prefix, nicio funcție de limbi nu schimbă nimic. Oprire de urgență: `define( 'TECHSTORE_DISABLE_I18N', true );` în `wp-config.php`.
+- Textele sunt în `languages/*.po` (cheia = textul românesc). După o modificare: `python scripts/build_mo.py`. Verificări: `python tests/test_i18n_catalog.py`, `php tests/test_i18n.php`.
+
+### Securitate (Tech Store → Setări → Securitate)
+Fiecare măsură se poate opri separat; toate sunt pornite implicit și rămân active și în „Modul sigur”.
+- **Antete de securitate**: `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`; **HSTS** (un an, doar pe HTTPS).
+- **XML-RPC oprit** (țintă frecventă de atacuri cu parole; metodele Jetpack rămân, pentru conectarea lui), plus scoaterea trimiterilor către el din pagini.
+- **Lista de utilizatori ascunsă**: `/wp-json/wp/v2/users`, `?author=1`, `/author/…`, harta de site cu utilizatori și numele autorului din oEmbed nu mai dezvăluie numele de autentificare.
+- **Mesaj de autentificare generic** („Date de autentificare incorecte.”), la fel pentru utilizator inexistent, parolă greșită și „parolă uitată”. Cererea codului 2FA (Wordfence) nu e atinsă.
+- **Limitarea încercărilor de autentificare**: după 8 încercări greșite (reglabil 3–50), adresa e blocată 15 minute (reglabil), iar parola corectă e refuzată cât timp blocarea e activă. Se numără pe adresă + utilizator, și pe adresă în general (la de 3 ori mai multe încercări). Se citește doar `REMOTE_ADDR`; în spatele unui proxy de încredere folosiți filtrul `techstore_client_ip`.
+- **Fără editor de teme și pluginuri** în administrare (un cont furat nu poate injecta cod PHP).
+- **Versiunea WordPress ascunsă** (eticheta `generator` și `?ver=` la fișierele WordPress).
+- Oprire de urgență: `define( 'TECHSTORE_DISABLE_SECURITY', true );`.
+- Revizuirea codului temei: toate acțiunile din administrare au verificare de drepturi și nonce; SQL-ul folosește doar numere întregi; ieșirile sunt escapate; rutele REST ale configuratorului sunt doar pentru citire și întorc doar produse publice.
+
+### Ce nu poate face o temă (se face la hosting sau cu pluginuri)
+- **2FA** pe conturile de administrator; **copii de siguranță** automate, păstrate în afara serverului, cu test de restaurare; **actualizări** la zi pentru WordPress, pluginuri și PHP.
+- **Blocarea PHP în `wp-content/uploads`**: fișierul `wp-content/uploads/.htaccess` cu `<FilesMatch "\.php$"> Require all denied </FilesMatch>`.
+- **Ștergerea fișierelor `readme.html` și `license.txt`** din rădăcina site-ului (dezvăluie versiunea) sau blocarea lor: `<FilesMatch "^(readme\.html|license\.txt)$"> Require all denied </FilesMatch>` în `.htaccess`.
+- **Antetele pe pagini servite direct din cache LiteSpeed**: dacă după golirea cache-ului lipsesc din răspuns, setați-le în `.htaccess` (`Header always set …`).
+- **Content-Security-Policy**: nu e inclus (Blocksy, WooCommerce și pluginurile folosesc scripturi inline); se poate introduce treptat, în modul „report-only”.
+- **Google Fonts**: fonturile se încarcă de la Google; pentru GDPR e mai sigur să fie găzduite local.
 
 ## v2.7.1 – „Elimină tot” în Configuratorul PC
 

@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '2.7.1' );
+define( 'TECHSTORE_VERSION', '2.8.0' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
@@ -22,6 +22,9 @@ require_once TECHSTORE_DIR . '/inc/settings.php';
 
 // Front-end.
 require_once TECHSTORE_DIR . '/inc/helpers.php';
+require_once TECHSTORE_DIR . '/inc/i18n.php';         // Limbile (RO/EN/HU): adrese, locale, comutator. Rulează înaintea restului.
+require_once TECHSTORE_DIR . '/inc/i18n-content.php'; // Traducerea conținutului.
+require_once TECHSTORE_DIR . '/inc/security.php';     // Securitate: antete, XML-RPC, utilizatori, autentificare.
 require_once TECHSTORE_DIR . '/inc/design.php';
 require_once TECHSTORE_DIR . '/inc/setup.php';
 require_once TECHSTORE_DIR . '/inc/header.php';
