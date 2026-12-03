@@ -102,7 +102,8 @@ function techstore_admin_message() {
 		'langs_fail' => array( 'error', __( 'Pachetele de limbă nu au putut fi descărcate (serverul nu ajunge la WordPress.org sau directorul wp-content/languages nu e scriibil). Traducerile de rezervă ale temei rămân active.', 'techstore' ) ),
 		'error'     => array( 'error', __( 'A apărut o eroare.', 'techstore' ) ),
 	);
-	$custom = get_transient( 'techstore_admin_msg_' . get_current_user_id() );
+	$messages = apply_filters( 'techstore_admin_messages', $messages );
+	$custom   = get_transient( 'techstore_admin_msg_' . get_current_user_id() );
 	delete_transient( 'techstore_admin_msg_' . get_current_user_id() );
 
 	list( $type, $text ) = $messages[ $msg ] ?? $messages['error'];
@@ -174,6 +175,11 @@ function techstore_render_settings_tab( $tab ) {
 
 	<?php if ( 'currency' === $tab ) : ?>
 		<?php techstore_render_currency_status(); ?>
+	<?php endif; ?>
+
+	<?php if ( 'seo' === $tab && function_exists( 'techstore_seo_render_panel' ) ) : ?>
+		<?php techstore_seo_render_panel(); ?>
+		<h2><?php esc_html_e( 'Ce face tema pentru SEO (măsuri automate)', 'techstore' ); ?></h2>
 	<?php endif; ?>
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="ts-admin__card">
@@ -561,6 +567,18 @@ function techstore_handle_tool() {
 
 		case 'install_langs':
 			techstore_admin_redirect( 'tools', techstore_install_languages() ? 'langs_ok' : 'langs_fail' );
+			break;
+
+		case 'seo_apply':
+			$result = techstore_seo_apply();
+			if ( ! $result['ok'] ) {
+				techstore_admin_redirect( 'seo', 'seo_no_rm' );
+			}
+			techstore_admin_redirect( 'seo', $result['changed'] ? 'seo_ok' : 'seo_none' );
+			break;
+
+		case 'seo_restore':
+			techstore_admin_redirect( 'seo', techstore_seo_restore() ? 'seo_restored' : 'seo_no_backup' );
 			break;
 
 		case 'fx_refresh':

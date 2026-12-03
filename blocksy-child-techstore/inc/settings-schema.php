@@ -44,6 +44,10 @@ function techstore_settings_tabs() {
 			'title' => __( 'Limbi', 'techstore' ),
 			'intro' => __( 'Română (implicită), engleză și maghiară, cu comutator în bara de sus. Româna rămâne pe adresele de acum; engleza și maghiara au prefix în adresă (/en/, /hu/). Textele temei sunt traduse complet; textele scrise de dumneavoastră în pagini și în setări se traduc în „Traduceri proprii”.', 'techstore' ),
 		),
+		'seo'      => array(
+			'title' => __( 'SEO', 'techstore' ),
+			'intro' => __( 'SEO se face în Rank Math; tema doar îl completează. Aici aplicați setările recomandate în Rank Math (cu copie de siguranță) și vedeți ce a făcut tema pentru Google. Tot ce se aplică rămâne editabil în Rank Math.', 'techstore' ),
+		),
 		'security' => array(
 			'title' => __( 'Securitate', 'techstore' ),
 			'intro' => __( 'Întăriri de securitate pentru partea publică a site-ului: antete de securitate, închiderea unor căi folosite de atacatori și limitarea încercărilor de autentificare. Sunt pornite implicit. Ce ține de server (SSL, backup, firewall) nu se poate face din temă: vezi raportul de securitate.', 'techstore' ),
@@ -217,6 +221,12 @@ function techstore_settings_fields() {
 	$fields['lang_switcher']  = array( 'tab' => 'languages', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Comutator în bara de sus', 'techstore' ), 'desc' => __( 'Butoanele RO · EN · HU din bara de sus. Îl puteți pune oriunde cu shortcode-ul [techstore_lang_switcher].', 'techstore' ) );
 	$fields['lang_custom_en'] = array( 'tab' => 'languages', 'type' => 'textarea', 'default' => '', 'label' => __( 'Traduceri proprii – engleză', 'techstore' ), 'desc' => __( 'Câte o pereche pe rând: text românesc => traducere. Folosește-le pentru textele scrise de dumneavoastră (pagini, titluri, valori din setări, numele categoriilor). Textul românesc trebuie să fie identic cu cel din pagină. Rândurile care încep cu # sunt comentarii.', 'techstore' ) );
 	$fields['lang_custom_hu'] = array( 'tab' => 'languages', 'type' => 'textarea', 'default' => '', 'label' => __( 'Traduceri proprii – maghiară', 'techstore' ), 'desc' => __( 'Același format: text românesc => traducere în maghiară.', 'techstore' ) );
+
+	/* ---- SEO ---- */
+	$fields['seo_translate']  = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Titlu, descriere și schema în limba paginii', 'techstore' ), 'desc' => __( 'Pe /en/ și /hu/, titlul din fila browserului, descrierea din Google și datele structurate (schema) generate de Rank Math se afișează în limba paginii. Fără asta ar rămâne în română. Traducerea vine din catalogul temei și din „Traduceri proprii”.', 'techstore' ) );
+	$fields['seo_fallback']   = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Descriere automată când lipsește', 'techstore' ), 'desc' => __( 'Dacă o categorie, pagina de magazin sau un produs nu are nicio descriere în Rank Math, tema generează una (ex. „Plăci video la FpsTech Gear: specificații, prețuri…”). O descriere scrisă de dumneavoastră în Rank Math are prioritate întotdeauna.', 'techstore' ) );
+	$fields['seo_faceted']    = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Fără indexare pentru filtre și sortare', 'techstore' ), 'desc' => __( 'Adresele cu ?orderby=, ?min_price=, ?filter_…, ?ts_stock= etc. primesc „noindex, follow”: Google nu le mai arată în rezultate, dar urmărește produsele din ele. Evită mii de variante ale aceleiași liste.', 'techstore' ) );
+	$fields['seo_robots_txt'] = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Blochează filtrele și căutarea în robots.txt', 'techstore' ), 'desc' => __( 'Adaugă în robots.txt reguli care opresc Google să parcurgă variantele de sortare/filtrare și rezultatele căutării interne. Nu are efect dacă pe server există un fișier robots.txt real (atunci îl editați acolo sau în Rank Math → Setări generale → Edit robots.txt).', 'techstore' ) );
 
 	/* ---- Securitate ---- */
 	$fields['sec_headers']     = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Antete de securitate', 'techstore' ), 'desc' => __( 'X-Content-Type-Options, X-Frame-Options (împotriva încadrării site-ului în alte pagini), Referrer-Policy și Permissions-Policy (camera, microfon, locație oprite).', 'techstore' ) );

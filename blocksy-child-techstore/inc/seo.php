@@ -1,0 +1,393 @@
+<?php
+/**
+ * SEO: completează ce face Rank Math, fără să-l înlocuiască.
+ *
+ * Rank Math rămâne „sursa” pentru titluri, descrieri, sitemap și schema. Tema doar:
+ *  1. traduce în engleză și maghiară titlul, descrierea și schema generate de Rank Math
+ *     (altfel pe /en/ și /hu/ ar rămâne în română);
+ *  2. completează o meta descriere când Rank Math nu are una (categorii, magazin, produse fără descriere);
+ *  3. marchează „noindex” paginile create de filtre și sortare și le blochează în robots.txt
+ *     (altfel Google indexează mii de variante ale aceleiași liste de produse);
+ *  4. pune la dispoziția panoului „Tech Store → SEO” textele recomandate pentru paginile principale.
+ *
+ * Valorile din Rank Math (identitate, șabloane, schema, sitemap) se aplică din panoul „Tech Store → SEO”,
+ * cu copie de siguranță și restaurare, și rămân editabile în Rank Math → Titluri și meta.
+ *
+ * Se oprește din Tech Store → SEO sau cu define( 'TECHSTORE_DISABLE_SEO', true ); în wp-config.php.
+ *
+ * @package techstore
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Măsura SEO e activă?
+ *
+ * @param string $key Cheia setării (seo_*).
+ * @return bool
+ */
+function techstore_seo_on( $key ) {
+	return ! ( defined( 'TECHSTORE_DISABLE_SEO' ) && TECHSTORE_DISABLE_SEO ) && (bool) techstore_opt( $key );
+}
+
+/**
+ * Rank Math e activ?
+ *
+ * @return bool
+ */
+function techstore_seo_rank_math_active() {
+	return defined( 'RANK_MATH_VERSION' ) || class_exists( '\RankMath\Helper' );
+}
+
+/* -------------------------------------------------------------------------
+ * 1. Traducere: titlu, descriere, schema
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Traduce un text din SEO (titlu sau descriere). Mai întâi tot textul; dacă nu e în catalog,
+ * pe bucăți despărțite de separatori („Contact - FpsTech Gear”, „Acasă | Magazin”), ca să se traducă
+ * ce se poate (numele paginii) și să rămână neschimbat restul (numele magazinului).
+ *
+ * @param string      $text  Textul.
+ * @param bool        $split Dacă se încearcă și pe bucăți.
+ * @param string|null $lang  Limba țintă (implicit: limba cererii).
+ * @return string
+ */
+function techstore_seo_translate_text( $text, $split = true, $lang = null ) {
+	if ( ! is_string( $text ) || '' === trim( $text ) ) {
+		return $text;
+	}
+	$whole = techstore_t( $text, $lang );
+	if ( $whole !== $text || ! $split ) {
+		return $whole;
+	}
+	// Doar liniuțe și bara verticală: „·” apare în interiorul sloganului („Componente PC · Periferice”).
+	$parts = preg_split( '/(\s+(?:-|–|—|\|)\s+)/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! is_array( $parts ) || count( $parts ) < 3 ) {
+		return $text;
+	}
+	foreach ( $parts as $i => $part ) {
+		if ( 0 === $i % 2 ) {
+			$parts[ $i ] = techstore_t( $part, $lang );
+		}
+	}
+	return implode( '', $parts );
+}
+
+add_filter( 'rank_math/frontend/title', 'techstore_seo_filter_title', 30 );
+/**
+ * Titlul din <title>, Open Graph și Twitter, în limba paginii.
+ *
+ * @param string $title Titlul.
+ * @return string
+ */
+function techstore_seo_filter_title( $title ) {
+	if ( ! techstore_seo_on( 'seo_translate' ) || ! techstore_is_translated_lang() ) {
+		return $title;
+	}
+	return techstore_seo_translate_text( $title, true );
+}
+
+add_filter( 'rank_math/frontend/description', 'techstore_seo_filter_description', 30 );
+/**
+ * Descrierea meta, în limba paginii.
+ *
+ * @param string $description Descrierea.
+ * @return string
+ */
+function techstore_seo_filter_description( $description ) {
+	if ( ! techstore_seo_on( 'seo_translate' ) || ! techstore_is_translated_lang() ) {
+		return $description;
+	}
+	return techstore_seo_translate_text( $description, false );
+}
+
+add_filter( 'rank_math/json_ld', 'techstore_seo_filter_json_ld', 99 );
+/**
+ * Schema (JSON-LD): numele și descrierile traduse, limba paginii marcată corect.
+ *
+ * @param array $data Datele schemei (entități).
+ * @return array
+ */
+function techstore_seo_filter_json_ld( $data ) {
+	if ( ! techstore_seo_on( 'seo_translate' ) || ! techstore_is_translated_lang() || ! is_array( $data ) ) {
+		return $data;
+	}
+	return techstore_seo_translate_schema( $data, techstore_lang() );
+}
+
+/**
+ * Parcurge schema și traduce cheile cu text vizibil (name, description, headline, alternateName).
+ *
+ * @param mixed  $node Nodul.
+ * @param string $lang Limba (en, hu).
+ * @return mixed
+ */
+function techstore_seo_translate_schema( $node, $lang ) {
+	if ( ! is_array( $node ) ) {
+		return $node;
+	}
+	static $text_keys = array( 'name', 'description', 'headline', 'alternateName' );
+	$locales          = array(
+		'en' => 'en-US',
+		'hu' => 'hu-HU',
+	);
+	foreach ( $node as $key => $value ) {
+		if ( is_array( $value ) ) {
+			$node[ $key ] = techstore_seo_translate_schema( $value, $lang );
+		} elseif ( is_string( $value ) && in_array( $key, $text_keys, true ) ) {
+			$node[ $key ] = techstore_seo_translate_text( $value, 'description' !== $key, $lang );
+		} elseif ( 'inLanguage' === $key && is_string( $value ) && isset( $locales[ $lang ] ) ) {
+			$node[ $key ] = $locales[ $lang ];
+		}
+	}
+	return $node;
+}
+
+/* -------------------------------------------------------------------------
+ * 2. Meta descriere când Rank Math nu are una
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Taie un text la lungimea potrivită pentru Google (aprox. 155 de caractere), la limita unui cuvânt.
+ *
+ * @param string $text Textul.
+ * @param int    $max  Lungimea maximă.
+ * @return string
+ */
+function techstore_seo_trim( $text, $max = 155 ) {
+	$text = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $text ) ) );
+	if ( mb_strlen( $text ) <= $max ) {
+		return $text;
+	}
+	$cut = mb_substr( $text, 0, $max );
+	// Se taie la ultimul spațiu, dacă nu pierdem prea mult (mb_strrpos() nu există fără extensia mbstring).
+	if ( preg_match( '/^(.+)\s+\S*$/us', $cut, $m ) && mb_strlen( $m[1] ) > $max * 0.6 ) {
+		$cut = $m[1];
+	}
+	return rtrim( $cut, " ,;:-–—" ) . '…';
+}
+
+/**
+ * Descrierea de rezervă pentru pagina curentă (goală dacă nu avem nimic util de spus).
+ *
+ * @param string $kind  categorie | magazin | produs.
+ * @param string $name  Numele categoriei sau al produsului.
+ * @param string $site  Numele magazinului.
+ * @return string
+ */
+function techstore_seo_fallback_text( $kind, $name, $site ) {
+	switch ( $kind ) {
+		case 'categorie':
+			/* translators: 1: numele categoriei, 2: numele magazinului */
+			$text = sprintf( __( '%1$s la %2$s: specificații, prețuri și stoc actualizate. Filtrează după caracteristici și alege piese compatibile.', 'techstore' ), $name, $site );
+			break;
+		case 'magazin':
+			/* translators: %s: numele magazinului */
+			$text = sprintf( __( 'Magazinul %s: plăci video, procesoare, memorii, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile.', 'techstore' ), $site );
+			break;
+		case 'produs':
+			/* translators: 1: numele produsului, 2: numele magazinului */
+			$text = sprintf( __( '%1$s la %2$s. Consultanță tehnică înainte de comandă și verificare de compatibilitate.', 'techstore' ), $name, $site );
+			break;
+		default:
+			return '';
+	}
+	return techstore_seo_trim( $text );
+}
+
+add_filter( 'rank_math/frontend/description', 'techstore_seo_fallback_description', 20 );
+/**
+ * Completează descrierea doar când e goală: categorii, magazin, produse fără nicio descriere.
+ *
+ * @param string $description Descrierea de la Rank Math.
+ * @return string
+ */
+function techstore_seo_fallback_description( $description ) {
+	if ( '' !== trim( (string) $description ) || ! techstore_seo_on( 'seo_fallback' ) ) {
+		return $description;
+	}
+	$site = (string) get_bloginfo( 'name' );
+
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return techstore_seo_fallback_text( 'magazin', '', $site );
+	}
+	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term && $term->name ) {
+			return techstore_seo_fallback_text( 'categorie', $term->name, $site );
+		}
+	}
+	if ( function_exists( 'is_product' ) && is_product() && ! post_password_required() ) {
+		return techstore_seo_fallback_text( 'produs', get_the_title(), $site );
+	}
+	return $description;
+}
+
+/* -------------------------------------------------------------------------
+ * 3. Filtre și sortare: noindex + robots.txt
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Parametrii de adresă care creează variante ale aceleiași liste de produse.
+ *
+ * @return string[] Nume exacte; cele care încep cu „filter_” / „query_type_” se tratează separat.
+ */
+function techstore_seo_faceted_params() {
+	return array( 'orderby', 'min_price', 'max_price', 'ts_stock', 'ts_sale', 'rating_filter', 'product_count' );
+}
+
+/**
+ * Adresa conține parametri de filtrare sau sortare?
+ *
+ * @param array $query Parametrii (implicit $_GET).
+ * @return bool
+ */
+function techstore_seo_is_faceted( $query = null ) {
+	$query = null === $query ? $_GET : $query; // phpcs:ignore WordPress.Security.NonceVerification -- doar citim numele parametrilor.
+	if ( ! is_array( $query ) ) {
+		return false;
+	}
+	foreach ( array_keys( $query ) as $key ) {
+		$key = (string) $key;
+		if ( in_array( $key, techstore_seo_faceted_params(), true ) || 0 === strpos( $key, 'filter_' ) || 0 === strpos( $key, 'query_type_' ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+add_filter( 'rank_math/frontend/robots', 'techstore_seo_robots', 20 );
+/**
+ * Paginile de filtre/sortare: noindex, follow (linkurile către produse rămân urmărite).
+ *
+ * @param array $robots Directivele Rank Math.
+ * @return array
+ */
+function techstore_seo_robots( $robots ) {
+	if ( ! techstore_seo_on( 'seo_faceted' ) || ! is_array( $robots ) || ! techstore_seo_is_faceted() ) {
+		return $robots;
+	}
+	$robots['index']  = 'noindex';
+	$robots['follow'] = 'follow';
+	return $robots;
+}
+
+/**
+ * Liniile de adăugat în robots.txt.
+ *
+ * @return string[]
+ */
+function techstore_seo_robots_lines() {
+	$lines = array();
+	foreach ( array( 'orderby', 'min_price', 'max_price', 'ts_stock', 'ts_sale', 'rating_filter' ) as $param ) {
+		$lines[] = 'Disallow: /*?' . $param . '=';
+		$lines[] = 'Disallow: /*&' . $param . '=';
+	}
+	$lines[] = 'Disallow: /*?filter_';
+	$lines[] = 'Disallow: /*&filter_';
+	$lines[] = 'Disallow: /*?s=';
+	$lines[] = 'Disallow: /*&s=';
+	return $lines;
+}
+
+add_filter( 'robots_txt', 'techstore_seo_robots_txt', 20, 2 );
+/**
+ * robots.txt: nu pierde Google timp pe variantele de filtrare/sortare și pe rezultatele căutării interne.
+ * Liniile se pun în blocul „User-agent: *”, o singură dată.
+ *
+ * @param string $output Conținutul robots.txt.
+ * @param bool   $public Site vizibil motoarelor de căutare.
+ * @return string
+ */
+function techstore_seo_robots_txt( $output, $public = true ) {
+	if ( ! techstore_seo_on( 'seo_robots_txt' ) || ! $public || ! is_string( $output ) || false !== strpos( $output, 'Disallow: /*?orderby=' ) ) {
+		return $output;
+	}
+	$block = implode( "\n", techstore_seo_robots_lines() );
+	$pattern = '/^(User-agent:[ \t]*\*[ \t]*)\r?$/mi';
+	if ( preg_match( $pattern, $output ) ) {
+		return (string) preg_replace_callback(
+			$pattern,
+			function ( $m ) use ( $block ) {
+				return $m[1] . "\n" . $block;
+			},
+			$output,
+			1
+		);
+	}
+	return "User-agent: *\n" . $block . "\n\n" . $output;
+}
+
+/* -------------------------------------------------------------------------
+ * 4. Textele recomandate pentru paginile principale (folosite din Tech Store → SEO)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Titlul și descrierea recomandate pentru fiecare pagină principală, în română.
+ * Se scriu în Rank Math (meta paginii) doar acolo unde pagina nu are deja ceva. Traducerile
+ * în engleză și maghiară vin din catalogul temei, la afișare.
+ *
+ * Cheia „page” = slug-ul paginii (sau „front” / „shop” pentru pagina principală și magazin).
+ *
+ * @return array<string, array{title:string, desc:string, keyword:string}>
+ */
+function techstore_seo_page_texts() {
+	return array(
+		'front'                        => array(
+			'title'   => '%sitename% %sep% ' . __( 'Componente PC, periferice și sisteme gaming', 'techstore' ),
+			'desc'    => __( 'Componente PC, periferice și sisteme gaming cu verificare de compatibilitate. Configurator PC online și consultanță tehnică înainte de comandă.', 'techstore' ),
+			'keyword' => __( 'componente pc', 'techstore' ),
+		),
+		'shop'                         => array(
+			'title'   => '',
+			'desc'    => __( 'Plăci video, procesoare, memorii RAM, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile între ele.', 'techstore' ),
+			'keyword' => '',
+		),
+		'contact'                      => array(
+			'title'   => '',
+			'desc'    => __( 'Scrie-ne sau sună-ne pentru întrebări despre produse, comenzi sau compatibilitatea componentelor. Telefon, email și WhatsApp.', 'techstore' ),
+			'keyword' => '',
+		),
+		'configurator-pc'              => array(
+			'title'   => '',
+			'desc'    => __( 'Configurator PC online: alege procesorul, placa de bază, memoria și restul pieselor, iar compatibilitatea se verifică automat.', 'techstore' ),
+			'keyword' => __( 'configurator pc', 'techstore' ),
+		),
+		'despre-noi'                   => array(
+			'title'   => '',
+			'desc'    => __( 'Cine suntem și cum lucrăm: componente PC, periferice și sisteme gaming, cu consultanță tehnică înainte de comandă.', 'techstore' ),
+			'keyword' => '',
+		),
+		'termeni-si-conditii'          => array(
+			'title'   => '',
+			'desc'    => __( 'Termenii și condițiile magazinului: comenzi, plată, livrare, retur și garanție, într-un singur loc.', 'techstore' ),
+			'keyword' => '',
+		),
+		'politica-de-confidentialitate' => array(
+			'title'   => '',
+			'desc'    => __( 'Cum prelucrăm datele personale ale clienților: ce date colectăm, de ce le folosim și ce drepturi aveți.', 'techstore' ),
+			'keyword' => '',
+		),
+		'politica-de-retur'            => array(
+			'title'   => '',
+			'desc'    => __( 'Condițiile de retur și de renunțare la comandă: termene, cum trimiteți produsul și cum se face rambursarea.', 'techstore' ),
+			'keyword' => '',
+		),
+		'livrare-si-plata'             => array(
+			'title'   => '',
+			'desc'    => __( 'Modalități de livrare și de plată disponibile în magazin, termene și costuri.', 'techstore' ),
+			'keyword' => '',
+		),
+		'garantie'                     => array(
+			'title'   => '',
+			'desc'    => __( 'Cum funcționează garanția produselor: durată, ce acoperă și cum se face o reclamație.', 'techstore' ),
+			'keyword' => '',
+		),
+		'politica-de-cookies'          => array(
+			'title'   => '',
+			'desc'    => __( 'Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla.', 'techstore' ),
+			'keyword' => '',
+		),
+	);
+}

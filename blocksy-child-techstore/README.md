@@ -1,6 +1,19 @@
-# Tech Store – temă copil Blocksy (v2.8.0)
+# Tech Store – temă copil Blocksy (v2.9.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v2.9.0 – SEO complet, în Rank Math
+
+Ghidul pe înțelesul tuturor, cu ce face fiecare măsură și ce rămâne în sarcina proprietarului: **`SEO-GHID.md`** (în acest folder).
+
+- **Tech Store → SEO**: tabel cu toate setările recomandate pentru Rank Math (ce face fiecare, de ce, valoarea de acum și cea recomandată), verificări (Rank Math activ, site vizibil, HTTPS, produse demo, produse fără descriere) și butoanele **Aplică** / **Restaurează**. Nimic nu se schimbă până nu apăsați Aplică; valorile vechi se salvează, iar ce se scrie rămâne editabil în Rank Math.
+- **Ce se aplică**: modulele Rank Math necesare (Sitemap, Schema, Local SEO, Monitor 404, Redirecționări, WooCommerce) prin API-ul lui; identitatea firmei (company, tip `ComputerStore`, descriere, email, telefon în format +40…, logo); paginile fără schema „Article” (acum principala era declarată articol + persoană); fără pagini de autor; sitemap fără autori/etichete și cu categoriile de produse; traseul „Acasă › Categorie › Produs” în schema; text alternativ automat la imagini; titlu, descriere și cuvânt-cheie pentru pagina principală, Magazin, Contact, Configurator PC, Despre noi și paginile legale (doar unde sunt goale).
+- **SEO în limba paginii**: titlul, descrierea, Open Graph și schema generate de Rank Math se traduc în engleză/maghiară (`rank_math/frontend/title`, `…/description`, `rank_math/json_ld`), iar `inLanguage` din schema primește limba paginii. Înainte, pe `/en/` și `/hu/` rămâneau în română.
+- **Descriere automată** când lipsește (categorii, magazin, produse fără nicio descriere); o descriere scrisă în Rank Math are mereu prioritate.
+- **Filtre și sortare**: adresele cu `?orderby=`, `?filter_…`, `?min_price=`, `?ts_stock=` etc. primesc „noindex, follow”, iar robots.txt oprește parcurgerea lor și a căutării interne.
+- Setări noi (Tech Store → SEO): `seo_translate`, `seo_fallback`, `seo_faceted`, `seo_robots_txt`, toate pornite. Oprire completă: `define( 'TECHSTORE_DISABLE_SEO', true );`.
+- Teste noi: `tests/test_seo.php` (traduceri, schema, descrieri, filtre, robots.txt, aplicare și restaurare, fără WordPress). Verificat și pe un WordPress 7.1.5 local cu WooCommerce 11.3.1 și Rank Math 1.0.283: aplicarea din panou, restaurarea, titlurile/descrierile/schema pe RO, EN și HU.
+- Traduceri: 262 de texte în catalog (17 noi).
 
 ## v2.8.0 – română, engleză și maghiară + securitate
 

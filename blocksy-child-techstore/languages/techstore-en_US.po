@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 2.8.0\n"
+"Project-Id-Version: Tech Store 2.9.0\n"
 "Language: en_US\n"
 "Language-Team: English\n"
 "MIME-Version: 1.0\n"
@@ -259,6 +259,60 @@ msgstr "Delivery time confirmed by phone"
 
 msgid "În stoc"
 msgstr "In stock"
+
+#, php-format
+msgid "%1$s la %2$s: specificații, prețuri și stoc actualizate. Filtrează după caracteristici și alege piese compatibile."
+msgstr "%1$s at %2$s: specifications, prices and up-to-date stock. Filter by features and pick compatible parts."
+
+#, php-format
+msgid "Magazinul %s: plăci video, procesoare, memorii, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile."
+msgstr "The %s shop: graphics cards, processors, memory, peripherals and gaming systems. Filter by specifications and pick compatible parts."
+
+#, php-format
+msgid "%1$s la %2$s. Consultanță tehnică înainte de comandă și verificare de compatibilitate."
+msgstr "%1$s at %2$s. Technical advice before you order, and a compatibility check."
+
+msgid "Componente PC, periferice și sisteme gaming"
+msgstr "PC components, peripherals and gaming systems"
+
+msgid "Componente PC, periferice și sisteme gaming cu verificare de compatibilitate. Configurator PC online și consultanță tehnică înainte de comandă."
+msgstr "PC components, peripherals and gaming systems with compatibility checking. Online PC configurator and technical advice before you order."
+
+msgid "componente pc"
+msgstr "pc components"
+
+msgid "Plăci video, procesoare, memorii RAM, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile între ele."
+msgstr "Graphics cards, processors, RAM, peripherals and gaming systems. Filter by specifications and choose parts that are compatible with each other."
+
+msgid "Scrie-ne sau sună-ne pentru întrebări despre produse, comenzi sau compatibilitatea componentelor. Telefon, email și WhatsApp."
+msgstr "Write or call us with questions about products, orders or component compatibility. Phone, email and WhatsApp."
+
+msgid "Configurator PC online: alege procesorul, placa de bază, memoria și restul pieselor, iar compatibilitatea se verifică automat."
+msgstr "Online PC configurator: choose the processor, motherboard, memory and the rest of the parts, and compatibility is checked automatically."
+
+msgid "configurator pc"
+msgstr "pc configurator"
+
+msgid "Cine suntem și cum lucrăm: componente PC, periferice și sisteme gaming, cu consultanță tehnică înainte de comandă."
+msgstr "Who we are and how we work: PC components, peripherals and gaming systems, with technical advice before you order."
+
+msgid "Termenii și condițiile magazinului: comenzi, plată, livrare, retur și garanție, într-un singur loc."
+msgstr "The shop's terms and conditions: orders, payment, delivery, returns and warranty, all in one place."
+
+msgid "Cum prelucrăm datele personale ale clienților: ce date colectăm, de ce le folosim și ce drepturi aveți."
+msgstr "How we process customers' personal data: what we collect, why we use it and what rights you have."
+
+msgid "Condițiile de retur și de renunțare la comandă: termene, cum trimiteți produsul și cum se face rambursarea."
+msgstr "Return and order cancellation conditions: deadlines, how to send the product back and how the refund works."
+
+msgid "Modalități de livrare și de plată disponibile în magazin, termene și costuri."
+msgstr "Delivery and payment methods available in the shop, lead times and costs."
+
+msgid "Cum funcționează garanția produselor: durată, ce acoperă și cum se face o reclamație."
+msgstr "How product warranty works: duration, what it covers and how to make a claim."
+
+msgid "Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla."
+msgstr "Which cookies the site uses, what they are for and how you can control them."
 
 #. ===== Valori implicite din Tech Store → Setări =====
 

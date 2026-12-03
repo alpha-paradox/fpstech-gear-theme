@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 2.8.0\n"
+"Project-Id-Version: Tech Store 2.9.0\n"
 "Language: \n"
 "Language-Team: Template\n"
 "MIME-Version: 1.0\n"
@@ -258,6 +258,60 @@ msgid "Termen confirmat telefonic"
 msgstr ""
 
 msgid "În stoc"
+msgstr ""
+
+#, php-format
+msgid "%1$s la %2$s: specificații, prețuri și stoc actualizate. Filtrează după caracteristici și alege piese compatibile."
+msgstr ""
+
+#, php-format
+msgid "Magazinul %s: plăci video, procesoare, memorii, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile."
+msgstr ""
+
+#, php-format
+msgid "%1$s la %2$s. Consultanță tehnică înainte de comandă și verificare de compatibilitate."
+msgstr ""
+
+msgid "Componente PC, periferice și sisteme gaming"
+msgstr ""
+
+msgid "Componente PC, periferice și sisteme gaming cu verificare de compatibilitate. Configurator PC online și consultanță tehnică înainte de comandă."
+msgstr ""
+
+msgid "componente pc"
+msgstr ""
+
+msgid "Plăci video, procesoare, memorii RAM, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile între ele."
+msgstr ""
+
+msgid "Scrie-ne sau sună-ne pentru întrebări despre produse, comenzi sau compatibilitatea componentelor. Telefon, email și WhatsApp."
+msgstr ""
+
+msgid "Configurator PC online: alege procesorul, placa de bază, memoria și restul pieselor, iar compatibilitatea se verifică automat."
+msgstr ""
+
+msgid "configurator pc"
+msgstr ""
+
+msgid "Cine suntem și cum lucrăm: componente PC, periferice și sisteme gaming, cu consultanță tehnică înainte de comandă."
+msgstr ""
+
+msgid "Termenii și condițiile magazinului: comenzi, plată, livrare, retur și garanție, într-un singur loc."
+msgstr ""
+
+msgid "Cum prelucrăm datele personale ale clienților: ce date colectăm, de ce le folosim și ce drepturi aveți."
+msgstr ""
+
+msgid "Condițiile de retur și de renunțare la comandă: termene, cum trimiteți produsul și cum se face rambursarea."
+msgstr ""
+
+msgid "Modalități de livrare și de plată disponibile în magazin, termene și costuri."
+msgstr ""
+
+msgid "Cum funcționează garanția produselor: durată, ce acoperă și cum se face o reclamație."
+msgstr ""
+
+msgid "Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla."
 msgstr ""
 
 #. ===== Valori implicite din Tech Store → Setări =====
