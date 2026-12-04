@@ -48,6 +48,10 @@ function techstore_settings_tabs() {
 			'title' => __( 'SEO', 'techstore' ),
 			'intro' => __( 'SEO se face în Rank Math; tema doar îl completează. Aici aplicați setările recomandate în Rank Math (cu copie de siguranță) și vedeți ce a făcut tema pentru Google. Tot ce se aplică rămâne editabil în Rank Math.', 'techstore' ),
 		),
+		'pricing'  => array(
+			'title' => __( 'Prețuri și furnizor', 'techstore' ),
+			'intro' => __( 'Valorile implicite ale calculatorului de preț (TVA la achiziție, comision, rezerve, marjă dorită, ambalaj) și datele furnizorului. Se aplică în Tech Store → Calculator preț, în Tech Store → Produse și la importul de produse. Fiecare produs își poate păstra costurile lui.', 'techstore' ),
+		),
 		'security' => array(
 			'title' => __( 'Securitate', 'techstore' ),
 			'intro' => __( 'Întăriri de securitate pentru partea publică a site-ului: antete de securitate, închiderea unor căi folosite de atacatori și limitarea încercărilor de autentificare. Sunt pornite implicit. Ce ține de server (SSL, backup, firewall) nu se poate face din temă: vezi raportul de securitate.', 'techstore' ),
@@ -227,6 +231,23 @@ function techstore_settings_fields() {
 	$fields['seo_fallback']   = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Descriere automată când lipsește', 'techstore' ), 'desc' => __( 'Dacă o categorie, pagina de magazin sau un produs nu are nicio descriere în Rank Math, tema generează una (ex. „Plăci video la FpsTech Gear: specificații, prețuri…”). O descriere scrisă de dumneavoastră în Rank Math are prioritate întotdeauna.', 'techstore' ) );
 	$fields['seo_faceted']    = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Fără indexare pentru filtre și sortare', 'techstore' ), 'desc' => __( 'Adresele cu ?orderby=, ?min_price=, ?filter_…, ?ts_stock= etc. primesc „noindex, follow”: Google nu le mai arată în rezultate, dar urmărește produsele din ele. Evită mii de variante ale aceleiași liste.', 'techstore' ) );
 	$fields['seo_robots_txt'] = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Blochează filtrele și căutarea în robots.txt', 'techstore' ), 'desc' => __( 'Adaugă în robots.txt reguli care opresc Google să parcurgă variantele de sortare/filtrare și rezultatele căutării interne. Nu are efect dacă pe server există un fișier robots.txt real (atunci îl editați acolo sau în Rank Math → Setări generale → Edit robots.txt).', 'techstore' ) );
+
+	$fields['seo_lang_index']  = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Paginile în engleză și maghiară se pot indexa', 'techstore' ), 'desc' => __( 'Dacă o pagină din /en/ sau /hu/ ar ieși „noindex” fără ca pagina în română să fie noindex (adică nu din vina ei), tema o face indexabilă și Google își primește canonical-ul. Paginile care trebuie să rămână ascunse (coș, finalizare comandă, contul meu, filtre, pagini noindex setate de dumneavoastră în Rank Math) nu se ating.', 'techstore' ) );
+	$fields['seo_hreflang']    = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Asigură etichetele hreflang', 'techstore' ), 'desc' => __( 'hreflang spune Google că /, /en/ și /hu/ sunt aceeași pagină în trei limbi. Dacă etichetele nu au fost scrise în antetul paginii, tema le adaugă la sfârșitul antetului.', 'techstore' ) );
+	$fields['seo_debug']       = array( 'tab' => 'seo', 'type' => 'checkbox', 'default' => false, 'label' => __( 'Diagnostic SEO în codul paginii', 'techstore' ), 'desc' => __( 'Scrie în antetul paginilor un comentariu HTML (<!-- techstore-seo … -->) cu limba, directivele robots înainte și după tema, hreflang. Util ca să aflăm de ce o pagină iese „noindex”. Se vede cu „Vizualizare cod sursă”. Opriți-l după ce ați terminat.', 'techstore' ) );
+
+	/* ---- Prețuri și furnizor ---- */
+	$fields['price_vat_pct']        = array( 'tab' => 'pricing', 'type' => 'decimal', 'default' => '21', 'label' => __( 'TVA la achiziție (%)', 'techstore' ), 'desc' => __( 'Cât TVA plătiți furnizorului. Dacă nu sunteți plătitor de TVA, TVA-ul achitat este cost și intră în preț.', 'techstore' ) );
+	$fields['price_commission_pct'] = array( 'tab' => 'pricing', 'type' => 'decimal', 'default' => '2', 'label' => __( 'Comision procesare plată (%)', 'techstore' ), 'desc' => __( 'Estimare, aplicată prețului final.', 'techstore' ) );
+	$fields['price_reserve_pct']    = array( 'tab' => 'pricing', 'type' => 'decimal', 'default' => '2', 'label' => __( 'Rezervă retururi și garanții (%)', 'techstore' ), 'desc' => __( 'Estimare, aplicată prețului final. Nu este o taxă.', 'techstore' ) );
+	$fields['price_margin_pct']     = array( 'tab' => 'pricing', 'type' => 'decimal', 'default' => '20', 'label' => __( 'Marjă de contribuție dorită (%)', 'techstore' ), 'desc' => __( 'Ce procent din prețul de vânzare să rămână după marfă, ambalaj, transport, comision și rezervă. Nu este adaos comercial și nu este profit net.', 'techstore' ) );
+	$fields['price_packaging']      = array( 'tab' => 'pricing', 'type' => 'decimal', 'default' => '3', 'label' => __( 'Ambalaj implicit pe bucată (lei)', 'techstore' ) );
+	$fields['price_markup']         = array( 'tab' => 'pricing', 'type' => 'decimal', 'default' => '1.5', 'label' => __( 'Multiplicator pentru modul „adaos” (ex. 1,5 = +50%)', 'techstore' ), 'desc' => __( 'Alternativă simplă la marjă: prețul = costul cu TVA × multiplicator. Se alege din calculator.', 'techstore' ) );
+	$fields['price_ending']         = array( 'tab' => 'pricing', 'type' => 'select', 'default' => '90', 'label' => __( 'Rotunjirea prețului final', 'techstore' ), 'options' => array(
+		'90'   => __( 'În sus, la un preț terminat în ,90', 'techstore' ),
+		'none' => __( 'Fără rotunjire (prețul exact calculat)', 'techstore' ),
+	) );
+	$fields['supplier_name']        = array( 'tab' => 'pricing', 'type' => 'text', 'default' => 'TQC', 'label' => __( 'Furnizor implicit', 'techstore' ), 'desc' => __( 'Se scrie pe produsele importate (câmpul „Furnizor”).', 'techstore' ) );
 
 	/* ---- Securitate ---- */
 	$fields['sec_headers']     = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Antete de securitate', 'techstore' ), 'desc' => __( 'X-Content-Type-Options, X-Frame-Options (împotriva încadrării site-ului în alte pagini), Referrer-Policy și Permissions-Policy (camera, microfon, locație oprite).', 'techstore' ) );

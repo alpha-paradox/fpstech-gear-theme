@@ -407,6 +407,7 @@ function techstore_i18n_hreflang() {
 		echo '<link rel="alternate" hreflang="' . esc_attr( $languages[ $code ]['hreflang'] ) . '" href="' . esc_url( techstore_i18n_url_for_lang( $code ) ) . '">' . "\n";
 	}
 	echo '<link rel="alternate" hreflang="x-default" href="' . esc_url( techstore_i18n_url_for_lang( TECHSTORE_LANG_DEFAULT ) ) . '">' . "\n";
+	$GLOBALS['techstore_hreflang_printed'] = true;
 }
 
 /**

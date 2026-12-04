@@ -29,6 +29,56 @@ function techstore_admin_menu() {
 	add_submenu_page( 'techstore', __( 'Setări temă', 'techstore' ), __( 'Setări', 'techstore' ), 'manage_options', 'techstore', 'techstore_settings_page' );
 }
 
+add_action( 'admin_menu', 'techstore_admin_menu_items', 99 );
+/**
+ * Meniul din stânga: fiecare filă de setări apare ca element de sine stătător sub „Tech Store”
+ * (nu doar ca tab în interiorul paginii), ca să ajungeți la ea dintr-un clic.
+ * Ordinea: Produse, Calculator preț, Conexiune inventar, apoi setările pe file, apoi instrumentele.
+ */
+function techstore_admin_menu_items() {
+	global $submenu;
+	if ( empty( $submenu['techstore'] ) ) {
+		return;
+	}
+	$existing = array();
+	foreach ( $submenu['techstore'] as $item ) {
+		$existing[ $item[2] ] = $item;
+	}
+	$ordered = array();
+	foreach ( array( 'techstore-products', 'techstore-calculator', 'techstore-inventory' ) as $slug ) {
+		if ( isset( $existing[ $slug ] ) ) {
+			$ordered[] = $existing[ $slug ];
+			unset( $existing[ $slug ] );
+		}
+	}
+	// Fila implicită „Setări” (slug „techstore”) e înlocuită de câte un element pe fiecare filă.
+	unset( $existing['techstore'] );
+	foreach ( techstore_settings_tabs() as $key => $tab ) {
+		$ordered[] = array( $tab['title'], 'manage_options', 'admin.php?page=techstore&tab=' . $key, $tab['title'] );
+	}
+	$ordered[] = array( __( 'Instrumente și status', 'techstore' ), 'manage_options', 'admin.php?page=techstore&tab=tools', __( 'Instrumente și status', 'techstore' ) );
+	foreach ( $existing as $item ) {
+		$ordered[] = $item; // ex. Configurare inițială.
+	}
+	$submenu['techstore'] = $ordered; // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+}
+
+add_filter( 'submenu_file', 'techstore_admin_submenu_current', 10, 2 );
+/**
+ * Evidențiază în meniu fila deschisă acum.
+ *
+ * @param string|null $submenu_file Elementul curent.
+ * @param string      $parent_file  Părintele.
+ * @return string|null
+ */
+function techstore_admin_submenu_current( $submenu_file, $parent_file ) {
+	unset( $parent_file );
+	if ( isset( $_GET['page'] ) && 'techstore' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.NonceVerification
+		return 'admin.php?page=techstore&tab=' . techstore_admin_current_tab();
+	}
+	return $submenu_file;
+}
+
 add_action( 'admin_enqueue_scripts', 'techstore_admin_assets' );
 /**
  * CSS și JS doar pe paginile temei.
@@ -36,7 +86,13 @@ add_action( 'admin_enqueue_scripts', 'techstore_admin_assets' );
  * @param string $hook Pagina curentă.
  */
 function techstore_admin_assets( $hook ) {
-	if ( false === strpos( (string) $hook, 'techstore' ) ) {
+	$screen        = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	$is_product_ls = $screen && 'edit-product' === $screen->id; // coloana „Marjă” din lista de produse.
+	if ( false === strpos( (string) $hook, 'techstore' ) && ! $is_product_ls ) {
+		return;
+	}
+	if ( $is_product_ls ) {
+		wp_enqueue_style( 'techstore-admin', TECHSTORE_URI . '/assets/css/admin.css', array(), TECHSTORE_VERSION );
 		return;
 	}
 	wp_enqueue_style( 'wp-color-picker' );

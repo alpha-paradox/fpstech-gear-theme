@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 2.9.0\n"
+"Project-Id-Version: Tech Store 3.0.0\n"
 "Language: hu_HU\n"
 "Language-Team: Magyar\n"
 "MIME-Version: 1.0\n"

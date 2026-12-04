@@ -391,3 +391,129 @@ function techstore_seo_page_texts() {
 		),
 	);
 }
+
+/* -------------------------------------------------------------------------
+ * 5. Limbile: indexare, hreflang, diagnostic (din 3.0.0, ex-„2.9.1”)
+ * ---------------------------------------------------------------------- */
+
+add_filter( 'rank_math/frontend/robots', 'techstore_seo_robots_capture_in', 1 );
+/**
+ * Păstrează directivele robots așa cum le-a calculat Rank Math (pentru diagnostic).
+ *
+ * @param array $robots Directivele.
+ * @return array
+ */
+function techstore_seo_robots_capture_in( $robots ) {
+	$GLOBALS['techstore_seo_robots_in'] = is_array( $robots ) ? $robots : array();
+	return $robots;
+}
+
+/**
+ * Meta „robots” din Rank Math pentru obiectul interogat (pagina, produsul, magazinul, categoria).
+ *
+ * @return array{known:bool, noindex:bool}
+ */
+function techstore_seo_object_robots() {
+	$meta = null;
+	if ( function_exists( 'is_shop' ) && is_shop() && function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
+		$meta = get_post_meta( wc_get_page_id( 'shop' ), 'rank_math_robots', true );
+	} elseif ( is_singular() || is_front_page() ) {
+		$id = (int) get_queried_object_id();
+		if ( ! $id ) {
+			return array( 'known' => false, 'noindex' => true );
+		}
+		if ( 'publish' !== get_post_status( $id ) || post_password_required( $id ) ) {
+			return array( 'known' => true, 'noindex' => true );
+		}
+		$meta = get_post_meta( $id, 'rank_math_robots', true );
+	} elseif ( is_tax() || is_category() || is_tag() ) {
+		$term = get_queried_object();
+		if ( ! $term || empty( $term->term_id ) ) {
+			return array( 'known' => false, 'noindex' => true );
+		}
+		$meta = get_term_meta( $term->term_id, 'rank_math_robots', true );
+	} else {
+		return array( 'known' => false, 'noindex' => true );
+	}
+	return array( 'known' => true, 'noindex' => is_array( $meta ) && in_array( 'noindex', $meta, true ) );
+}
+
+add_filter( 'rank_math/frontend/robots', 'techstore_seo_lang_robots', 30 );
+/**
+ * Pagina în engleză/maghiară nu poate fi „noindex” doar pentru că e într-o altă limbă.
+ * Dacă pagina în română e indexabilă (Rank Math nu are „noindex” pe obiectul ei) și adresa nu e
+ * una de filtrare, coș, finalizare comandă sau cont, o facem indexabilă; canonical-ul revine singur.
+ *
+ * @param array $robots Directivele Rank Math.
+ * @return array
+ */
+function techstore_seo_lang_robots( $robots ) {
+	$GLOBALS['techstore_seo_forced_index'] = false;
+	if ( ! techstore_seo_on( 'seo_lang_index' ) || ! is_array( $robots ) || ! techstore_is_translated_lang() ) {
+		return $robots;
+	}
+	if ( 'noindex' !== ( $robots['index'] ?? '' ) || techstore_seo_is_faceted() || is_search() || is_404() ) {
+		return $robots;
+	}
+	if ( 0 === absint( get_option( 'blog_public', 1 ) ) ) {
+		return $robots;
+	}
+	foreach ( array( 'is_cart', 'is_checkout', 'is_account_page' ) as $fn ) {
+		if ( function_exists( $fn ) && $fn() ) {
+			return $robots;
+		}
+	}
+	$object = techstore_seo_object_robots();
+	if ( ! $object['known'] || $object['noindex'] ) {
+		return $robots;
+	}
+	$robots['index']  = 'index';
+	$robots['follow'] = 'follow';
+	$GLOBALS['techstore_seo_forced_index'] = true;
+	return $robots;
+}
+
+add_action( 'wp_head', 'techstore_seo_hreflang_fallback', 99 );
+/**
+ * Dacă etichetele hreflang nu au fost scrise mai devreme în antet, le scriem acum.
+ */
+function techstore_seo_hreflang_fallback() {
+	if ( ! techstore_seo_on( 'seo_hreflang' ) || ! function_exists( 'techstore_i18n_hreflang' ) || ! empty( $GLOBALS['techstore_hreflang_printed'] ) ) {
+		return;
+	}
+	techstore_i18n_hreflang();
+}
+
+add_action( 'wp_head', 'techstore_seo_debug_comment', 100 );
+/**
+ * Comentariu de diagnostic în antet (doar dacă „Diagnostic SEO” e pornit).
+ */
+function techstore_seo_debug_comment() {
+	if ( ! techstore_seo_on( 'seo_debug' ) ) {
+		return;
+	}
+	$join = static function ( $robots ) {
+		return is_array( $robots ) ? implode( ',', array_map( 'strval', $robots ) ) : '-';
+	};
+	$object = function_exists( 'techstore_seo_object_robots' ) ? techstore_seo_object_robots() : array( 'known' => false, 'noindex' => false );
+	$parts  = array(
+		'v=' . ( defined( 'TECHSTORE_VERSION' ) ? TECHSTORE_VERSION : '?' ),
+		'lang=' . techstore_lang(),
+		'i18n_active=' . ( function_exists( 'techstore_i18n_active' ) && techstore_i18n_active() ? 1 : 0 ),
+		'hreflang_printed=' . ( ! empty( $GLOBALS['techstore_hreflang_printed'] ) ? 1 : 0 ),
+		'rank_math=' . ( techstore_seo_rank_math_active() ? 1 : 0 ),
+		'is_404=' . ( is_404() ? 1 : 0 ),
+		'is_search=' . ( is_search() ? 1 : 0 ),
+		'is_paged=' . ( is_paged() ? 1 : 0 ),
+		'is_front=' . ( is_front_page() ? 1 : 0 ),
+		'is_singular=' . ( is_singular() ? 1 : 0 ),
+		'queried_id=' . (int) get_queried_object_id(),
+		'faceted=' . ( techstore_seo_is_faceted() ? 1 : 0 ),
+		'blog_public=' . (int) get_option( 'blog_public', 1 ),
+		'object_known=' . ( $object['known'] ? 1 : 0 ),
+		'object_noindex=' . ( $object['noindex'] ? 1 : 0 ),
+		'robots_in=' . $join( $GLOBALS['techstore_seo_robots_in'] ?? null ),
+		'forced_index=' . ( ! empty( $GLOBALS['techstore_seo_forced_index'] ) ? 1 : 0 ),
+	);
+	echo "\n<!-- techstore-seo " . esc_html( str_replace( '--', '- -', implode( ' ', $parts ) ) ) . " -->\n";
+}

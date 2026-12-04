@@ -61,6 +61,7 @@ ADMIN_ONLY = {
 ADMIN_FILES = {
     "inc/admin/settings-page.php", "inc/admin/system-status.php", "inc/admin/setup-wizard.php",
     "inc/admin/product-stock.php", "inc/admin/migrations.php", "inc/admin/seo-panel.php", "inc/settings.php", "inc/settings-schema.php",
+    "inc/admin/products.php", "inc/admin/price-calculator.php", "inc/admin/inventory-connection.php",
 }
 # Texte identice in toate limbile (nume, coduri, unitati): nu trebuie sa fie in catalog.
 NEUTRAL = re.compile(r"^[\W\d_A-Za-z·+\-–./&%$ ]*$")

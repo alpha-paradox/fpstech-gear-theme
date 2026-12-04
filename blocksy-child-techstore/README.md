@@ -1,6 +1,18 @@
-# Tech Store – temă copil Blocksy (v2.9.0)
+# Tech Store – temă copil Blocksy (v3.0.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.0.0 – Produse, calculator de preț, conexiune inventar, SEO limbi
+
+Ghidul pe înțelesul tuturor: **`PRODUSE-GHID.md`** (în acest folder).
+
+- **Meniu**: fiecare filă de setări Tech Store are propria intrare în meniul WordPress (Produse, Calculator preț, Conexiune inventar, fiecare filă de setări, Instrumente și status).
+- **Produse** (`inc/admin/products.php`, `inc/products-data.php`): importul unei liste de produse din `.xlsx` / `.csv` încărcat (cititor propriu, fără extensia `zip`; lista cu prețurile de achiziție **nu face parte din temă și nu e în repo**), cu previzualizare și import exact al celor previzualizate, categorii, atribute globale (`pa_*`), EAN ca GTIN, descrieri, descriere și cuvânt cheie Rank Math. Reguli: epuizat / „Nu lista” / „Nu stoca” / fără preț → ciornă. Fără „suprascrie”, reimportarea atinge doar costurile și furnizorul. Tabel de gestiune, coloană „Marjă” în lista WooCommerce, câmpuri „Costuri și furnizor” în produs.
+- **Calculator de preț** (`inc/pricing.php`, `inc/admin/price-calculator.php`, `assets/js/price-calc.js`): formula din Excel (identică în PHP și JS), mod „marjă” sau „adaos”, rotunjire la ,90, evaluare față de prețul concurenței, salvare în produs.
+- **Conexiune inventar** (`inc/inventory-api.php`, `inc/admin/inventory-connection.php`): REST `techstore/v1` (`ping`, `inventory` GET/POST), oprit implicit, token afișat o singură dată și păstrat doar ca HMAC-SHA256, listă de IP opțională, blocare după 20 de eșecuri, max. 200 de produse pe cerere, export CSV, variabile gata de copiat.
+- **Fila „Prețuri și furnizor”** (setări noi): `price_vat_pct`, `price_commission_pct`, `price_reserve_pct`, `price_margin_pct`, `price_packaging`, `price_markup`, `price_ending`, `supplier_name`.
+- **SEO pe limbi (setările „2.9.1”)**: `seo_lang_index` (paginile `/en/` și `/hu/` nu rămân „noindex” doar din cauza limbii), `seo_hreflang` (hreflang de rezervă), `seo_debug` (comentariu de diagnostic în antet).
+- Teste noi: `tests/test_pricing.php` (formula, cele 21 de rânduri din Excel), `tests/test_pricing_js.js`, `tests/test_products.php` (cu argument opțional: calea către Excel; fără el rulează pe date sintetice); `tests/test_seo.php` extins. Verificat pe un WordPress 7.1.5 local cu WooCommerce 11.3.1: import de 25 de produse, pagini admin, REST (token valid/greșit, actualizări, erori).
 
 ## v2.9.0 – SEO complet, în Rank Math
 

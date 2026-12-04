@@ -37,6 +37,20 @@ function get_the_title() { return $GLOBALS['conditions']['title'] ?? ''; }
 function get_queried_object() { return $GLOBALS['conditions']['term'] ?? null; }
 function is_shop() { return ! empty( $GLOBALS['conditions']['shop'] ); }
 function is_product_category() { return ! empty( $GLOBALS['conditions']['cat'] ); }
+function is_search() { return ! empty( $GLOBALS['conditions']['search'] ); }
+function is_paged() { return false; }
+function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
+function is_404() { return ! empty( $GLOBALS['conditions']['404'] ); }
+function is_singular() { return ! empty( $GLOBALS['conditions']['singular'] ); }
+function is_front_page() { return ! empty( $GLOBALS['conditions']['front'] ); }
+function is_tax() { return ! empty( $GLOBALS['conditions']['tax'] ); }
+function is_category() { return false; }
+function is_tag() { return false; }
+function is_cart() { return ! empty( $GLOBALS['conditions']['cart'] ); }
+function get_queried_object_id() { return $GLOBALS['conditions']['id'] ?? 0; }
+function get_post_status( $id ) { return $GLOBALS['conditions']['status'] ?? 'publish'; }
+function get_term_meta( $id, $k, $single = false ) { return $GLOBALS['conditions']['term_meta'] ?? ''; }
+function absint( $v ) { return abs( (int) $v ); }
 function is_product() { return ! empty( $GLOBALS['conditions']['product'] ); }
 function wp_json_encode( $v, $f = 0 ) { return json_encode( $v, $f ); }
 function home_url( $p = '' ) { return 'https://fpstech-gear.ro' . $p; }
@@ -318,10 +332,90 @@ $res4 = techstore_seo_apply();
 same( 'apply fără opțiuni Rank Math: refuzat', array( $res4['ok'], $res4['error'] ), array( false, 'rank_math' ) );
 same( 'apply refuzat: nu s-a scris nimic', $GLOBALS['options'], array() );
 
+/* ===== 7b. Limbi: indexare forțată + hreflang + diagnostic (v2.9.1) ===== */
+$GLOBALS['opts']['seo_lang_index'] = true;
+$GLOBALS['opts']['seo_hreflang']   = true;
+$GLOBALS['options']                = array();
+$GLOBALS['postmeta']               = array();
+$GLOBALS['conditions']             = array( 'singular' => true, 'id' => 12 );
+$noindex                           = array( 'index' => 'noindex', 'follow' => 'follow' );
+
+$GLOBALS['lang'] = 'en';
+same( 'limbă: /en/ cu pagina RO indexabilă => index', techstore_seo_lang_robots( $noindex )['index'], 'index' );
+same( 'limbă: semnalat ca „forțat”', $GLOBALS['techstore_seo_forced_index'], true );
+$GLOBALS['lang'] = 'hu';
+same( 'limbă: /hu/ la fel', techstore_seo_lang_robots( $noindex )['index'], 'index' );
+$GLOBALS['lang'] = 'ro';
+same( 'limbă: româna neatinsă', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+same( 'limbă: româna nu e „forțată”', $GLOBALS['techstore_seo_forced_index'], false );
+$GLOBALS['lang'] = 'en';
+same( 'limbă: deja index rămâne index', techstore_seo_lang_robots( array( 'index' => 'index' ) )['index'], 'index' );
+$GLOBALS['postmeta'][12]['rank_math_robots'] = array( 'noindex' );
+same( 'limbă: clientul a pus noindex pe pagină => respectat', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+$GLOBALS['postmeta'][12]['rank_math_robots'] = array( 'index' );
+same( 'limbă: meta fără noindex => index', techstore_seo_lang_robots( $noindex )['index'], 'index' );
+$GLOBALS['conditions']['status'] = 'draft';
+same( 'limbă: pagină nepublicată => rămâne noindex', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+$GLOBALS['conditions']['status'] = 'publish';
+$_GET = array( 'filter_culoare' => 'negru' );
+same( 'limbă: adresă cu filtre => rămâne noindex', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+$_GET = array();
+$GLOBALS['conditions']['search'] = true;
+same( 'limbă: căutare => rămâne noindex', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+$GLOBALS['conditions']['search'] = false;
+$GLOBALS['conditions']['cart'] = true;
+same( 'limbă: coș => rămâne noindex', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+$GLOBALS['conditions']['cart'] = false;
+$GLOBALS['options']['blog_public'] = 0;
+same( 'limbă: site ascuns de motoare => rămâne noindex', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+unset( $GLOBALS['options']['blog_public'] );
+$GLOBALS['conditions'] = array();
+same( 'limbă: obiect necunoscut => rămâne noindex', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+$GLOBALS['conditions'] = array( 'singular' => true, 'id' => 12 );
+$GLOBALS['opts']['seo_lang_index'] = false;
+same( 'limbă: setarea oprită => neatins', techstore_seo_lang_robots( $noindex )['index'], 'noindex' );
+$GLOBALS['opts']['seo_lang_index'] = true;
+same( 'limbă: valoare non-array trece neschimbată', techstore_seo_lang_robots( 'x' ), 'x' );
+
+// hreflang de rezervă: nu dublează etichetele deja scrise.
+$GLOBALS['opts']['seo_hreflang'] = true;
+unset( $GLOBALS['techstore_hreflang_printed'] );
+function techstore_i18n_hreflang() { echo '<link rel="alternate" hreflang="en">'; $GLOBALS['techstore_hreflang_printed'] = true; }
+ob_start();
+techstore_seo_hreflang_fallback();
+$out = ob_get_clean();
+check( 'hreflang: rezerva scrie etichetele când lipsesc', false !== strpos( $out, 'hreflang' ) );
+ob_start();
+techstore_seo_hreflang_fallback();
+same( 'hreflang: a doua oară nu mai scrie nimic', ob_get_clean(), '' );
+unset( $GLOBALS['techstore_hreflang_printed'] );
+$GLOBALS['opts']['seo_hreflang'] = false;
+ob_start();
+techstore_seo_hreflang_fallback();
+same( 'hreflang: setarea oprită => nimic', ob_get_clean(), '' );
+
+// diagnostic: doar dacă e pornit.
+ob_start();
+techstore_seo_debug_comment();
+same( 'diagnostic: oprit => nimic', ob_get_clean(), '' );
+$GLOBALS['opts']['seo_debug'] = true;
+$GLOBALS['lang']              = 'en';
+ob_start();
+techstore_seo_debug_comment();
+$dbg = ob_get_clean();
+check( 'diagnostic: pornit => comentariu HTML', 0 === strpos( trim( $dbg ), '<!-- techstore-seo' ) && '-->' === substr( trim( $dbg ), -3 ) );
+check( 'diagnostic: conține limba', false !== strpos( $dbg, 'lang=en' ) );
+check( 'diagnostic: nu poate închide comentariul înainte de sfârșit', 1 === substr_count( $dbg, '-->' ) );
+$GLOBALS['opts']['seo_debug'] = false;
+$GLOBALS['lang']              = 'ro';
+$GLOBALS['conditions']        = array();
+
 /* ===== 8. Hook-uri ===== */
 foreach ( array( 'rank_math/frontend/title', 'rank_math/frontend/description', 'rank_math/frontend/robots', 'rank_math/json_ld', 'robots_txt' ) as $hook ) {
 	check( "hook înregistrat: $hook", ! empty( $GLOBALS['hooks'][ $hook ] ) );
 }
+check( 'robots: captare (1) + limbi (30) = două filtre', 2 === count( $GLOBALS['hooks']['rank_math/frontend/robots'] ) || 3 === count( $GLOBALS['hooks']['rank_math/frontend/robots'] ) );
+check( 'hreflang de rezervă + diagnostic în wp_head', ! empty( $GLOBALS['hooks']['wp_head'] ) );
 check( 'descrierea: rezerva (prio 20) și traducerea (prio 30) sunt două filtre', 2 === count( $GLOBALS['hooks']['rank_math/frontend/description'] ) );
 
 echo $fail ? "\n$fail TESTE ESUATE\n" : "\nALL PASSED\n";

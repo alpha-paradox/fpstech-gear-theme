@@ -4,15 +4,16 @@
  *
  * Panoul de setări: meniul „Tech Store” din admin.
  *
- * Tema se ocupă de aspect și afișare. Logica de business (import feed-uri,
- * prețuri, sincronizare stoc, legătura cu dashboard-ul) stă în pluginuri separate.
+ * Tema se ocupă de aspect și afișare, plus (din 3.0.0) gestiunea produselor: costuri, calculator de
+ * preț, import din Excel/CSV și API-ul prin care inventarul principal citește și actualizează stocul.
+ * Feed-urile automate ale furnizorilor rămân în pluginuri separate.
  *
  * @package techstore
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '2.9.0' );
+define( 'TECHSTORE_VERSION', '3.0.0' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
@@ -36,6 +37,8 @@ require_once TECHSTORE_DIR . '/inc/legal-content.php';
 require_once TECHSTORE_DIR . '/inc/footer.php';
 require_once TECHSTORE_DIR . '/inc/brands.php';
 require_once TECHSTORE_DIR . '/inc/contact.php';
+require_once TECHSTORE_DIR . '/inc/pricing.php';        // Formula prețului (aceeași ca în Excel): funcții pure.
+require_once TECHSTORE_DIR . '/inc/inventory-api.php';  // API de inventar (oprit implicit, cu token).
 
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once TECHSTORE_DIR . '/inc/woocommerce.php';
@@ -50,6 +53,10 @@ if ( is_admin() ) {
 	require_once TECHSTORE_DIR . '/inc/admin/setup-wizard.php';
 	require_once TECHSTORE_DIR . '/inc/admin/migrations.php';
 	require_once TECHSTORE_DIR . '/inc/admin/seo-panel.php';
+	require_once TECHSTORE_DIR . '/inc/products-data.php';
+	require_once TECHSTORE_DIR . '/inc/admin/products.php';
+	require_once TECHSTORE_DIR . '/inc/admin/price-calculator.php';
+	require_once TECHSTORE_DIR . '/inc/admin/inventory-connection.php';
 	if ( class_exists( 'WooCommerce' ) ) {
 		require_once TECHSTORE_DIR . '/inc/admin/product-stock.php';
 	}

@@ -50,3 +50,45 @@
 .ts-dot--warn { background: #dba617; }
 .ts-dot--error { background: #d63638; }
 .ts-dot--info { background: #72aee6; }
+
+/* v3.0.0 – Calculator preț */
+.ts-calc__pick { margin: 12px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.ts-calc__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; max-width: 1100px; align-items: start; }
+.ts-calc__cols > * { min-width: 0; }
+.ts-calc__cols .ts-admin__card { margin: 0; max-width: none; }
+@media (max-width: 1100px) { .ts-calc__cols { grid-template-columns: 1fr; } }
+.ts-calc__inputs .form-table th { width: 42%; padding: 10px 10px 10px 0; font-weight: 600; }
+.ts-calc__inputs .form-table td { padding: 8px 0; }
+.ts-calc__inputs .form-table th small, .ts-calc__inputs .form-table td small { display: block; font-weight: 400; color: #646970; }
+.ts-calc__inputs input[type="text"] { width: 130px; text-align: right; }
+.ts-calc__table th { width: 55%; text-align: left; font-weight: 600; }
+.ts-calc__table th small { display: block; font-weight: 400; color: #646970; font-size: 12px; }
+.ts-calc__table td { text-align: right; white-space: nowrap; }
+.ts-calc__value { font-size: 15px; font-variant-numeric: tabular-nums; }
+.ts-calc__final th, .ts-calc__final td { background: #eef5fd; }
+.ts-calc__final .ts-calc__value { font-size: 22px; font-weight: 700; color: #0a4b9c; }
+.ts-calc__results .notice { padding: 8px 12px; }
+#ts-calc-apply { margin-top: 14px; }
+
+/* Marjă colorată (pagina Produse și coloana din lista WooCommerce) */
+.ts-margin { font-weight: 700; }
+.ts-margin--ok { color: #116329; }
+.ts-margin--low { color: #996800; }
+.ts-margin--bad { color: #b32d2e; }
+
+/* Produse */
+.ts-products-filter { margin: 12px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ts-products-scroll { overflow-x: auto; }
+.ts-products { min-width: 980px; }
+.ts-products th, .ts-products td { vertical-align: middle; }
+.ts-products input[type="text"], .ts-products input[type="number"] { width: 82px; text-align: right; }
+.ts-products__name { min-width: 220px; }
+.ts-products__stock { min-width: 110px; }
+.ts-products-preview td, .ts-products-preview th { font-size: 12px; }
+.ts-badge { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #f0f0f1; color: #50575e; font-size: 11px; font-weight: 600; }
+
+/* Conexiune inventar */
+.ts-vars td { vertical-align: middle; }
+.ts-vars code { white-space: nowrap; }
+.ts-copy { font-family: Consolas, Menlo, monospace; background: #f6f7f7; }
+textarea.ts-copy { width: 100%; max-width: 100%; }
