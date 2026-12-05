@@ -88,6 +88,7 @@
 		module.exports = { calc: calc, num: num };
 		return;
 	}
+	window.tsPriceCalc = { calc: calc, num: num, round2: round2 };
 
 	/* ---- pagina din administrare ---- */
 	var form = document.getElementById( 'ts-calc' );

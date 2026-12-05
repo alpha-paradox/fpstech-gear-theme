@@ -1,6 +1,15 @@
-# Tech Store – temă copil Blocksy (v3.0.0)
+# Tech Store – temă copil Blocksy (v3.1.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.1.0 – Gestiunea de produse, pe tot ecranul
+
+- **Tech Store → Produse**: tabelul are acum toate coloanele: ID, poză, titlu, descriere, descriere scurtă, tip produs, status (publicat / ciornă / în așteptare / privat), achiziție fără TVA, timbru, ambalaj, cost cu TVA, preț vânzare, preț redus, marjă de câștig, „cât se mai poate adăuga” (până la marja dorită și până la reperul din piață), SKU, stare stoc (în stoc / stoc epuizat / precomandă), cantitate, sursa stocului (propriu / furnizor) și reper piață. Titlul, descrierile, statusul, SKU-ul, stocul, prețurile și costurile se editează direct în tabel.
+- **Ecran complet**: butonul „Ecran complet” mărește tabelul peste toată pagina (și, unde browserul permite, în ecran complet real); primele patru coloane și antetul rămân la vedere la derulare; Esc ieși. După „Salvează” revii tot în ecran complet.
+- **Calcul pe loc**: costul cu TVA, marja și „cât se mai poate adăuga” se recalculează imediat ce schimbi un număr (aceeași formulă ca în Calculator preț, `window.tsPriceCalc`).
+- **Salvare sigură**: se trimit și se scriu doar rândurile modificate (marcate galben); descrierile HTML trec prin `wp_kses_post`; un SKU duplicat nu se schimbă și e raportat; dacă PHP taie formularul (`max_input_vars`), nu se scrie nimic și se afișează un mesaj. Starea de stoc se aplică corect cu cantitatea (epuizat → 0 bucăți, precomandă → permite comenzi în lipsă, în stoc fără numărare).
+- Produse pe pagină: 25 / 50 / 100; filtru după status.
+- Fișiere noi: `assets/js/products-admin.js`; `price-calc.js` expune `window.tsPriceCalc`.
 
 ## v3.0.0 – Produse, calculator de preț, conexiune inventar, SEO limbi
 

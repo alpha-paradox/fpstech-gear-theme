@@ -12,11 +12,16 @@ Ghid pentru proprietar. Totul se găsește acum și în meniul din stânga al Wo
 - A doua importare **nu vă stinge munca**: fără „suprascrie” se actualizează doar costurile și datele de furnizor, nu prețul, textele sau SEO.
 - Nu au fost încărcate poze și nu există specificații inventate. **Descrierile sunt generice** – merită completate cu text real și fotografii înainte de promovare.
 
-## 2. Gestionarea produselor
+## 2. Gestionarea produselor (tabelul)
 
-**Tech Store → Produse** (tabelul de jos): sursa stocului (propriu / furnizor), cantitate, cost, timbru, ambalaj, preț, preț redus și prețul de piață, toate pe un singur ecran. Marja se colorează (verde = la țintă, galben = sub țintă, roșu = pierdere). Acțiuni în masă: recalculează prețul, publică, trece în ciornă.
+**Tech Store → Produse** (tabelul de jos). Coloane, în ordine: ID, poză, titlu, descriere, descriere scurtă, tip produs, status, achiziție fără TVA, timbru, ambalaj, **cost cu TVA** (calculat), preț vânzare, preț redus, **marjă de câștig** (calculată), **cât se mai poate adăuga** (calculat), SKU, stare stoc (în stoc / stoc epuizat / precomandă), cantitate stoc, sursa stocului (propriu / furnizor) și reper piață.
 
-În pagina de editare a produsului WooCommerce apare secțiunea **„Costuri și furnizor”**, iar în lista de produse WordPress apare coloana **Marjă**.
+- Tot ce nu e „calculat” se editează direct în tabel; rândurile modificate se colorează galben și **doar ele** se salvează la „Salvează modificările din tabel”.
+- **Ecran complet**: butonul din dreapta-sus. Antetul și primele patru coloane (bifă, ID, poză, titlu) rămân fixe când derulezi spre dreapta. Esc sau „Ieși din ecran complet” te scoate.
+- **Marja** se colorează: verde = la sau peste ținta din „Prețuri și furnizor”, portocaliu = sub ea, roșu = pierdere. **Cât se mai poate adăuga** arată cu câți lei poți urca prețul până la marja dorită și cât mai ai până la reperul din piață (sau cu cât ești peste el).
+- Acțiuni în masă (pentru produsele bifate): recalculează prețul din calculator, publică, treci în ciornă.
+- Stare stoc: „stoc epuizat” pune cantitatea pe 0; „precomandă” permite comenzi fără stoc; „în stoc” fără cantitate înseamnă că nu numărați bucățile.
+- În pagina de editare a produsului WooCommerce există și secțiunea **„Costuri și furnizor”**, iar în lista de produse WordPress, coloana **Marjă**.
 
 ## 3. Calculatorul de preț
 

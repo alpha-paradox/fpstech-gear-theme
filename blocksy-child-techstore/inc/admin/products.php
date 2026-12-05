@@ -409,6 +409,10 @@ function techstore_products_notice() {
 		case 'saved':
 			/* translators: %d: număr produse */
 			$text = sprintf( __( 'Salvat: %d produse modificate.', 'techstore' ), (int) $d['changed'] );
+			if ( ! empty( $d['errors'] ) ) {
+				$class = 'notice-warning';
+				$text .= ' ' . implode( ' ', array_map( 'sanitize_text_field', $d['errors'] ) );
+			}
 			break;
 		case 'recalc':
 			/* translators: 1: recalculate, 2: sărite */
@@ -592,13 +596,159 @@ function techstore_products_handle_import() {
 }
 
 /**
+ * Stările de publicare afișate în tabel.
+ *
+ * @return array<string, string>
+ */
+function techstore_products_status_options() {
+	return array(
+		'publish' => __( 'Publicat', 'techstore' ),
+		'draft'   => __( 'Ciornă', 'techstore' ),
+		'pending' => __( 'În așteptare', 'techstore' ),
+		'private' => __( 'Privat', 'techstore' ),
+	);
+}
+
+/**
+ * Stările de stoc.
+ *
+ * @return array<string, string>
+ */
+function techstore_products_stock_status_options() {
+	return array(
+		'instock'     => __( 'În stoc', 'techstore' ),
+		'outofstock'  => __( 'Stoc epuizat', 'techstore' ),
+		'onbackorder' => __( 'Precomandă', 'techstore' ),
+	);
+}
+
+/**
+ * Cât se mai poate adăuga la preț: până la marja dorită și până la reperul din piață.
+ *
+ * @param WC_Product $product Produsul.
+ * @return array{recommended:float|null, to_target:float|null, to_market:float|null}
+ */
+function techstore_product_headroom( $product ) {
+	$inputs = techstore_product_price_inputs( $product );
+	$price  = (float) $product->get_price();
+	$out    = array( 'recommended' => null, 'to_target' => null, 'to_market' => null );
+	if ( $price <= 0 ) {
+		return $out;
+	}
+	if ( '' !== $inputs['buy'] && $inputs['buy'] > 0 ) {
+		$calc = techstore_price_calc( array_merge( array_filter( $inputs, 'is_numeric' ), array( 'mode' => 'margin' ) ) );
+		if ( $calc['ok'] ) {
+			$out['recommended'] = $calc['price'];
+			$out['to_target']   = round( $calc['price'] - $price, 2 );
+		}
+	}
+	if ( '' !== $inputs['market'] && $inputs['market'] > 0 ) {
+		$out['to_market'] = round( $inputs['market'] - $price, 2 );
+	}
+	return $out;
+}
+
+/**
+ * Stocul unui produs din rândul trimis de tabel.
+ * Dacă produsul numără bucățile, WooCommerce deduce singur starea din cantitate; altfel se ia starea aleasă.
+ *
+ * @param WC_Product $product Produsul.
+ * @param array      $row     Rândul trimis.
+ */
+function techstore_products_apply_stock( $product, $row ) {
+	$qty_posted = array_key_exists( 'qty', $row ) ? trim( (string) $row['qty'] ) : null;
+	$allowed    = array_keys( techstore_products_stock_status_options() );
+	$new_status = isset( $row['stock_status'] ) && in_array( $row['stock_status'], $allowed, true ) ? $row['stock_status'] : '';
+	$changed    = '' !== $new_status && $new_status !== $product->get_stock_status();
+
+	if ( null !== $qty_posted ) {
+		if ( '' === $qty_posted ) {
+			$product->set_manage_stock( false );
+		} else {
+			$product->set_manage_stock( true );
+			$product->set_stock_quantity( max( 0, (int) $qty_posted ) );
+		}
+	}
+	if ( $changed ) {
+		if ( 'instock' === $new_status ) {
+			$product->set_backorders( 'no' );
+			if ( $product->managing_stock() && (int) $product->get_stock_quantity() <= 0 ) {
+				$product->set_manage_stock( false ); // „în stoc” cu 0 bucăți numărate nu are sens: nu mai numărăm.
+			}
+		} else {
+			$product->set_backorders( 'onbackorder' === $new_status ? 'notify' : 'no' );
+			if ( $product->managing_stock() ) {
+				$product->set_stock_quantity( 0 );
+			}
+		}
+	}
+	if ( ! $product->managing_stock() && '' !== $new_status ) {
+		$product->set_stock_status( $new_status );
+	}
+}
+
+/**
+ * Ce se compară ca să știm dacă un rând s-a schimbat.
+ *
+ * @param WC_Product $product Produsul.
+ * @return string
+ */
+function techstore_products_snapshot( $product ) {
+	return md5(
+		wp_json_encode(
+			array(
+				$product->get_name( 'edit' ), $product->get_description( 'edit' ), $product->get_short_description( 'edit' ), $product->get_status( 'edit' ), $product->get_sku( 'edit' ),
+				$product->get_regular_price( 'edit' ), $product->get_sale_price( 'edit' ), $product->get_manage_stock( 'edit' ), $product->get_stock_quantity( 'edit' ), $product->get_stock_status( 'edit' ), $product->get_backorders( 'edit' ),
+				$product->get_meta( '_ts_stock_source' ), techstore_product_price_inputs( $product ),
+			)
+		)
+	);
+}
+
+add_action( 'admin_enqueue_scripts', 'techstore_products_assets' );
+/**
+ * Scripturile tabelului de produse (doar pe pagina lui).
+ *
+ * @param string $hook Pagina.
+ */
+function techstore_products_assets( $hook ) {
+	if ( false === strpos( (string) $hook, 'techstore-products' ) ) {
+		return;
+	}
+	wp_enqueue_script( 'techstore-price-calc', TECHSTORE_URI . '/assets/js/price-calc.js', array(), TECHSTORE_VERSION, true );
+	wp_enqueue_script( 'techstore-products', TECHSTORE_URI . '/assets/js/products-admin.js', array( 'techstore-price-calc' ), TECHSTORE_VERSION, true );
+	$d = techstore_price_defaults();
+	wp_add_inline_script(
+		'techstore-products',
+		'window.tsProducts = ' . wp_json_encode(
+			array(
+				'rates' => array( 'vat' => $d['vat'], 'commission' => $d['commission'], 'reserve' => $d['reserve'], 'margin' => $d['margin'], 'packaging' => $d['packaging'], 'ending' => $d['ending'] ),
+				'msg'   => array(
+					'enter'      => __( 'Ecran complet', 'techstore' ),
+					'exit'       => __( 'Ieși din ecran complet', 'techstore' ),
+					'to_target'  => __( 'până la marja dorită', 'techstore' ),
+					'reached'    => __( 'marja dorită e atinsă', 'techstore' ),
+					'to_market'  => __( 'până la reperul din piață', 'techstore' ),
+					'over_market' => __( 'peste reperul din piață', 'techstore' ),
+					'lei'        => __( 'lei', 'techstore' ),
+				),
+			)
+		) . ';',
+		'before'
+	);
+}
+
+/**
  * Tabelul de gestiune.
  */
 function techstore_products_render_table() {
 	$page   = isset( $_GET['paged'] ) ? max( 1, (int) $_GET['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification
 	$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$state  = isset( $_GET['state'] ) ? sanitize_key( wp_unslash( $_GET['state'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-	$per    = 40;
+	$per    = isset( $_GET['per'] ) ? (int) $_GET['per'] : 50; // phpcs:ignore WordPress.Security.NonceVerification
+	$per    = in_array( $per, array( 25, 50, 100 ), true ) ? $per : 50;
+	$states = techstore_products_status_options();
+	$stocks = techstore_products_stock_status_options();
 
 	$args = array(
 		'limit'    => $per,
@@ -606,7 +756,7 @@ function techstore_products_render_table() {
 		'paginate' => true,
 		'orderby'  => 'title',
 		'order'    => 'ASC',
-		'status'   => in_array( $state, array( 'publish', 'draft', 'private' ), true ) ? array( $state ) : array( 'publish', 'draft', 'private' ),
+		'status'   => isset( $states[ $state ] ) ? array( $state ) : array_keys( $states ),
 		'type'     => array( 'simple', 'external' ),
 	);
 	if ( '' !== $search ) {
@@ -616,113 +766,174 @@ function techstore_products_render_table() {
 	$products = $result->products;
 	$defaults = techstore_price_defaults();
 	$base     = admin_url( 'admin.php?page=techstore-products' );
+	$types    = function_exists( 'wc_get_product_types' ) ? wc_get_product_types() : array();
+	$keep     = array( 's' => $search, 'state' => $state, 'per' => $per );
+	$lei      = __( 'lei', 'techstore' );
 	?>
-	<div class="ts-admin__card">
-		<h2><?php esc_html_e( 'Produsele magazinului', 'techstore' ); ?> <small>(<?php echo (int) $result->total; ?>)</small></h2>
-
-		<form method="get" class="ts-products-filter">
-			<input type="hidden" name="page" value="techstore-products">
-			<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Caută după nume sau SKU', 'techstore' ); ?>">
-			<select name="state">
-				<option value=""><?php esc_html_e( 'Toate stările', 'techstore' ); ?></option>
-				<option value="publish" <?php selected( $state, 'publish' ); ?>><?php esc_html_e( 'Publicate', 'techstore' ); ?></option>
-				<option value="draft" <?php selected( $state, 'draft' ); ?>><?php esc_html_e( 'Ciorne', 'techstore' ); ?></option>
-			</select>
-			<button class="button"><?php esc_html_e( 'Filtrează', 'techstore' ); ?></button>
-		</form>
-
-		<?php if ( ! $products ) : ?>
-			<p><?php esc_html_e( 'Niciun produs. Importați lista de mai sus sau adăugați produse din WooCommerce.', 'techstore' ); ?></p>
-		<?php else : ?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="techstore_products_save">
-			<input type="hidden" name="return" value="<?php echo esc_attr( add_query_arg( array( 's' => $search, 'state' => $state, 'paged' => $page ), $base ) ); ?>">
-			<?php wp_nonce_field( 'techstore_products_save' ); ?>
-
-			<div class="ts-products-scroll">
-			<table class="widefat striped ts-products">
-				<thead><tr>
-					<td class="check-column"><input type="checkbox" class="ts-check-all"></td>
-					<th><?php esc_html_e( 'Produs', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Stoc', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Achiziție fără TVA', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Timbru', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Ambalaj', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Cost cu TVA', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Preț vânzare', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Preț redus', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Marjă', 'techstore' ); ?></th>
-					<th><?php esc_html_e( 'Reper piață', 'techstore' ); ?></th>
-					<th></th>
-				</tr></thead>
-				<tbody>
-				<?php
-				foreach ( $products as $product ) :
-					$id     = (int) $product->get_id();
-					$inputs = techstore_product_price_inputs( $product );
-					$info   = techstore_product_margin_info( $product );
-					$source = (string) $product->get_meta( '_ts_stock_source' );
-					$name   = 'p[' . $id . ']';
-					?>
-					<tr>
-						<th scope="row" class="check-column"><input type="checkbox" name="sel[]" value="<?php echo (int) $id; ?>"></th>
-						<td class="ts-products__name">
-							<a href="<?php echo esc_url( get_edit_post_link( $id ) ); ?>"><strong><?php echo esc_html( $product->get_name() ); ?></strong></a>
-							<?php if ( 'publish' !== $product->get_status() ) : ?><span class="ts-badge"><?php echo 'draft' === $product->get_status() ? esc_html__( 'ciornă', 'techstore' ) : esc_html( $product->get_status() ); ?></span><?php endif; ?><br>
-							<code><?php echo esc_html( $product->get_sku() ); ?></code>
-							<small><?php echo esc_html( (string) $product->get_meta( '_ts_ean' ) ); ?></small>
-						</td>
-						<td class="ts-products__stock">
-							<select name="<?php echo esc_attr( $name ); ?>[source]">
-								<option value="own" <?php selected( $source, 'own' ); ?>><?php esc_html_e( 'Propriu', 'techstore' ); ?></option>
-								<option value="supplier" <?php selected( 'own' !== $source ); ?>><?php esc_html_e( 'Furnizor', 'techstore' ); ?></option>
-							</select>
-							<input type="number" min="0" step="1" class="small-text" name="<?php echo esc_attr( $name ); ?>[qty]" value="<?php echo $product->managing_stock() ? (int) $product->get_stock_quantity() : ''; ?>" placeholder="–" title="<?php esc_attr_e( 'Bucăți în stoc propriu (gol = nu se numără)', 'techstore' ); ?>">
-						</td>
-						<?php foreach ( array( 'buy' => '_ts_cost_net', 'stamp' => '_ts_stamp_net', 'packaging' => '_ts_packaging' ) as $k => $meta ) : ?>
-							<td><input type="text" inputmode="decimal" class="small-text" name="<?php echo esc_attr( $name . '[' . $meta . ']' ); ?>" value="<?php echo esc_attr( '' === $inputs[ $k ] ? '' : (string) $inputs[ $k ] ); ?>"></td>
-						<?php endforeach; ?>
-						<td><?php echo $info ? esc_html( number_format_i18n( $info['cost'], 2 ) ) : '–'; ?></td>
-						<td><input type="text" inputmode="decimal" class="small-text" name="<?php echo esc_attr( $name ); ?>[regular_price]" value="<?php echo esc_attr( $product->get_regular_price() ); ?>"></td>
-						<td><input type="text" inputmode="decimal" class="small-text" name="<?php echo esc_attr( $name ); ?>[sale_price]" value="<?php echo esc_attr( $product->get_sale_price() ); ?>"></td>
-						<td><?php
-						if ( $info ) {
-							printf( '<span class="ts-margin ts-margin--%s">%s%%</span><br><small>%s lei</small>', esc_attr( $info['level'] ), esc_html( number_format_i18n( $info['margin'] * 100, 1 ) ), esc_html( number_format_i18n( $info['contribution'], 2 ) ) );
-						} else {
-							echo '–';
-						}
-						?></td>
-						<td><input type="text" inputmode="decimal" class="small-text" name="<?php echo esc_attr( $name ); ?>[_ts_market_ref]" value="<?php echo esc_attr( '' === $inputs['market'] ? '' : (string) $inputs['market'] ); ?>"></td>
-						<td><a class="button button-small" href="<?php echo esc_url( add_query_arg( array( 'page' => 'techstore-calculator', 'product' => $id ), admin_url( 'admin.php' ) ) ); ?>"><?php esc_html_e( 'Calculator', 'techstore' ); ?></a></td>
-					</tr>
-				<?php endforeach; ?>
-				</tbody>
-			</table>
+	<div class="ts-admin__card ts-products-card">
+		<div id="ts-products-wrap" class="ts-products-wrap">
+			<div class="ts-products-head">
+				<h2><?php esc_html_e( 'Produsele magazinului', 'techstore' ); ?> <small>(<?php echo (int) $result->total; ?>)</small></h2>
+				<button type="button" id="ts-products-full" class="button button-secondary"><?php esc_html_e( 'Ecran complet', 'techstore' ); ?></button>
 			</div>
 
-			<p class="description"><?php
-			/* translators: %s: marja țintă */
-			printf( esc_html__( 'Marja este contribuția (după marfă, ambalaj, comision și rezervă) împărțită la preț; verde = peste marja dorită (%s%%), portocaliu = sub ea, roșu = pierdere. Nu este profit net.', 'techstore' ), esc_html( number_format_i18n( $defaults['margin'] * 100, 0 ) ) ); ?></p>
-
-			<p class="submit ts-admin__actions">
-				<button type="submit" name="ts_do" value="save" class="button button-primary button-large"><?php esc_html_e( 'Salvează modificările din tabel', 'techstore' ); ?></button>
-				<select name="bulk">
-					<option value=""><?php esc_html_e( 'Pentru produsele bifate…', 'techstore' ); ?></option>
-					<option value="recalc"><?php esc_html_e( 'Recalculează prețul din calculator (marja din setări)', 'techstore' ); ?></option>
-					<option value="publish"><?php esc_html_e( 'Publică', 'techstore' ); ?></option>
-					<option value="draft"><?php esc_html_e( 'Treci în ciornă', 'techstore' ); ?></option>
+			<form method="get" class="ts-products-filter">
+				<input type="hidden" name="page" value="techstore-products">
+				<input type="search" name="s" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Caută după nume sau SKU', 'techstore' ); ?>">
+				<select name="state">
+					<option value=""><?php esc_html_e( 'Toate stările', 'techstore' ); ?></option>
+					<?php foreach ( $states as $key => $label ) : ?>
+						<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $state, $key ); ?>><?php echo esc_html( $label ); ?></option>
+					<?php endforeach; ?>
 				</select>
-				<button type="submit" name="ts_do" value="bulk" class="button button-large"><?php esc_html_e( 'Aplică', 'techstore' ); ?></button>
-			</p>
-		</form>
+				<select name="per" title="<?php esc_attr_e( 'Produse pe pagină', 'techstore' ); ?>">
+					<?php foreach ( array( 25, 50, 100 ) as $n ) : ?>
+						<option value="<?php echo (int) $n; ?>" <?php selected( $per, $n ); ?>><?php
+						/* translators: %d: număr produse */
+						echo esc_html( sprintf( __( '%d pe pagină', 'techstore' ), $n ) ); ?></option>
+					<?php endforeach; ?>
+				</select>
+				<button class="button"><?php esc_html_e( 'Filtrează', 'techstore' ); ?></button>
+			</form>
 
-		<?php
-		$pages = (int) $result->max_num_pages;
-		if ( $pages > 1 ) {
-			echo '<div class="tablenav"><div class="tablenav-pages">' . wp_kses_post( paginate_links( array( 'base' => add_query_arg( 'paged', '%#%', add_query_arg( array( 's' => $search, 'state' => $state ), $base ) ), 'format' => '', 'current' => $page, 'total' => $pages ) ) ) . '</div></div>';
-		}
-		?>
-		<?php endif; ?>
+			<?php if ( ! $products ) : ?>
+				<p><?php esc_html_e( 'Niciun produs. Importați lista de mai sus sau adăugați produse din WooCommerce.', 'techstore' ); ?></p>
+			<?php else : ?>
+			<form method="post" id="ts-products-form" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="techstore_products_save">
+				<input type="hidden" name="return" value="<?php echo esc_attr( add_query_arg( array_merge( $keep, array( 'paged' => $page ) ), $base ) ); ?>">
+				<?php wp_nonce_field( 'techstore_products_save' ); ?>
+
+				<div class="ts-products-scroll">
+				<table class="widefat striped ts-products">
+					<thead><tr>
+						<td class="check-column ts-c-check"><input type="checkbox" class="ts-check-all"></td>
+						<th class="ts-c-id"><?php esc_html_e( 'ID', 'techstore' ); ?></th>
+						<th class="ts-c-img"><?php esc_html_e( 'Poză', 'techstore' ); ?></th>
+						<th class="ts-c-title"><?php esc_html_e( 'Titlu', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Descriere', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Descriere scurtă', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Tip produs', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Status', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Achiziție fără TVA', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Timbru', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Ambalaj', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Cost cu TVA', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Preț vânzare', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Preț redus', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Marjă de câștig', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Cât se mai poate adăuga', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'SKU', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Stare stoc', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Cantitate stoc', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Sursa stocului', 'techstore' ); ?></th>
+						<th><?php esc_html_e( 'Reper piață', 'techstore' ); ?></th>
+						<th></th>
+					</tr></thead>
+					<tbody>
+					<?php
+					foreach ( $products as $product ) :
+						$id     = (int) $product->get_id();
+						$inputs = techstore_product_price_inputs( $product );
+						$info   = techstore_product_margin_info( $product );
+						$room   = techstore_product_headroom( $product );
+						$source = (string) $product->get_meta( '_ts_stock_source' );
+						$name   = 'p[' . $id . ']';
+						$status = $product->get_status();
+						?>
+						<tr data-id="<?php echo (int) $id; ?>" data-transport="<?php echo esc_attr( '' === $inputs['transport'] ? '0' : (string) $inputs['transport'] ); ?>">
+							<th scope="row" class="check-column ts-c-check"><input type="checkbox" name="sel[]" value="<?php echo (int) $id; ?>"></th>
+							<td class="ts-c-id"><a href="<?php echo esc_url( get_edit_post_link( $id ) ); ?>"><?php echo (int) $id; ?></a></td>
+							<td class="ts-c-img"><a href="<?php echo esc_url( get_edit_post_link( $id ) ); ?>"><?php echo wp_kses_post( $product->get_image( array( 48, 48 ) ) ); ?></a></td>
+							<td class="ts-c-title"><textarea rows="2" class="ts-ta ts-ta--title" name="<?php echo esc_attr( $name ); ?>[name]"><?php echo esc_textarea( $product->get_name() ); ?></textarea></td>
+							<td><textarea rows="3" class="ts-ta" name="<?php echo esc_attr( $name ); ?>[description]"><?php echo esc_textarea( $product->get_description() ); ?></textarea></td>
+							<td><textarea rows="3" class="ts-ta" name="<?php echo esc_attr( $name ); ?>[short_description]"><?php echo esc_textarea( $product->get_short_description() ); ?></textarea></td>
+							<td class="ts-c-type"><?php echo esc_html( $types[ $product->get_type() ] ?? $product->get_type() ); ?></td>
+							<td>
+								<select name="<?php echo esc_attr( $name ); ?>[status]">
+									<?php if ( ! isset( $states[ $status ] ) ) : ?><option value="<?php echo esc_attr( $status ); ?>" selected disabled><?php echo esc_html( $status ); ?></option><?php endif; ?>
+									<?php foreach ( $states as $key => $label ) : ?>
+										<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $status, $key ); ?>><?php echo esc_html( $label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</td>
+							<?php foreach ( array( 'buy' => '_ts_cost_net', 'stamp' => '_ts_stamp_net', 'packaging' => '_ts_packaging' ) as $k => $meta ) : ?>
+								<td><input type="text" inputmode="decimal" class="small-text" data-f="<?php echo esc_attr( $k ); ?>" name="<?php echo esc_attr( $name . '[' . $meta . ']' ); ?>" value="<?php echo esc_attr( '' === $inputs[ $k ] ? '' : (string) $inputs[ $k ] ); ?>"></td>
+							<?php endforeach; ?>
+							<td class="ts-cell-cost"><?php echo $info ? esc_html( number_format_i18n( $info['cost'], 2 ) ) : '–'; ?></td>
+							<td><input type="text" inputmode="decimal" class="small-text" data-f="regular" name="<?php echo esc_attr( $name ); ?>[regular_price]" value="<?php echo esc_attr( $product->get_regular_price() ); ?>"></td>
+							<td><input type="text" inputmode="decimal" class="small-text" data-f="sale" name="<?php echo esc_attr( $name ); ?>[sale_price]" value="<?php echo esc_attr( $product->get_sale_price() ); ?>"></td>
+							<td class="ts-cell-margin"><?php
+							if ( $info ) {
+								printf( '<span class="ts-margin ts-margin--%s">%s%%</span><br><small>%s %s</small>', esc_attr( $info['level'] ), esc_html( number_format_i18n( $info['margin'] * 100, 1 ) ), esc_html( number_format_i18n( $info['contribution'], 2 ) ), esc_html( $lei ) );
+							} else {
+								echo '–';
+							}
+							?></td>
+							<td class="ts-cell-room"><?php
+							if ( null !== $room['to_target'] ) {
+								echo $room['to_target'] > 0
+									? '<strong>+' . esc_html( number_format_i18n( $room['to_target'], 2 ) ) . ' ' . esc_html( $lei ) . '</strong> ' . esc_html__( 'până la marja dorită', 'techstore' )
+									: esc_html__( 'marja dorită e atinsă', 'techstore' );
+								echo '<br>';
+							}
+							if ( null !== $room['to_market'] ) {
+								echo $room['to_market'] >= 0
+									? '<small>+' . esc_html( number_format_i18n( $room['to_market'], 2 ) ) . ' ' . esc_html( $lei ) . ' ' . esc_html__( 'până la reperul din piață', 'techstore' ) . '</small>'
+									: '<small>' . esc_html( number_format_i18n( abs( $room['to_market'] ), 2 ) ) . ' ' . esc_html( $lei ) . ' ' . esc_html__( 'peste reperul din piață', 'techstore' ) . '</small>';
+							}
+							if ( null === $room['to_target'] && null === $room['to_market'] ) {
+								echo '–';
+							}
+							?></td>
+							<td><input type="text" class="regular-text ts-in-sku" name="<?php echo esc_attr( $name ); ?>[sku]" value="<?php echo esc_attr( $product->get_sku() ); ?>"></td>
+							<td>
+								<select name="<?php echo esc_attr( $name ); ?>[stock_status]">
+									<?php foreach ( $stocks as $key => $label ) : ?>
+										<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $product->get_stock_status(), $key ); ?>><?php echo esc_html( $label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</td>
+							<td><input type="number" min="0" step="1" class="small-text" name="<?php echo esc_attr( $name ); ?>[qty]" value="<?php echo $product->managing_stock() ? (int) $product->get_stock_quantity() : ''; ?>" placeholder="–" title="<?php esc_attr_e( 'Bucăți în stoc (gol = nu se numără)', 'techstore' ); ?>"></td>
+							<td>
+								<select name="<?php echo esc_attr( $name ); ?>[source]">
+									<option value="own" <?php selected( $source, 'own' ); ?>><?php esc_html_e( 'Stoc propriu', 'techstore' ); ?></option>
+									<option value="supplier" <?php selected( 'own' !== $source ); ?>><?php esc_html_e( 'Stoc furnizor', 'techstore' ); ?></option>
+								</select>
+							</td>
+							<td><input type="text" inputmode="decimal" class="small-text" data-f="market" name="<?php echo esc_attr( $name ); ?>[_ts_market_ref]" value="<?php echo esc_attr( '' === $inputs['market'] ? '' : (string) $inputs['market'] ); ?>"></td>
+							<td><a class="button button-small" href="<?php echo esc_url( add_query_arg( array( 'page' => 'techstore-calculator', 'product' => $id ), admin_url( 'admin.php' ) ) ); ?>"><?php esc_html_e( 'Calculator', 'techstore' ); ?></a></td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+				</div>
+				<input type="hidden" name="ts_end" value="1">
+
+				<p class="description"><?php
+				/* translators: %s: marja țintă */
+				printf( esc_html__( 'Marja este contribuția (după marfă, ambalaj, comision și rezervă) împărțită la preț; verde = peste marja dorită (%s%%), portocaliu = sub ea, roșu = pierdere. Nu este profit net. „Cât se mai poate adăuga” arată cu cât puteți crește prețul până la marja dorită și până la reperul din piață. Se salvează doar rândurile pe care le-ați modificat.', 'techstore' ), esc_html( number_format_i18n( $defaults['margin'] * 100, 0 ) ) ); ?></p>
+
+				<p class="submit ts-admin__actions ts-products-actions">
+					<button type="submit" name="ts_do" value="save" class="button button-primary button-large"><?php esc_html_e( 'Salvează modificările din tabel', 'techstore' ); ?></button>
+					<select name="bulk">
+						<option value=""><?php esc_html_e( 'Pentru produsele bifate…', 'techstore' ); ?></option>
+						<option value="recalc"><?php esc_html_e( 'Recalculează prețul din calculator (marja din setări)', 'techstore' ); ?></option>
+						<option value="publish"><?php esc_html_e( 'Publică', 'techstore' ); ?></option>
+						<option value="draft"><?php esc_html_e( 'Treci în ciornă', 'techstore' ); ?></option>
+					</select>
+					<button type="submit" name="ts_do" value="bulk" class="button button-large"><?php esc_html_e( 'Aplică', 'techstore' ); ?></button>
+				</p>
+			</form>
+
+			<?php
+			$pages = (int) $result->max_num_pages;
+			if ( $pages > 1 ) {
+				echo '<div class="tablenav"><div class="tablenav-pages">' . wp_kses_post( paginate_links( array( 'base' => add_query_arg( 'paged', '%#%', add_query_arg( $keep, $base ) ), 'format' => '', 'current' => $page, 'total' => $pages ) ) ) . '</div></div>';
+			}
+			?>
+			<?php endif; ?>
+		</div>
 	</div>
 	<?php
 }
@@ -772,15 +983,51 @@ function techstore_products_handle_save() {
 		exit;
 	}
 
+	if ( empty( $_POST['ts_end'] ) ) {
+		techstore_products_redirect( 'error', array( 'text' => __( 'Formularul a ajuns incomplet la server (limita max_input_vars din PHP). Nu s-a salvat nimic: alegeți mai puține produse pe pagină sau cereți firmei de hosting să mărească limita.', 'techstore' ) ), array( 'paged' => 1 ) );
+	}
 	$rows    = isset( $_POST['p'] ) && is_array( $_POST['p'] ) ? wp_unslash( $_POST['p'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$changed = 0;
+	$errors  = array();
+	$norm    = static function ( $text ) {
+		return trim( str_replace( "\r\n", "\n", (string) $text ) );
+	};
 	foreach ( $rows as $id => $row ) {
 		$product = wc_get_product( absint( $id ) );
 		if ( ! $product || ! is_array( $row ) ) {
 			continue;
 		}
-		$before = md5( wp_json_encode( array( $product->get_regular_price(), $product->get_sale_price(), $product->get_stock_quantity(), $product->get_meta( '_ts_stock_source' ), techstore_product_price_inputs( $product ) ) ) );
+		$before = techstore_products_snapshot( $product );
 
+		if ( isset( $row['name'] ) ) {
+			$title = trim( sanitize_text_field( $row['name'] ) );
+			if ( '' !== $title && $title !== $product->get_name( 'edit' ) ) {
+				$product->set_name( $title );
+			}
+		}
+		foreach ( array( 'description' => 'set_description', 'short_description' => 'set_short_description' ) as $field => $setter ) {
+			if ( isset( $row[ $field ] ) ) {
+				$html    = wp_kses_post( $row[ $field ] );
+				$current = 'description' === $field ? $product->get_description( 'edit' ) : $product->get_short_description( 'edit' );
+				if ( $norm( $html ) !== $norm( $current ) ) {
+					$product->$setter( $html );
+				}
+			}
+		}
+		if ( isset( $row['status'] ) && isset( techstore_products_status_options()[ $row['status'] ] ) && $row['status'] !== $product->get_status( 'edit' ) ) {
+			$product->set_status( $row['status'] );
+		}
+		if ( isset( $row['sku'] ) ) {
+			$sku = trim( wc_clean( $row['sku'] ) );
+			if ( $sku !== $product->get_sku( 'edit' ) ) {
+				try {
+					$product->set_sku( $sku );
+				} catch ( Exception $e ) {
+					/* translators: 1: SKU, 2: produs */
+					$errors[] = sprintf( __( 'SKU „%1$s” nu s-a schimbat la produsul %2$d: %3$s', 'techstore' ), $sku, (int) $id, wp_strip_all_tags( $e->getMessage() ) );
+				}
+			}
+		}
 		foreach ( array( 'regular_price' => 'set_regular_price', 'sale_price' => 'set_sale_price' ) as $field => $setter ) {
 			if ( array_key_exists( $field, $row ) ) {
 				$num = techstore_products_number( $row[ $field ] );
@@ -796,23 +1043,19 @@ function techstore_products_handle_save() {
 		if ( isset( $row['source'] ) ) {
 			$product->update_meta_data( '_ts_stock_source', 'own' === $row['source'] ? 'own' : 'supplier' );
 		}
-		if ( array_key_exists( 'qty', $row ) ) {
-			if ( '' === trim( (string) $row['qty'] ) ) {
-				$product->set_manage_stock( false );
-			} else {
-				$qty = max( 0, (int) $row['qty'] );
-				$product->set_manage_stock( true );
-				$product->set_stock_quantity( $qty );
-				$product->set_stock_status( $qty > 0 ? 'instock' : 'outofstock' );
+		techstore_products_apply_stock( $product, $row );
+
+		if ( techstore_products_snapshot( $product ) !== $before ) {
+			try {
+				$product->save();
+				++$changed;
+			} catch ( Exception $e ) {
+				/* translators: 1: produs, 2: motiv */
+				$errors[] = sprintf( __( 'Produsul %1$d nu s-a salvat: %2$s', 'techstore' ), (int) $id, wp_strip_all_tags( $e->getMessage() ) );
 			}
 		}
-		$after = md5( wp_json_encode( array( $product->get_regular_price(), $product->get_sale_price(), $product->get_stock_quantity(), $product->get_meta( '_ts_stock_source' ), techstore_product_price_inputs( $product ) ) ) );
-		if ( $before !== $after || $product->get_changes() ) {
-			$product->save();
-			++$changed;
-		}
 	}
-	set_transient( 'techstore_products_report_' . get_current_user_id(), array( 'msg' => 'saved', 'data' => array( 'changed' => $changed ) ), 300 );
+	set_transient( 'techstore_products_report_' . get_current_user_id(), array( 'msg' => 'saved', 'data' => array( 'changed' => $changed, 'errors' => $errors ) ), 300 );
 	wp_safe_redirect( $return );
 	exit;
 }
