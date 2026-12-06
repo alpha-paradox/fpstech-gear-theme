@@ -1,6 +1,11 @@
-# Tech Store – temă copil Blocksy (v3.1.1)
+# Tech Store – temă copil Blocksy (v3.1.2)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.1.2 – „Stare stoc” și „Cantitate stoc” se mișcă împreună
+
+- În tabelul Tech Store → Produse, cele două câmpuri se potrivesc imediat, înainte de salvare: „Stoc epuizat” sau „Precomandă” pun cantitatea pe 0; „În stoc” cu 0 bucăți golește cantitatea (nu se numără); o cantitate mai mare ca 0 trece starea pe „În stoc”; cantitatea 0 trece starea pe „Stoc epuizat” (precomanda rămâne). Înainte, schimbarea unuia dintre ele lăsa celălalt câmp neschimbat și rezultatul se vedea abia după salvare.
+- Test nou: `node tests/test_products_js.js` (9 verificări pe logica de sincronizare).
 
 ## v3.1.1 – Stocul și prețul se văd imediat pe pagina publică
 

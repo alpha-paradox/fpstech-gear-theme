@@ -161,10 +161,40 @@
 		return;
 	}
 
+	/**
+	 * „Stare stoc” și „Cantitate stoc” se mișcă împreună, ca să se vadă înainte de salvare ce se va scrie:
+	 *  - Stoc epuizat / Precomandă → 0 bucăți; În stoc cu 0 bucăți → cantitatea se golește (nu se numără);
+	 *  - o cantitate mai mare ca 0 → În stoc; 0 bucăți → Stoc epuizat (sau rămâne Precomandă).
+	 */
+	function syncStock( row, target ) {
+		var status = row.querySelector( '[name$="[stock_status]"]' );
+		var qty = row.querySelector( '[name$="[qty]"]' );
+		if ( ! status || ! qty ) {
+			return;
+		}
+		if ( target === status ) {
+			if ( status.value === 'outofstock' || status.value === 'onbackorder' ) {
+				qty.value = '0';
+			} else if ( status.value === 'instock' && ( qty.value === '' || parseInt( qty.value, 10 ) <= 0 ) ) {
+				qty.value = '';
+			}
+		} else if ( target === qty && qty.value !== '' ) {
+			var n = parseInt( qty.value, 10 );
+			if ( n > 0 ) {
+				status.value = 'instock';
+			} else if ( status.value === 'instock' ) {
+				status.value = 'outofstock';
+			}
+		}
+	}
+
 	function onChange( e ) {
 		var row = e.target.closest ? e.target.closest( 'tr[data-id]' ) : null;
 		if ( ! row || ! e.target.name || e.target.name.indexOf( 'p[' ) !== 0 ) {
 			return;
+		}
+		if ( e.type === 'change' ) {
+			syncStock( row, e.target );
 		}
 		row.setAttribute( 'data-dirty', '1' );
 		row.classList.add( 'ts-row-dirty' );
