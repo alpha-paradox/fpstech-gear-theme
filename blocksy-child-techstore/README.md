@@ -1,6 +1,11 @@
-# Tech Store – temă copil Blocksy (v3.1.0)
+# Tech Store – temă copil Blocksy (v3.1.1)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.1.1 – Stocul și prețul se văd imediat pe pagina publică
+
+- **Cache**: schimbările de stoc și de preț făcute din tabelul Tech Store → Produse, din API-ul de inventar, din acțiunile în masă sau din editorul WooCommerce nu goleau cache-ul paginii produsului (LiteSpeed păstrează paginile 7 zile; WooCommerce nu „actualizează articolul” când se schimbă doar stocul sau prețul), deci pagina publică putea rămâne cu „Stoc epuizat” deși editorul arăta „În stoc”. Acum, după fiecare salvare de produs se golește automat cache-ul produsului (`techstore_purge_product_cache`, în `inc/woocommerce.php`: `clean_post_cache`, transient-urile WooCommerce și `litespeed_purge_post`).
+- Verificat pe un WordPress local: salvarea stocului din tabel scrie corect starea, cantitatea și „Gestionează stocul” în toate cele 5 scenarii (din epuizat în stoc, cu și fără cantitate, din stoc în epuizat).
 
 ## v3.1.0 – Gestiunea de produse, pe tot ecranul
 

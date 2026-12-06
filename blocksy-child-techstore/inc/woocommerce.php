@@ -454,3 +454,52 @@ add_action(
 		echo techstore_free_shipping_html(); // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 );
+
+/* -------------------------------------------------------------------------
+ * Cache: pagina produsului se reîmprospătează la orice schimbare de stoc / preț
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Șterge cache-ul unui produs (pagina lui, categoriile și listele).
+ * WooCommerce salvează schimbările doar de stoc/preț fără să „actualizeze articolul”, iar LiteSpeed Cache
+ * (pagini păstrate 7 zile) nu observă asta singur: pagina publică ar rămâne cu starea veche de stoc.
+ *
+ * @param int|WC_Product $product Produsul sau ID-ul lui.
+ */
+function techstore_purge_product_cache( $product ) {
+	$id = $product instanceof WC_Product ? $product->get_id() : absint( $product );
+	if ( $id <= 0 ) {
+		return;
+	}
+
+	$parent = wp_get_post_parent_id( $id ); // variație → produsul-părinte.
+	foreach ( array_filter( array( $id, $parent ) ) as $post_id ) {
+		clean_post_cache( $post_id );
+		if ( function_exists( 'wc_delete_product_transients' ) ) {
+			wc_delete_product_transients( $post_id );
+		}
+		do_action( 'litespeed_purge_post', $post_id ); // LiteSpeed Cache, dacă e activ.
+	}
+}
+
+add_action(
+	'woocommerce_update_product',
+	function ( $product_id ) {
+		techstore_purge_product_cache( $product_id );
+	},
+	99
+);
+add_action(
+	'woocommerce_product_set_stock_status',
+	function ( $product_id ) {
+		techstore_purge_product_cache( $product_id );
+	},
+	99
+);
+add_action(
+	'woocommerce_product_set_stock',
+	function ( $product ) {
+		techstore_purge_product_cache( $product );
+	},
+	99
+);

@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '3.1.0' );
+define( 'TECHSTORE_VERSION', '3.1.1' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
