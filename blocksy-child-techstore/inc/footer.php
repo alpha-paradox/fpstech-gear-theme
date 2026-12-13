@@ -29,7 +29,7 @@ function techstore_register_footer_menu() {
  * @return string[]
  */
 function techstore_footer_legal_slugs() {
-	return array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-de-cookies', 'politica-de-retur', 'livrare-si-plata', 'garantie', 'despre-noi', 'contact' );
+	return array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-de-cookies', 'politica-de-retur', 'retragere-din-contract', 'politica-de-anulare', 'livrare-si-plata', 'garantie', 'despre-noi', 'contact' );
 }
 
 add_filter(
@@ -125,15 +125,7 @@ function techstore_render_footer_info() {
 
 			<div class="ts-footer__col">
 				<p class="ts-footer__title"><?php esc_html_e( 'Protecția consumatorului', 'techstore' ); ?></p>
-				<div class="ts-footer__badges">
-					<a class="ts-badge-link" href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener nofollow">
-						<strong>ANPC</strong><span><?php esc_html_e( 'Soluționarea alternativă a litigiilor (SAL)', 'techstore' ); ?></span>
-					</a>
-					<a class="ts-badge-link" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow">
-						<strong>ANPC</strong><span><?php esc_html_e( 'Depune o reclamație SAL', 'techstore' ); ?></span>
-					</a>
-				</div>
-				<p class="ts-footer__pay"><?php echo techstore_icon( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Card, ramburs, transfer bancar', 'techstore' ); ?></p>
+				<?php techstore_footer_badges(); ?>
 			</div>
 		</div>
 
@@ -152,6 +144,54 @@ function techstore_render_footer_info() {
 			</p>
 		</div>
 	</section>
+	<?php
+}
+
+/**
+ * Protecția consumatorului și plățile: pictograma ANPC SAL (Ordinul ANPC 449/2022, modificat prin
+ * Ordinul 270/2026: 250 × 50 px, link către reclamatiisal.anpc.ro), linkul de retragere din contract
+ * și sigla NETOPIA. Imaginile oficiale se încarcă în Media și se setează în Tech Store → NETOPIA și ANPC.
+ */
+function techstore_footer_badges() {
+	$sal_img  = (string) techstore_opt( 'anpc_sal_img' );
+	$sal_text = __( 'ANPC – Soluționarea alternativă a litigiilor', 'techstore' );
+	?>
+	<div class="ts-footer__badges">
+		<a class="ts-sal<?php echo $sal_img ? ' ts-sal--img' : ''; ?>" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow"<?php echo $sal_img ? '' : ' aria-label="' . esc_attr( $sal_text ) . '"'; ?>>
+			<?php if ( $sal_img ) : ?>
+				<img src="<?php echo esc_url( $sal_img ); ?>" width="250" height="50" alt="<?php echo esc_attr( $sal_text ); ?>" loading="lazy" decoding="async">
+			<?php else : ?>
+				<strong>ANPC</strong><span><?php esc_html_e( 'Soluționarea alternativă a litigiilor (SAL)', 'techstore' ); ?></span>
+			<?php endif; ?>
+		</a>
+		<p class="ts-footer__minor">
+			<a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener nofollow"><?php esc_html_e( 'Ce este SAL?', 'techstore' ); ?></a>
+			<?php
+			$withdraw = function_exists( 'techstore_withdraw_page_url' ) && techstore_withdraw_on() ? techstore_withdraw_page_url() : '';
+			if ( $withdraw ) :
+				?>
+				· <a href="<?php echo esc_url( $withdraw . '#retragere' ); ?>"><?php esc_html_e( 'Retrageți-vă din contract aici', 'techstore' ); ?></a>
+			<?php endif; ?>
+		</p>
+	</div>
+	<?php
+	$logo = (string) techstore_opt( 'netopia_logo' );
+	if ( $logo ) :
+		$link = (string) techstore_opt( 'netopia_link' );
+		$img  = '<img src="' . esc_url( $logo ) . '" alt="' . esc_attr__( 'Plăți securizate prin NETOPIA Payments', 'techstore' ) . '" loading="lazy" decoding="async">';
+		?>
+		<p class="ts-footer__title ts-footer__title--sub"><?php esc_html_e( 'Plăți securizate', 'techstore' ); ?></p>
+		<div class="ts-footer__netopia">
+			<?php
+			if ( $link ) {
+				echo '<a href="' . esc_url( $link ) . '" target="_blank" rel="noopener nofollow">' . $img . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput -- construit cu esc_url/esc_attr mai sus.
+			} else {
+				echo $img; // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+			?>
+		</div>
+	<?php endif; ?>
+	<p class="ts-footer__pay"><?php echo techstore_icon( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Card, ramburs, transfer bancar', 'techstore' ); ?></p>
 	<?php
 }
 

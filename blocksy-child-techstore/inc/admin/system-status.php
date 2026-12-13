@@ -193,6 +193,47 @@ function techstore_system_checks() {
 		$add( ! empty( $products->publish ) ? 'ok' : 'info', __( 'Produse publicate', 'techstore' ), (string) (int) ( $products->publish ?? 0 ) );
 	}
 
+	// NETOPIA: plata cu cardul și cerințele de pe site.
+	$compliance_url = admin_url( 'admin.php?page=techstore&tab=compliance' );
+	if ( function_exists( 'WC' ) && WC()->payment_gateways() ) {
+		$netopia_on = false;
+		foreach ( WC()->payment_gateways()->payment_gateways() as $gateway_id => $gateway ) {
+			if ( false !== stripos( (string) $gateway_id, 'netopia' ) && 'yes' === $gateway->enabled ) {
+				$netopia_on = true;
+			}
+		}
+		if ( $netopia_on ) {
+			$add( 'ok', __( 'Plata cu cardul NETOPIA', 'techstore' ), __( 'Metoda de plată NETOPIA este activă la finalizarea comenzii.', 'techstore' ) );
+		} elseif ( techstore_find_plugin( array( 'netopia' ) ) ) {
+			$add( 'warn', __( 'Plata cu cardul NETOPIA', 'techstore' ), __( 'Pluginul NETOPIA este activ, dar metoda de plată nu e pornită. Completați cheile (întâi în modul sandbox) în WooCommerce → Setări → Plăți.', 'techstore' ), admin_url( 'admin.php?page=wc-settings&tab=checkout' ), __( 'Plăți', 'techstore' ) );
+		} else {
+			$add( 'warn', __( 'Plata cu cardul NETOPIA', 'techstore' ), __( 'Pluginul oficial „NETOPIA Payments” nu este instalat. Până atunci, plata cu cardul nu e disponibilă prin NETOPIA.', 'techstore' ), admin_url( 'plugin-install.php?s=netopia+payments&tab=search' ), __( 'Instalează', 'techstore' ) );
+		}
+	}
+	$add( techstore_opt( 'netopia_logo' ) ? 'ok' : 'warn', __( 'Sigla NETOPIA în footer', 'techstore' ), techstore_opt( 'netopia_logo' ) ? __( 'Setată.', 'techstore' ) : __( 'Lipsește. NETOPIA o cere pe site (Identitate vizuală din contul NETOPIA).', 'techstore' ), $compliance_url, __( 'Setează', 'techstore' ) );
+	$add( techstore_opt( 'anpc_sal_img' ) ? 'ok' : 'warn', __( 'Pictograma ANPC SAL', 'techstore' ), techstore_opt( 'anpc_sal_img' ) ? __( 'Setată, cu link către reclamatiisal.anpc.ro.', 'techstore' ) : __( 'Se afișează insigna text. Pentru verificarea NETOPIA, puneți pictograma oficială de pe anpc.ro (250 × 50 px).', 'techstore' ), $compliance_url, __( 'Setează', 'techstore' ) );
+	$legal_missing = array();
+	foreach ( array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-de-retur', 'retragere-din-contract', 'politica-de-anulare', 'livrare-si-plata' ) as $slug ) {
+		$page_id = function_exists( 'techstore_find_page' ) ? techstore_find_page( $slug ) : 0;
+		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) ) {
+			$legal_missing[] = $slug;
+		}
+	}
+	$withdraw_page = get_page_by_path( 'retragere-din-contract' );
+	if ( $withdraw_page && ! has_shortcode( (string) $withdraw_page->post_content, 'techstore_retragere' ) ) {
+		$legal_missing[] = 'retragere-din-contract: [techstore_retragere]';
+	}
+	if ( ! techstore_opt( 'withdraw_enabled' ) ) {
+		$legal_missing[] = __( 'formularul online de retragere este oprit', 'techstore' );
+	}
+	$add( $legal_missing ? 'warn' : 'ok', __( 'Pagini legale cerute de NETOPIA', 'techstore' ), $legal_missing ? __( 'Lipsesc: ', 'techstore' ) . implode( ', ', $legal_missing ) : __( 'Termeni, Confidențialitate (GDPR), Retur, Retragere din contract (formular online), Anulare, Livrare și plată – publicate.', 'techstore' ), admin_url( 'admin.php?page=techstore-setup' ), __( 'Configurare inițială', 'techstore' ) );
+	if ( ! techstore_opt( 'legal_note_hide' ) ) {
+		$add( 'warn', __( 'Nota „Text de început” pe paginile legale', 'techstore' ), __( 'Se vede pe site. După ce verificați textele, ascundeți-o din Tech Store → NETOPIA și ANPC, înainte de verificarea NETOPIA.', 'techstore' ), $compliance_url, __( 'Setări', 'techstore' ) );
+	}
+	if ( ! is_ssl() && 0 !== strpos( (string) get_option( 'home' ), 'https://' ) ) {
+		$add( 'error', __( 'Certificat SSL (HTTPS)', 'techstore' ), __( 'Adresa site-ului nu începe cu https://. NETOPIA cere HTTPS.', 'techstore' ), admin_url( 'options-general.php' ), __( 'Setări generale', 'techstore' ) );
+	}
+
 	// Mentenanță.
 	$maintenance = techstore_find_plugin( array( 'under-construction', 'maintenance', 'coming-soon', 'seedprod' ) );
 	if ( $maintenance ) {

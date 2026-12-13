@@ -28,53 +28,65 @@ Jelen általános szerződési feltételek a [techstore_firma camp="site"] oldal
 - E-mail: [techstore_firma camp="email"]
 - Nyitvatartás: [techstore_firma camp="hours"]
 
-## 2. A termékek
+A termékek eladója és a számla kiállítója: [techstore_firma camp="name"], adószám (CUI): [techstore_firma camp="cui"]. Az adásvételi szerződés Ön és a(z) [techstore_firma camp="name"] között jön létre.
+
+## 2. Szerepünk az értékesítésben
+
+Kereskedőként (közvetlen eladóként) járunk el: a termékeket saját nevünkben és saját számlánkra értékesítjük, mi állítjuk ki a számlát, és mi felelünk Ön felé a rendelésért, a szállításért, a visszaküldésért és a garanciáért. Nem vagyunk piactér (marketplace), közvetítő, ügynök vagy más cégek nevében értékesítő forgalmazó.
+
+A „Beszállítói készlet” jelölésű termékeket partner forgalmazóink nekünk szállítják, vagy a nevünkben közvetlenül Önnek is feladhatják. Az eladó ebben az esetben is mi vagyunk, és a számlát is mi állítjuk ki.
+
+## 3. A termékek
 
 PC-alkatrészeket, perifériákat és informatikai termékeket árusítunk, saját készletből vagy partnereink (hivatalos forgalmazók) készletéből. Minden termék oldalán feltüntetjük az elérhetőséget: „Raktáron” (a termék a raktárunkban van) vagy „Beszállítói készlet” (a terméket partnereink szállítják, hosszabb, az oldalon feltüntetett szállítási határidővel).
 
 A képek és a leírások tájékoztató jellegűek, és nagyrészt a gyártóktól és a forgalmazóktól származnak. Előfordulhatnak kisebb eltérések a csomagolásban vagy a megjelenésben, a működést érintő hatás nélkül. A műszaki adatokat a gyártó előzetes értesítés nélkül módosíthatja.
 
-## 3. A rendelés és a szerződés megkötése
+## 4. A rendelés és a szerződés megkötése
 
 A rendelést online, a kosáron keresztül adhatja le. A leadás után e-mailben visszaigazoljuk a rendelés rögzítését. A szerződés abban a pillanatban jön létre, amikor visszaigazoljuk a készletet és feladjuk a termékeket.
 
 Fenntartjuk a jogot a rendelés törlésére – Önt tájékoztatva és a kifizetett összegeket teljes egészében visszatérítve –, ha a termék már nem elérhető a beszállítónál, a feltüntetett ár nyilvánvalóan hibás (például technikai hiba miatt), vagy a rendelés adatai hiányosak vagy helytelenek.
 
-## 4. Árak és fizetés
+## 5. A rendelés lemondása
 
-Az árak lejben (RON) szerepelnek, és tartalmazzák az áfát. A szállítási költséget külön tüntetjük fel, a rendelés véglegesítése előtt. Az elérhető fizetési módokat a [techstore_link slug="livrare-si-plata" text="Szállítás és fizetés"] oldalon ismertetjük. A számlát elektronikusan állítjuk ki, és e-mailben küldjük el.
+A rendelést díjmentesen lemondhatja, amíg át nem adtuk a futárnak: írjon a [techstore_firma camp="email"] címre, vagy hívja a [techstore_firma camp="phone"] számot. A feladás után az elállási jogot gyakorolhatja (8. pont). Az eseteket, határidőket és a visszatérítés módját a [techstore_link slug="politica-de-anulare" text="Rendeléslemondási szabályzat"] ismerteti.
 
-## 5. Szállítás
+## 6. Árak és fizetés
+
+Az árak lejben (RON) szerepelnek, és tartalmazzák az áfát. A szállítási költséget külön tüntetjük fel, a rendelés véglegesítése előtt. Az elérhető fizetési módokat a [techstore_link slug="livrare-si-plata" text="Szállítás és fizetés"] oldalon ismertetjük. A kártyás fizetéseket a(z) [techstore_procesator] dolgozza fel, 3-D Secure hitelesítéssel; a kártya adatait nem látjuk és nem tároljuk. A számlát elektronikusan állítjuk ki, és e-mailben küldjük el.
+
+## 7. Szállítás
 
 A szállítási határidőket és költségeket a [techstore_link slug="livrare-si-plata" text="Szállítás és fizetés"] oldalon részletezzük. Az egyes termékek pontos szállítási határideje a termék oldalán látható.
 
-## 6. Elállási jog (visszaküldés)
+## 8. Elállási jog (visszaküldés)
 
-A fogyasztók (magánszemélyek) a termék átvételétől számított 14 naptári napon belül indoklás nélkül elállhatnak a szerződéstől, a 34/2014. sz. sürgősségi kormányrendelet (OUG) értelmében. Az eljárást a [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"] ismerteti.
+A fogyasztók (magánszemélyek) a termék átvételétől számított 14 naptári napon belül indoklás nélkül elállhatnak a szerződéstől, a 34/2014. sz. sürgősségi kormányrendelet (OUG) értelmében. Online, közvetlenül a weboldalon is elállhat a [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon (a „Itt állhat el a szerződéstől” gombbal), vagy a [techstore_firma camp="email"] címre küldött bármilyen egyértelmű nyilatkozattal. Az eljárást a [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"] ismerteti.
 
-## 7. Garancia
+## 9. Garancia
 
 A termékekre a jogszabályi megfelelőségi garancia, illetve adott esetben a gyártó kereskedelmi garanciája vonatkozik. Részletek a [techstore_link slug="garantie" text="Garancia"] oldalon.
 
-## 8. Konfigurációk és kompatibilitás
+## 10. Konfigurációk és kompatibilitás
 
 Az oldalon található konfigurátor a rendelkezésre álló műszaki adatok alapján automatikusan ellenőrzi a fő alkatrészek kompatibilitását (foglalat, memóriatípus, alaplap-formátum, tápegység teljesítménye). Az ellenőrzés segítség jellegű. Összetett konfigurációk esetén javasoljuk, hogy a rendelés előtt keressen meg minket, és az alkatrészlistát díjmentesen ellenőrizzük.
 
-## 9. Felelősség
+## 11. Felelősség
 
 Nem vállalunk felelősséget a vis maior vagy harmadik felek (például a futár) okozta késedelemért, illetve a kötelezettségeink teljesítésének lehetetlenné válásáért, a jogszabály által megengedett keretek között. Nem vállalunk felelősséget az ügyfelek eszközein tárolt adatok elvesztéséért. Javasoljuk, hogy bármilyen beavatkozás vagy frissítés előtt készítsen biztonsági másolatot.
 
-## 10. Személyes adatok
+## 12. Személyes adatok
 
 A személyes adatokat az (EU) 2016/679 rendelet (GDPR) szerint kezeljük. Részletek az [techstore_link slug="politica-de-confidentialitate" text="Adatvédelmi tájékoztatóban"] és a [techstore_link slug="politica-de-cookies" text="Süti-szabályzatban"].
 
-## 11. Panaszok kezelése
+## 13. Panaszok kezelése
 
 Bármilyen probléma esetén kérjük, először a [techstore_firma camp="email"] címen vagy a [techstore_firma camp="phone"] telefonszámon keressen meg minket. Legfeljebb 30 napon belül válaszolunk, általában jóval hamarabb.
 
-Ha nem jutunk megoldásra, fordulhat az Országos Fogyasztóvédelmi Hatósághoz (ANPC), beleértve az Alternatív Vitarendezési (SAL) eljárást is: https://anpc.ro/ce-este-sal/ és https://reclamatiisal.anpc.ro/.
+Ha nem jutunk megoldásra, fordulhat az Országos Fogyasztóvédelmi Hatósághoz (ANPC), beleértve az Alternatív Vitarendezési (SAL) eljárást is, a https://reclamatiisal.anpc.ro/ platformon (részletek: https://anpc.ro/ce-este-sal/).
 
-## 12. Irányadó jog
+## 14. Irányadó jog
 
 Jelen feltételekre a román jog az irányadó. Az esetleges vitákat békés úton, ennek hiányában a romániai illetékes bíróságok rendezik.
 
@@ -99,7 +111,7 @@ Ez a tájékoztató ismerteti, hogy milyen személyes adatokat gyűjtünk, miér
 - Technikai adatok: IP-cím, böngészőtípus, meglátogatott oldalak (sütik útján, a nem feltétlenül szükségesek esetében csak az Ön hozzájárulásával).
 - E-mailben, kapcsolatfelvételi űrlapon vagy WhatsAppon küldött üzenetek.
 
-A bankkártya adatait nem gyűjtjük és nem tároljuk. A kártyás fizetéseket közvetlenül a fizetésfeldolgozó kezeli.
+A bankkártya adatait nem gyűjtjük és nem tároljuk. A kártyás fizetéseket közvetlenül a(z) [techstore_procesator] kezeli.
 
 ## 3. Miért használjuk az adatokat, és milyen jogalapon
 
@@ -117,7 +129,7 @@ Csak a feltétlenül szükséges adatokat továbbítjuk, a következőknek:
 
 - futárszolgálatoknak, a kiszállításhoz;
 - partner forgalmazóknak és beszállítóknak, a közvetlenül az ő készletükből szállított termékekhez (a szállítási név, cím és telefonszám);
-- a fizetésfeldolgozónak, az online fizetésekhez;
+- a kártyás fizetések feldolgozójának ([techstore_procesator]), az online fizetésekhez;
 - számlázási, könyvelési, webtárhely- és e-mail-szolgáltatóknak;
 - hatóságoknak, amikor a jogszabály erre kötelez.
 
@@ -156,7 +168,7 @@ Ha meggondolta magát, vagy a termék nem olyan, mint amire számított, az átv
 
 ## Hogyan küldhet vissza egy terméket
 
-- Értesítsen minket a csomag átvételétől számított 14 napon belül a [techstore_firma camp="email"] címen vagy a [techstore_firma camp="phone"] telefonszámon. Kérjük, adja meg a rendelésszámot és a visszaküldött terméket. Az alábbi űrlapot is használhatja, de ez nem kötelező.
+- Értesítsen minket a csomag átvételétől számított 14 napon belül. A legegyszerűbb: online, az [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon, a „Itt állhat el a szerződéstől” gombbal; az átvételi visszaigazolást azonnal megkapja e-mailben. Írhat nekünk a [techstore_firma camp="email"] címre, vagy hívhatja a [techstore_firma camp="phone"] számot is, megadva a rendelésszámot és a visszaküldött terméket.
 - Küldje el a terméket az értesítéstől számított legfeljebb 14 napon belül erre a címre: [techstore_firma camp="return_address"].
 - A terméknek hiánytalannak kell lennie (tartozékok, kézikönyvek, kábelek), lehetőleg az eredeti csomagolásban, a szállításhoz megfelelően védve.
 
@@ -180,9 +192,66 @@ Ha a termék hibásan vagy sérülten érkezett, kérjük, minél előbb értes�
 
 ## Elállási nyilatkozat (nem kötelező)
 
+Az alábbi minta (a 34/2014. sz. sürgősségi kormányrendelet melléklete) e-mailben vagy postán küldhető el. Nem kötelező: az [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon található online űrlap ugyanilyen hatályú.
+
 Címzett: [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="email"]:
 
 Ezúton értesítem, hogy elállok az alábbi termékek adásvételi szerződésétől: ………… Megrendelés dátuma ………… / átvétel dátuma ………… A fogyasztó neve: ………… A fogyasztó címe: ………… Dátum: ………… Aláírás (csak ha az űrlapot papíron küldi).
+TXT
+	),
+
+	'retragere-din-contract' => array(
+		'Elállás a szerződéstől',
+		<<<'TXT'
+A 34/2014. sz. sürgősségi kormányrendelet (11¹. cikk) értelmében innen, online is elállhat a [techstore_firma camp="site"] oldalon kötött szerződéstől, a termékek átvételétől számított 14 naptári napon belül, indoklás nélkül. Nyomja meg az „Itt állhat el a szerződéstől” gombot, töltse ki az adatokat, majd nyomja meg az „Elállás megerősítése” gombot. Azonnal megkapja e-mailben az átvételi visszaigazolást, a nyilatkozat tartalmával, dátumával és időpontjával.
+
+[techstore_retragere]
+
+## Mi következik ezután
+
+- Felvesszük Önnel a kapcsolatot a visszaküldési útmutatóval.
+- Küldje el a termékeket a nyilatkozattól számított legfeljebb 14 napon belül erre a címre: [techstore_firma camp="return_address"].
+- A kifizetett összegeket, beleértve az eredeti normál szállítási költséget is, a nyilatkozat beérkezésétől számított legfeljebb 14 napon belül visszatérítjük. A visszatérítést visszatarthatjuk, amíg meg nem kapjuk a termékeket vagy a feladásuk igazolását.
+
+Az elállási határidő akkor teljesül, ha a nyilatkozatot a határidő lejárta előtt elküldi. Bármilyen más, a [techstore_firma camp="email"] címre küldött egyértelmű nyilatkozattal is elállhat. Költségek, kivételek és részletek: [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"].
+TXT
+	),
+
+	'politica-de-anulare' => array(
+		'Rendeléslemondási szabályzat',
+		<<<'TXT'
+Ez a szabályzat ismerteti, hogyan mondható le a [techstore_firma camp="site"] oldalon leadott rendelés, és hogyan térítjük vissza a kifizetett összegeket.
+
+## Lemondás a vásárló részéről, feladás előtt
+
+- Bármely rendelést díjmentesen lemondhat, amíg át nem adtuk a futárnak.
+- Írjon nekünk a [techstore_firma camp="email"] címre, vagy hívja a [techstore_firma camp="phone"] számot, a rendelésszámmal. A lemondást e-mailben visszaigazoljuk.
+- Az egyedi igény szerint összeszerelt és konfigurált rendszerek az összeszerelés megkezdéséig díjmentesen lemondhatók. Ezt követően felvesszük Önnel a kapcsolatot, hogy közösen megoldást találjunk.
+
+## Feladás után
+
+Ha a rendelést már átadtuk a futárnak, már nem tudjuk leállítani. Az átvételtől számított 14 napon belül online gyakorolhatja elállási jogát az [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon, a [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"] szerint.
+
+## Lemondás a mi részünkről
+
+Lemondhatunk egy rendelést – Önt tájékoztatva és a kifizetett összegeket teljes egészében visszatérítve –, ha:
+
+- a termék már nem elérhető, sem nálunk, sem a beszállítónál;
+- a feltüntetett ár nyilvánvalóan hibás (például technikai hiba miatt);
+- a rendelés adatai hiányosak, helytelenek vagy nem igazolhatók;
+- az online fizetést elutasították, vagy nem igazolták vissza.
+
+## Ki nem fizetett rendelések
+
+Az a rendelés, amelynek online fizetése nem fejeződött be, fizetésre vár, és automatikusan törölhető, ha a fizetés nem igazolódik. Semmilyen összeget nem terhelünk.
+
+## Visszatérítés
+
+- Kártyás fizetés: a teljes összeget ugyanarra a kártyára térítjük vissza, a(z) [techstore_procesator] rendszerén keresztül, a lemondástól számított legfeljebb 14 napon belül. Az összeg jóváírásának időpontja a kártyát kibocsátó banktól függ.
+- Átutalás: arra a számlára térítünk vissza, amelyről a fizetés érkezett, legfeljebb 14 napon belül.
+- Utánvét: ha nem fizetett semmit, nincs mit visszatéríteni.
+
+Kérdések: [techstore_firma camp="email"], [techstore_firma camp="phone"]. Nyitvatartás: [techstore_firma camp="hours"].
 TXT
 	),
 
@@ -207,7 +276,7 @@ Ellenőrizze a csomagot a futár jelenlétében. Ha a csomagolás sérült, kér
 
 ## Fizetési módok
 
-- Online bankkártya (Visa, Mastercard), biztonságos feldolgozón keresztül. Nem látjuk és nem tároljuk a kártya adatait.
+- Online bankkártya (Visa, Mastercard), a(z) [techstore_procesator] rendszerén keresztül, 3-D Secure hitelesítéssel. Nem látjuk és nem tároljuk a kártya adatait.
 - Utánvét, a futárnál (készpénzzel vagy kártyával, ha a futár kínálja).
 - Átutalás (banki utalás) a proforma számla alapján, cégeknek hasznos.
 - Részletfizetés, ha a lehetőség megjelenik a rendelés véglegesítésekor.

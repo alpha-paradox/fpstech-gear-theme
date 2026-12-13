@@ -831,3 +831,125 @@ msgstr ""
 
 msgid "Copiați link-ul:"
 msgstr ""
+
+msgid "Retrageri din contract"
+msgstr ""
+
+msgid "Retragere din contract"
+msgstr ""
+
+msgid "Declarație de retragere"
+msgstr ""
+
+msgid "Caută declarații"
+msgstr ""
+
+msgid "Nicio declarație de retragere."
+msgstr ""
+
+msgid "Nume și prenume"
+msgstr ""
+
+msgid "Email (aici primiți confirmarea)"
+msgstr ""
+
+msgid "Numărul comenzii"
+msgstr ""
+
+msgid "Data primirii produselor"
+msgstr ""
+
+msgid "Produsele pentru care vă retrageți (gol = toată comanda)"
+msgstr ""
+
+msgid "IBAN și titular cont, pentru rambursare (doar dacă ați plătit ramburs)"
+msgstr ""
+
+msgid "Alte mențiuni"
+msgstr ""
+
+msgid "Completați câmpul „%s”."
+msgstr ""
+
+msgid "Adresa de email nu pare corectă."
+msgstr ""
+
+msgid "Declarația nu a putut fi trimisă. Vă rugăm să ne scrieți pe email."
+msgstr ""
+
+msgid "Sesiunea a expirat. Reîncărcați pagina și trimiteți din nou."
+msgstr ""
+
+msgid "Prea multe declarații trimise de la această conexiune. Încercați din nou peste o oră sau scrieți-ne pe email."
+msgstr ""
+
+msgid "Declarație de retragere din contract nr. %1$s, primită la %2$s."
+msgstr ""
+
+msgid "Către %s:"
+msgstr ""
+
+msgid "Vă informez prin prezenta despre retragerea mea din contractul de vânzare a produselor de mai jos."
+msgstr ""
+
+msgid "Declarația nu a putut fi înregistrată. Vă rugăm să ne scrieți pe email; termenul de retragere se respectă și așa."
+msgstr ""
+
+msgid "Clientul a trimis online declarația de retragere din contract %s. Detalii în WooCommerce → Retrageri din contract."
+msgstr ""
+
+msgid "Bună ziua,"
+msgstr ""
+
+msgid "Am primit declarația dumneavoastră de retragere din contract. Mai jos găsiți conținutul ei, data și ora primirii."
+msgstr ""
+
+msgid "Ce urmează: vă contactăm cu instrucțiunile de returnare. Trimiteți produsele în cel mult 14 zile de la această declarație. Rambursăm sumele plătite în cel mult 14 zile de la primirea declarației; putem amâna rambursarea până primim produsele sau dovada expedierii lor."
+msgstr ""
+
+msgid "Confirmare de primire – retragere din contract %1$s – %2$s"
+msgstr ""
+
+msgid "Declarație nouă de retragere din contract %1$s (comanda #%2$s)"
+msgstr ""
+
+msgid "Pentru retragerea din contract, scrieți-ne la %s."
+msgstr ""
+
+msgid "Declarația de retragere a fost înregistrată."
+msgstr ""
+
+msgid "Număr de înregistrare: %1$s · primită la %2$s · comanda #%3$s."
+msgstr ""
+
+msgid "V-am trimis pe email confirmarea de primire, cu conținutul declarației, data și ora. Dacă nu o găsiți, verificați și dosarul Spam."
+msgstr ""
+
+msgid "Declarația este înregistrată, dar emailul de confirmare nu a putut fi trimis acum. Păstrați numărul de înregistrare de mai sus; vă contactăm noi."
+msgstr ""
+
+msgid "Retrageți-vă din contract aici"
+msgstr ""
+
+msgid "Câmpurile marcate cu * sunt obligatorii. După „Confirmați retragerea” primiți imediat pe email confirmarea de primire."
+msgstr ""
+
+msgid "Confirmați retragerea"
+msgstr ""
+
+msgid "ANPC – Soluționarea alternativă a litigiilor"
+msgstr ""
+
+msgid "Ce este SAL?"
+msgstr ""
+
+msgid "Plăți securizate prin NETOPIA Payments"
+msgstr ""
+
+msgid "Plăți securizate"
+msgstr ""
+
+msgid "procesatorul de plăți"
+msgstr ""
+msgid "Politica de anulare a comenzii"
+msgstr ""

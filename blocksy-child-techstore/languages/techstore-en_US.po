@@ -831,3 +831,126 @@ msgstr "Link copied ✓"
 
 msgid "Copiați link-ul:"
 msgstr "Copy the link:"
+
+#. v3.2.0 – NETOPIA: retragere online, footer
+msgid "Retrageri din contract"
+msgstr "Contract withdrawals"
+
+msgid "Retragere din contract"
+msgstr "Withdrawal from the contract"
+
+msgid "Declarație de retragere"
+msgstr "Withdrawal statement"
+
+msgid "Caută declarații"
+msgstr "Search statements"
+
+msgid "Nicio declarație de retragere."
+msgstr "No withdrawal statements."
+
+msgid "Nume și prenume"
+msgstr "Full name"
+
+msgid "Email (aici primiți confirmarea)"
+msgstr "Email (where you receive the confirmation)"
+
+msgid "Numărul comenzii"
+msgstr "Order number"
+
+msgid "Data primirii produselor"
+msgstr "Date the products were received"
+
+msgid "Produsele pentru care vă retrageți (gol = toată comanda)"
+msgstr "Products you are withdrawing from (empty = the whole order)"
+
+msgid "IBAN și titular cont, pentru rambursare (doar dacă ați plătit ramburs)"
+msgstr "IBAN and account holder, for the refund (only if you paid cash on delivery)"
+
+msgid "Alte mențiuni"
+msgstr "Other remarks"
+
+msgid "Completați câmpul „%s”."
+msgstr "Please fill in the \"%s\" field."
+
+msgid "Adresa de email nu pare corectă."
+msgstr "The email address does not look correct."
+
+msgid "Declarația nu a putut fi trimisă. Vă rugăm să ne scrieți pe email."
+msgstr "The statement could not be sent. Please write to us by email."
+
+msgid "Sesiunea a expirat. Reîncărcați pagina și trimiteți din nou."
+msgstr "The session has expired. Reload the page and submit again."
+
+msgid "Prea multe declarații trimise de la această conexiune. Încercați din nou peste o oră sau scrieți-ne pe email."
+msgstr "Too many statements sent from this connection. Try again in an hour or write to us by email."
+
+msgid "Declarație de retragere din contract nr. %1$s, primită la %2$s."
+msgstr "Contract withdrawal statement no. %1$s, received on %2$s."
+
+msgid "Către %s:"
+msgstr "To %s:"
+
+msgid "Vă informez prin prezenta despre retragerea mea din contractul de vânzare a produselor de mai jos."
+msgstr "I hereby give notice that I withdraw from the contract of sale of the products below."
+
+msgid "Declarația nu a putut fi înregistrată. Vă rugăm să ne scrieți pe email; termenul de retragere se respectă și așa."
+msgstr "The statement could not be recorded. Please write to us by email; the withdrawal period is still met that way."
+
+msgid "Clientul a trimis online declarația de retragere din contract %s. Detalii în WooCommerce → Retrageri din contract."
+msgstr "The customer sent online contract withdrawal statement %s. Details in WooCommerce → Contract withdrawals."
+
+msgid "Bună ziua,"
+msgstr "Hello,"
+
+msgid "Am primit declarația dumneavoastră de retragere din contract. Mai jos găsiți conținutul ei, data și ora primirii."
+msgstr "We have received your contract withdrawal statement. Below you will find its content and the date and time it was received."
+
+msgid "Ce urmează: vă contactăm cu instrucțiunile de returnare. Trimiteți produsele în cel mult 14 zile de la această declarație. Rambursăm sumele plătite în cel mult 14 zile de la primirea declarației; putem amâna rambursarea până primim produsele sau dovada expedierii lor."
+msgstr "What happens next: we contact you with the return instructions. Send the products within 14 days at most of this statement. We refund the amounts paid within 14 days at most of receiving the statement; we may withhold the refund until we receive the products or proof that they have been sent."
+
+msgid "Confirmare de primire – retragere din contract %1$s – %2$s"
+msgstr "Acknowledgement of receipt – contract withdrawal %1$s – %2$s"
+
+msgid "Declarație nouă de retragere din contract %1$s (comanda #%2$s)"
+msgstr "New contract withdrawal statement %1$s (order #%2$s)"
+
+msgid "Pentru retragerea din contract, scrieți-ne la %s."
+msgstr "To withdraw from the contract, write to us at %s."
+
+msgid "Declarația de retragere a fost înregistrată."
+msgstr "Your withdrawal statement has been recorded."
+
+msgid "Număr de înregistrare: %1$s · primită la %2$s · comanda #%3$s."
+msgstr "Registration number: %1$s · received on %2$s · order #%3$s."
+
+msgid "V-am trimis pe email confirmarea de primire, cu conținutul declarației, data și ora. Dacă nu o găsiți, verificați și dosarul Spam."
+msgstr "We have emailed you the acknowledgement of receipt, with the content of the statement, the date and the time. If you cannot find it, also check your Spam folder."
+
+msgid "Declarația este înregistrată, dar emailul de confirmare nu a putut fi trimis acum. Păstrați numărul de înregistrare de mai sus; vă contactăm noi."
+msgstr "The statement is recorded, but the confirmation email could not be sent right now. Keep the registration number above; we will contact you."
+
+msgid "Retrageți-vă din contract aici"
+msgstr "Withdraw from the contract here"
+
+msgid "Câmpurile marcate cu * sunt obligatorii. După „Confirmați retragerea” primiți imediat pe email confirmarea de primire."
+msgstr "Fields marked with * are required. After \"Confirm withdrawal\" you immediately receive the acknowledgement of receipt by email."
+
+msgid "Confirmați retragerea"
+msgstr "Confirm withdrawal"
+
+msgid "ANPC – Soluționarea alternativă a litigiilor"
+msgstr "ANPC – Alternative dispute resolution"
+
+msgid "Ce este SAL?"
+msgstr "What is SAL (ADR)?"
+
+msgid "Plăți securizate prin NETOPIA Payments"
+msgstr "Secure payments by NETOPIA Payments"
+
+msgid "Plăți securizate"
+msgstr "Secure payments"
+
+msgid "procesatorul de plăți"
+msgstr "the payment processor"
+msgid "Politica de anulare a comenzii"
+msgstr "Order cancellation policy"

@@ -1,6 +1,18 @@
-# Tech Store – temă copil Blocksy (v3.1.2)
+# Tech Store – temă copil Blocksy (v3.2.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.2.0 – Cerințele NETOPIA
+
+Ghidul pe înțelesul tuturor, cu lista NETOPIA punct cu punct: **`NETOPIA-GHID.md`** (în acest folder).
+
+- **Retragere online din contract** (`inc/withdrawal.php`, art. 11¹ din OUG 34/2014, obligatoriu din 19 iunie 2026): shortcode `[techstore_retragere]` cu butonul „Retrageți-vă din contract aici” și confirmarea „Confirmați retragerea”. Declarația se păstrează ca articol privat (`ts_retragere`, în WooCommerce → Retrageri din contract), clientul primește pe email confirmarea de primire cu conținutul, data și ora, magazinul primește un email, iar dacă numărul comenzii și emailul se potrivesc apare notă în comandă. Fără nonce pentru vizitatori (pagina e în cache), cu câmp-capcană și limită de 5 declarații/oră pe IP (doar hash). Link în footer, în Politica de retur și în pagina comenzii (Contul meu).
+- **Pagini legale**: pagini noi „Retragere din contract” și „Politica de anulare a comenzii”; Termenii au acum vânzătorul și emitentul facturii (secț. 1), „Rolul nostru în vânzare” – comerciant (secț. 2) și „Anularea comenzii” (secț. 5), 14 secțiuni în total; numele procesatorului de plăți (`[techstore_procesator]`, implicit NETOPIA Payments) în Termeni, Livrare și plată și Confidențialitate; SAL trimite la reclamatiisal.anpc.ro. Toate și în engleză și maghiară.
+- **Footer**: pictograma ANPC SAL (imaginea oficială 250 × 50, după Ordinul ANPC 270/2026, sau insignă text) cu link către reclamatiisal.anpc.ro, „Ce este SAL?”, linkul de retragere și sigla NETOPIA („Plăți securizate”).
+- **Fila nouă Tech Store → NETOPIA și ANPC**: `anpc_sal_img`, `netopia_logo`, `netopia_link`, `card_processor`, `withdraw_enabled`, `withdraw_email`, `legal_note_hide` (ascunde nota „Text de început…”, marcajul rămâne în conținut).
+- **Migrare 3.2.0** (o singură dată, la prima vizită în administrare; nu pe instalări noi): creează paginile noi, actualizează paginile legale încă generate de temă (revizia veche rămâne) și pune paginile noi în meniul din footer după „Politica de retur”.
+- **Instrumente și status**: verificări NETOPIA (plugin și metodă de plată activă, siglele, paginile legale, nota, HTTPS).
+- Verificat pe un WordPress local (fără WooCommerce): migrarea de pe 3.1.2, formularul (validare, capcană, limită, confirmare, EN/HU), arhiva, footer-ul, fila de setări, statusul. Nota din comandă, linkul din Contul meu și verificarea metodei NETOPIA nu au rulat local (WooCommerce lipsă).
 
 ## v3.1.2 – „Stare stoc” și „Cantitate stoc” se mișcă împreună
 

@@ -831,3 +831,126 @@ msgstr "Link másolva ✓"
 
 msgid "Copiați link-ul:"
 msgstr "Másolja ki a linket:"
+
+#. v3.2.0 – NETOPIA: retragere online, footer
+msgid "Retrageri din contract"
+msgstr "Szerződéstől való elállások"
+
+msgid "Retragere din contract"
+msgstr "Elállás a szerződéstől"
+
+msgid "Declarație de retragere"
+msgstr "Elállási nyilatkozat"
+
+msgid "Caută declarații"
+msgstr "Nyilatkozatok keresése"
+
+msgid "Nicio declarație de retragere."
+msgstr "Nincs elállási nyilatkozat."
+
+msgid "Nume și prenume"
+msgstr "Teljes név"
+
+msgid "Email (aici primiți confirmarea)"
+msgstr "E-mail (ide kapja a visszaigazolást)"
+
+msgid "Numărul comenzii"
+msgstr "Rendelésszám"
+
+msgid "Data primirii produselor"
+msgstr "A termékek átvételének dátuma"
+
+msgid "Produsele pentru care vă retrageți (gol = toată comanda)"
+msgstr "Termékek, amelyek tekintetében eláll (üres = a teljes rendelés)"
+
+msgid "IBAN și titular cont, pentru rambursare (doar dacă ați plătit ramburs)"
+msgstr "IBAN és számlatulajdonos a visszatérítéshez (csak utánvétes fizetés esetén)"
+
+msgid "Alte mențiuni"
+msgstr "Egyéb megjegyzések"
+
+msgid "Completați câmpul „%s”."
+msgstr "Kérjük, töltse ki a(z) „%s” mezőt."
+
+msgid "Adresa de email nu pare corectă."
+msgstr "Az e-mail-cím nem tűnik helyesnek."
+
+msgid "Declarația nu a putut fi trimisă. Vă rugăm să ne scrieți pe email."
+msgstr "A nyilatkozatot nem sikerült elküldeni. Kérjük, írjon nekünk e-mailben."
+
+msgid "Sesiunea a expirat. Reîncărcați pagina și trimiteți din nou."
+msgstr "A munkamenet lejárt. Töltse újra az oldalt, és küldje el újra."
+
+msgid "Prea multe declarații trimise de la această conexiune. Încercați din nou peste o oră sau scrieți-ne pe email."
+msgstr "Túl sok nyilatkozat érkezett erről a kapcsolatról. Próbálja újra egy óra múlva, vagy írjon nekünk e-mailben."
+
+msgid "Declarație de retragere din contract nr. %1$s, primită la %2$s."
+msgstr "%1$s számú elállási nyilatkozat, beérkezett: %2$s."
+
+msgid "Către %s:"
+msgstr "Címzett: %s"
+
+msgid "Vă informez prin prezenta despre retragerea mea din contractul de vânzare a produselor de mai jos."
+msgstr "Ezúton értesítem, hogy elállok az alábbi termékek adásvételi szerződésétől."
+
+msgid "Declarația nu a putut fi înregistrată. Vă rugăm să ne scrieți pe email; termenul de retragere se respectă și așa."
+msgstr "A nyilatkozatot nem sikerült rögzíteni. Kérjük, írjon nekünk e-mailben; az elállási határidő így is teljesül."
+
+msgid "Clientul a trimis online declarația de retragere din contract %s. Detalii în WooCommerce → Retrageri din contract."
+msgstr "Az ügyfél online elküldte a(z) %s elállási nyilatkozatot. Részletek: WooCommerce → Szerződéstől való elállások."
+
+msgid "Bună ziua,"
+msgstr "Tisztelt Ügyfelünk!"
+
+msgid "Am primit declarația dumneavoastră de retragere din contract. Mai jos găsiți conținutul ei, data și ora primirii."
+msgstr "Megkaptuk a szerződéstől való elállási nyilatkozatát. Alább találja a tartalmát, valamint a beérkezés dátumát és időpontját."
+
+msgid "Ce urmează: vă contactăm cu instrucțiunile de returnare. Trimiteți produsele în cel mult 14 zile de la această declarație. Rambursăm sumele plătite în cel mult 14 zile de la primirea declarației; putem amâna rambursarea până primim produsele sau dovada expedierii lor."
+msgstr "A következő lépések: felvesszük Önnel a kapcsolatot a visszaküldési útmutatóval. Küldje el a termékeket legfeljebb 14 napon belül e nyilatkozattól számítva. A kifizetett összegeket a nyilatkozat beérkezésétől számított legfeljebb 14 napon belül visszatérítjük; a visszatérítést visszatarthatjuk, amíg meg nem kapjuk a termékeket vagy a feladásuk igazolását."
+
+msgid "Confirmare de primire – retragere din contract %1$s – %2$s"
+msgstr "Átvételi visszaigazolás – elállás a szerződéstől %1$s – %2$s"
+
+msgid "Declarație nouă de retragere din contract %1$s (comanda #%2$s)"
+msgstr "Új elállási nyilatkozat: %1$s (rendelés: #%2$s)"
+
+msgid "Pentru retragerea din contract, scrieți-ne la %s."
+msgstr "A szerződéstől való elálláshoz írjon nekünk: %s."
+
+msgid "Declarația de retragere a fost înregistrată."
+msgstr "Az elállási nyilatkozatát rögzítettük."
+
+msgid "Număr de înregistrare: %1$s · primită la %2$s · comanda #%3$s."
+msgstr "Iktatószám: %1$s · beérkezett: %2$s · rendelés: #%3$s."
+
+msgid "V-am trimis pe email confirmarea de primire, cu conținutul declarației, data și ora. Dacă nu o găsiți, verificați și dosarul Spam."
+msgstr "E-mailben elküldtük az átvételi visszaigazolást a nyilatkozat tartalmával, dátumával és időpontjával. Ha nem találja, nézze meg a Spam mappát is."
+
+msgid "Declarația este înregistrată, dar emailul de confirmare nu a putut fi trimis acum. Păstrați numărul de înregistrare de mai sus; vă contactăm noi."
+msgstr "A nyilatkozatot rögzítettük, de a visszaigazoló e-mailt most nem sikerült elküldeni. Őrizze meg a fenti iktatószámot; felvesszük Önnel a kapcsolatot."
+
+msgid "Retrageți-vă din contract aici"
+msgstr "Itt állhat el a szerződéstől"
+
+msgid "Câmpurile marcate cu * sunt obligatorii. După „Confirmați retragerea” primiți imediat pe email confirmarea de primire."
+msgstr "A *-gal jelölt mezők kötelezőek. Az „Elállás megerősítése” után azonnal megkapja e-mailben az átvételi visszaigazolást."
+
+msgid "Confirmați retragerea"
+msgstr "Elállás megerősítése"
+
+msgid "ANPC – Soluționarea alternativă a litigiilor"
+msgstr "ANPC – Alternatív vitarendezés"
+
+msgid "Ce este SAL?"
+msgstr "Mi az a SAL?"
+
+msgid "Plăți securizate prin NETOPIA Payments"
+msgstr "Biztonságos fizetés a NETOPIA Payments rendszerén"
+
+msgid "Plăți securizate"
+msgstr "Biztonságos fizetés"
+
+msgid "procesatorul de plăți"
+msgstr "a fizetésfeldolgozó"
+msgid "Politica de anulare a comenzii"
+msgstr "Rendeléslemondási szabályzat"

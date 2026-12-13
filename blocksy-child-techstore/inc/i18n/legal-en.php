@@ -28,53 +28,65 @@ These terms and conditions apply to all orders placed on [techstore_firma camp="
 - Email: [techstore_firma camp="email"]
 - Opening hours: [techstore_firma camp="hours"]
 
-## 2. The products
+The seller of the products and the issuer of the invoice is [techstore_firma camp="name"], Tax ID [techstore_firma camp="cui"]. The contract of sale is concluded between you and [techstore_firma camp="name"].
+
+## 2. Our role in the sale
+
+We act as a merchant (direct seller): we sell the products in our own name and on our own account, we issue the invoice and we are responsible to you for the order, delivery, returns and warranty. We are not a marketplace, intermediary, agent or distributor selling on behalf of other companies.
+
+For products marked "Supplier stock", our partner distributors deliver the products to us or may ship them directly to you, on our behalf. In this case too, we remain the seller and we issue the invoice.
+
+## 3. The products
 
 We sell PC components, peripherals and IT products, from our own stock or from the stock of our partners (authorised distributors). On each product page we show availability: "In stock" (the product is in our warehouse) or "Supplier stock" (the product is shipped by our partners, with a longer delivery time shown on the page).
 
 Images and descriptions are for information only and come largely from manufacturers and distributors. Minor differences in packaging or appearance may occur, without any effect on functionality. Technical specifications may be changed by the manufacturer without prior notice.
 
-## 3. Ordering and conclusion of the contract
+## 4. Ordering and conclusion of the contract
 
 The order is placed online, through the shopping cart. After placing it you receive an email confirming that the order has been registered. The contract is considered concluded when we confirm availability and ship the products.
 
 We reserve the right to cancel an order, informing you and refunding all amounts paid in full, if the product is no longer available from the supplier, the displayed price is obviously wrong (for example because of a technical error) or the order details are incomplete or incorrect.
 
-## 4. Prices and payment
+## 5. Cancelling an order
 
-Prices are displayed in lei (RON) and include VAT. The shipping cost is shown separately, before the order is completed. The available payment methods are described on the page [techstore_link slug="livrare-si-plata" text="Delivery and payment"]. The invoice is issued electronically and sent by email.
+You can cancel an order free of charge until it is handed over to the courier, by writing to us at [techstore_firma camp="email"] or calling [techstore_firma camp="phone"]. After shipping, use the right of withdrawal (section 8). The cases, deadlines and refund method are described in the [techstore_link slug="politica-de-anulare" text="Order cancellation policy"].
 
-## 5. Delivery
+## 6. Prices and payment
+
+Prices are displayed in lei (RON) and include VAT. The shipping cost is shown separately, before the order is completed. The available payment methods are described on the page [techstore_link slug="livrare-si-plata" text="Delivery and payment"]. Card payments are processed by [techstore_procesator], with 3-D Secure authentication; we do not see or store your card details. The invoice is issued electronically and sent by email.
+
+## 7. Delivery
 
 Delivery times and costs are detailed on the page [techstore_link slug="livrare-si-plata" text="Delivery and payment"]. The exact delivery time for each product is shown on its product page.
 
-## 6. Right of withdrawal (returns)
+## 8. Right of withdrawal (returns)
 
-Consumers (individuals) have the right to withdraw from the contract within 14 calendar days of receiving the product, without giving any reason, in accordance with Government Emergency Ordinance no. 34/2014. The procedure is described in the [techstore_link slug="politica-de-retur" text="Returns policy"].
+Consumers (individuals) have the right to withdraw from the contract within 14 calendar days of receiving the product, without giving any reason, in accordance with Government Emergency Ordinance no. 34/2014. You can withdraw online, directly on the website, on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"] (the "Withdraw from the contract here" button), or by any unequivocal statement sent to [techstore_firma camp="email"]. The procedure is described in the [techstore_link slug="politica-de-retur" text="Returns policy"].
 
-## 7. Warranty
+## 9. Warranty
 
 The products benefit from the legal guarantee of conformity and, where applicable, from the manufacturer's commercial warranty. Details on the page [techstore_link slug="garantie" text="Warranty"].
 
-## 8. Configurations and compatibility
+## 10. Configurations and compatibility
 
 The configurator on the website automatically checks the compatibility of the main components (socket, memory type, motherboard form factor, power supply wattage), based on the technical data available. The check is meant as an aid. For complex configurations we recommend contacting us before ordering, and we will check your component list free of charge.
 
-## 9. Liability
+## 11. Liability
 
 We are not liable for delays or for our inability to fulfil our obligations due to force majeure or to third parties (for example the courier), within the limits allowed by law. We are not liable for the loss of data on customers' devices. We recommend making backups before any intervention or upgrade.
 
-## 10. Personal data
+## 12. Personal data
 
 We process personal data in accordance with Regulation (EU) 2016/679 (GDPR). Details in the [techstore_link slug="politica-de-confidentialitate" text="Privacy policy"] and in the [techstore_link slug="politica-de-cookies" text="Cookie policy"].
 
-## 11. Complaints
+## 13. Complaints
 
 For any problem, please contact us first at [techstore_firma camp="email"] or at [techstore_firma camp="phone"]. We reply within 30 days at the most, usually much faster.
 
-If we cannot reach a solution, you may contact the National Authority for Consumer Protection (ANPC), including through the Alternative Dispute Resolution (SAL) procedure: https://anpc.ro/ce-este-sal/ and https://reclamatiisal.anpc.ro/.
+If we cannot reach a solution, you may contact the National Authority for Consumer Protection (ANPC), including through the Alternative Dispute Resolution (SAL) procedure, on the platform https://reclamatiisal.anpc.ro/ (details: https://anpc.ro/ce-este-sal/).
 
-## 12. Governing law
+## 14. Governing law
 
 These terms are governed by Romanian law. Any disputes are settled amicably or, failing that, by the competent courts of Romania.
 
@@ -99,7 +111,7 @@ This policy explains what personal data we collect, why we collect it, how long 
 - Technical data: IP address, browser type, pages visited (through cookies, only with your consent for those that are not strictly necessary).
 - Messages sent by email, contact form or WhatsApp.
 
-We do not collect or store bank card data. Card payments are processed directly by the payment processor.
+We do not collect or store bank card data. Card payments are processed directly by [techstore_procesator].
 
 ## 3. Why we use the data and on what legal basis
 
@@ -117,7 +129,7 @@ We share only the data that is strictly necessary, with:
 
 - courier companies, for delivery;
 - partner distributors and suppliers, for products shipped directly from their stock (delivery name, address and phone);
-- the payment processor, for online payments;
+- the card payment processor ([techstore_procesator]), for online payments;
 - providers of invoicing, accounting, web hosting and email services;
 - public authorities, when the law requires us to.
 
@@ -156,7 +168,7 @@ If you have changed your mind or the product is not what you expected, you can r
 
 ## How to return a product
 
-- Let us know within 14 days of receiving the parcel, at [techstore_firma camp="email"] or at [techstore_firma camp="phone"]. Please state the order number and the product being returned. You can also use the form below, but it is not mandatory.
+- Let us know within 14 days of receiving the parcel. The easiest way: online, on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"], with the "Withdraw from the contract here" button; you immediately receive an acknowledgement of receipt by email. You can also write to us at [techstore_firma camp="email"] or call [techstore_firma camp="phone"], stating the order number and the product being returned.
 - Send the product within 14 days at most of notifying us, to the address: [techstore_firma camp="return_address"].
 - The product must be complete (accessories, manuals, cables), preferably in its original packaging, well protected for transport.
 
@@ -180,9 +192,66 @@ If the product arrived defective or damaged, let us know as soon as possible. Th
 
 ## Withdrawal form (optional)
 
+The model below (annex to Government Emergency Ordinance no. 34/2014) can be sent by email or by post. It is not mandatory: the online form on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"] has the same effect.
+
 To [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="email"]:
 
 I hereby notify you of my withdrawal from the contract of sale of the following products: ………… Ordered on ………… / received on ………… Consumer's name: ………… Consumer's address: ………… Date: ………… Signature (only if the form is sent on paper).
+TXT
+	),
+
+	'retragere-din-contract' => array(
+		'Withdrawal from the contract',
+		<<<'TXT'
+In accordance with Government Emergency Ordinance no. 34/2014 (art. 11¹), you can withdraw online, directly from here, from the contract concluded on [techstore_firma camp="site"], within 14 calendar days of receiving the products, without giving any reason. Press "Withdraw from the contract here", fill in your details and press "Confirm withdrawal". You immediately receive an acknowledgement of receipt by email, with the content of the statement, the date and the time.
+
+[techstore_retragere]
+
+## What happens next
+
+- We contact you with the return instructions.
+- Send the products within 14 days at most of the statement, to the address: [techstore_firma camp="return_address"].
+- We refund the amounts paid, including the standard initial delivery cost, within 14 days at most of receiving the statement. We may withhold the refund until we receive the products or proof that they have been sent.
+
+The withdrawal period is met if you send the statement before it expires. You can also withdraw by any other unequivocal statement sent to [techstore_firma camp="email"]. Costs, exceptions and details: [techstore_link slug="politica-de-retur" text="Returns policy"].
+TXT
+	),
+
+	'politica-de-anulare' => array(
+		'Order cancellation policy',
+		<<<'TXT'
+This policy explains how an order placed on [techstore_firma camp="site"] can be cancelled and how the amounts paid are refunded.
+
+## Cancellation by the customer, before shipping
+
+- You can cancel any order free of charge until it is handed over to the courier.
+- Write to us at [techstore_firma camp="email"] or call [techstore_firma camp="phone"], with the order number. We confirm the cancellation by email.
+- Systems assembled and configured on request can be cancelled free of charge until assembly starts. After that, we contact you to find a solution together.
+
+## After shipping
+
+If the order has already been handed over to the courier, we can no longer stop it. You can exercise your right of withdrawal within 14 days of receipt, online, on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"], in accordance with the [techstore_link slug="politica-de-retur" text="Returns policy"].
+
+## Cancellation by us
+
+We may cancel an order, informing you and refunding all amounts paid in full, if:
+
+- the product is no longer available, neither from us nor from the supplier;
+- the displayed price is obviously wrong (for example because of a technical error);
+- the order details are incomplete, incorrect or cannot be confirmed;
+- the online payment was declined or was not confirmed.
+
+## Unpaid orders
+
+An order whose online payment has not been completed stays pending payment and may be cancelled automatically if the payment is not confirmed. No amount is charged.
+
+## Refunds
+
+- Card payment: we refund the full amount, to the same card, through [techstore_procesator], within 14 days at most of the cancellation. The date the amount appears in your account depends on the bank that issued the card.
+- Bank transfer: we refund to the account the payment was made from, within 14 days at most.
+- Cash on delivery: if you have not paid anything, there is nothing to refund.
+
+Questions: [techstore_firma camp="email"], [techstore_firma camp="phone"]. Opening hours: [techstore_firma camp="hours"].
 TXT
 	),
 
@@ -207,7 +276,7 @@ Check the parcel in the courier's presence. If the packaging is damaged, ask for
 
 ## Payment methods
 
-- Online bank card (Visa, Mastercard), through a secure processor. We do not see or store your card details.
+- Online bank card (Visa, Mastercard), through [techstore_procesator], with 3-D Secure authentication. We do not see or store your card details.
 - Cash on delivery, to the courier (cash or card, if the courier offers it).
 - Payment order (bank transfer), based on the proforma invoice, useful for companies.
 - Instalment payment, if the option is shown at checkout.

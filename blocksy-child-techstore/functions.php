@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '3.1.2' );
+define( 'TECHSTORE_VERSION', '3.2.0' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
@@ -35,6 +35,7 @@ require_once TECHSTORE_DIR . '/inc/currency.php'; // Filtrele se aplică doar c�
 require_once TECHSTORE_DIR . '/inc/localization.php';
 require_once TECHSTORE_DIR . '/inc/legal-content.php';
 require_once TECHSTORE_DIR . '/inc/footer.php';
+require_once TECHSTORE_DIR . '/inc/withdrawal.php';   // Retragerea online din contract (art. 11¹ OUG 34/2014).
 require_once TECHSTORE_DIR . '/inc/brands.php';
 require_once TECHSTORE_DIR . '/inc/contact.php';
 require_once TECHSTORE_DIR . '/inc/pricing.php';        // Formula prețului (aceeași ca în Excel): funcții pure.

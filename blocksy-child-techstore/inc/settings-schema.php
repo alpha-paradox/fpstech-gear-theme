@@ -52,6 +52,10 @@ function techstore_settings_tabs() {
 			'title' => __( 'Prețuri și furnizor', 'techstore' ),
 			'intro' => __( 'Valorile implicite ale calculatorului de preț (TVA la achiziție, comision, rezerve, marjă dorită, ambalaj) și datele furnizorului. Se aplică în Tech Store → Calculator preț, în Tech Store → Produse și la importul de produse. Fiecare produs își poate păstra costurile lui.', 'techstore' ),
 		),
+		'compliance' => array(
+			'title' => __( 'NETOPIA și ANPC', 'techstore' ),
+			'intro' => __( 'Ce cere NETOPIA la verificarea site-ului: sigla NETOPIA, pictograma ANPC pentru soluționarea alternativă a litigiilor (SAL), formularul online de retragere din contract (art. 11¹ din OUG 34/2014) și paginile legale. Ghidul complet: NETOPIA-GHID.md din folderul temei. Plata cu cardul o face pluginul oficial NETOPIA Payments, nu tema.', 'techstore' ),
+		),
 		'security' => array(
 			'title' => __( 'Securitate', 'techstore' ),
 			'intro' => __( 'Întăriri de securitate pentru partea publică a site-ului: antete de securitate, închiderea unor căi folosite de atacatori și limitarea încercărilor de autentificare. Sunt pornite implicit. Ce ține de server (SSL, backup, firewall) nu se poate face din temă: vezi raportul de securitate.', 'techstore' ),
@@ -248,6 +252,15 @@ function techstore_settings_fields() {
 		'none' => __( 'Fără rotunjire (prețul exact calculat)', 'techstore' ),
 	) );
 	$fields['supplier_name']        = array( 'tab' => 'pricing', 'type' => 'text', 'default' => 'TQC', 'label' => __( 'Furnizor implicit', 'techstore' ), 'desc' => __( 'Se scrie pe produsele importate (câmpul „Furnizor”).', 'techstore' ) );
+
+	/* ---- NETOPIA și ANPC ---- */
+	$fields['anpc_sal_img']     = array( 'tab' => 'compliance', 'type' => 'text', 'default' => '', 'label' => __( 'Pictograma ANPC SAL (adresa imaginii)', 'techstore' ), 'placeholder' => 'https://fpstech-gear.ro/wp-content/uploads/…/anpc-sal.png', 'desc' => __( 'Descărcați pictograma oficială SAL (250 × 50 px) de pe anpc.ro, încărcați-o în Media → Adaugă și lipiți aici adresa fișierului. Apare în footer, cu link către reclamatiisal.anpc.ro. Gol = o insignă text cu același link (pentru verificarea NETOPIA e mai sigură imaginea oficială).', 'techstore' ) );
+	$fields['netopia_logo']     = array( 'tab' => 'compliance', 'type' => 'text', 'default' => '', 'label' => __( 'Sigla NETOPIA (adresa imaginii)', 'techstore' ), 'placeholder' => 'https://fpstech-gear.ro/wp-content/uploads/…/netopia.svg', 'desc' => __( 'Din contul NETOPIA, secțiunea „Identitate vizuală”: descărcați sigla, încărcați-o în Media și lipiți aici adresa fișierului. Apare în footer, la „Plăți securizate”. Gol = nu se afișează.', 'techstore' ) );
+	$fields['netopia_link']     = array( 'tab' => 'compliance', 'type' => 'text', 'default' => 'https://netopia-payments.com/', 'label' => __( 'Link pe sigla NETOPIA', 'techstore' ) );
+	$fields['card_processor']   = array( 'tab' => 'compliance', 'type' => 'text', 'default' => 'NETOPIA Payments', 'label' => __( 'Procesatorul plăților cu cardul', 'techstore' ), 'desc' => __( 'Numele apare în Termeni și condiții, Livrare și plată și Politica de confidențialitate. Gol = „procesatorul de plăți”.', 'techstore' ) );
+	$fields['withdraw_enabled'] = array( 'tab' => 'compliance', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Formular online de retragere din contract', 'techstore' ), 'desc' => __( 'Obligatoriu din 19 iunie 2026 (art. 11¹ din OUG 34/2014): butonul „Retrageți-vă din contract aici” și confirmarea „Confirmați retragerea”, pe pagina Retragere din contract ([techstore_retragere]). Clientul primește imediat pe email o confirmare cu conținutul declarației, data și ora; declarațiile se păstrează în WooCommerce → Retrageri din contract și apar ca notă în comandă.', 'techstore' ) );
+	$fields['withdraw_email']   = array( 'tab' => 'compliance', 'type' => 'email', 'default' => '', 'label' => __( 'Email pentru declarațiile de retragere', 'techstore' ), 'desc' => __( 'Gol = emailul de contact din „Contact și header”.', 'techstore' ) );
+	$fields['legal_note_hide']  = array( 'tab' => 'compliance', 'type' => 'checkbox', 'default' => false, 'label' => __( 'Ascunde nota „Text de început generat de tema…”', 'techstore' ), 'desc' => __( 'Nota de pe paginile legale le amintește că textele trebuie verificate. După ce le-ați citit și adaptat, bifați aici: nota dispare de pe site, dar paginile rămân actualizabile de temă. NETOPIA respinge de obicei paginile cu astfel de note.', 'techstore' ) );
 
 	/* ---- Securitate ---- */
 	$fields['sec_headers']     = array( 'tab' => 'security', 'type' => 'checkbox', 'default' => true, 'label' => __( 'Antete de securitate', 'techstore' ), 'desc' => __( 'X-Content-Type-Options, X-Frame-Options (împotriva încadrării site-ului în alte pagini), Referrer-Policy și Permissions-Policy (camera, microfon, locație oprite).', 'techstore' ) );

@@ -804,6 +804,70 @@ h1, h2, h3, h4, h5, h6 {
 	border-color: rgba(255, 255, 255, 0.25);
 }
 
+.ts-footer .ts-sal {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 2px;
+	width: 250px;
+	max-width: 100%;
+	min-height: 50px;
+	padding: 8px 14px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	border-radius: var(--ts-radius-xs);
+	line-height: 1.35;
+}
+
+.ts-footer .ts-sal strong {
+	color: var(--ts-deep-strong);
+	font-size: 13px;
+	letter-spacing: 0.08em;
+}
+
+.ts-footer .ts-sal span {
+	font-size: 13px;
+}
+
+.ts-footer .ts-sal:hover {
+	border-color: rgba(255, 255, 255, 0.25);
+}
+
+.ts-footer .ts-sal--img {
+	padding: 0;
+	background: none;
+	border: 0;
+	min-height: 0;
+}
+
+.ts-footer .ts-sal--img img {
+	display: block;
+	width: 250px;
+	max-width: 100%;
+	height: auto;
+}
+
+.ts-footer__minor {
+	margin: 0;
+	font-size: 13px;
+}
+
+.ts-footer__title--sub {
+	margin-top: 4px;
+}
+
+.ts-footer__netopia {
+	margin-bottom: 12px;
+}
+
+.ts-footer__netopia img {
+	display: block;
+	max-width: 200px;
+	max-height: 56px;
+	width: auto;
+	height: auto;
+}
+
 .ts-footer__pay {
 	display: flex;
 	align-items: center;
@@ -1219,4 +1283,124 @@ a.ts-contact__card:hover .ts-contact__cta .ts-icon {
 .ts-lang__item.is-current {
 	background: var(--ts-accent-solid);
 	color: #fff;
+}
+
+/* ---- Retragere online din contract ([techstore_retragere]) ---------------- */
+
+.ts-withdraw {
+	margin: 24px 0;
+	scroll-margin-top: 120px;
+}
+
+.ts-withdraw__box {
+	border: 1px solid var(--ts-line-strong);
+	border-radius: var(--ts-radius-sm);
+	background: var(--ts-surface);
+}
+
+.ts-withdraw__open {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 16px;
+	padding: 12px 22px;
+	border-radius: var(--ts-radius-xs);
+	background: var(--ts-accent-solid);
+	color: #fff;
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ts-withdraw__open::-webkit-details-marker {
+	display: none;
+}
+
+.ts-withdraw__open:hover,
+.ts-withdraw__open:focus-visible {
+	background: var(--ts-accent-hover);
+}
+
+.ts-withdraw__form {
+	padding: 0 20px 20px;
+}
+
+.ts-withdraw__intro {
+	color: var(--ts-muted);
+	font-size: 14px;
+}
+
+.ts-withdraw__grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4px 18px;
+}
+
+.ts-withdraw__field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 0 0 12px;
+}
+
+.ts-withdraw__field--wide {
+	grid-column: 1 / -1;
+}
+
+.ts-withdraw__field label {
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.ts-withdraw__field input,
+.ts-withdraw__field textarea {
+	width: 100%;
+}
+
+.ts-withdraw__hp {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.ts-withdraw__confirm {
+	font-weight: 700;
+}
+
+.ts-withdraw__errors {
+	margin: 0 0 14px;
+	padding: 10px 14px;
+	border-left: 3px solid var(--ts-red);
+	border-radius: var(--ts-radius-xs);
+	background: rgba(255, 107, 117, 0.1);
+}
+
+.ts-withdraw__errors ul {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.ts-withdraw__done {
+	padding: 16px 20px;
+	border-left: 3px solid var(--ts-green);
+	border-radius: var(--ts-radius-xs);
+	background: rgba(55, 214, 141, 0.1);
+}
+
+.ts-withdraw__done p {
+	margin: 0 0 6px;
+}
+
+.ts-withdraw__done-title {
+	font-weight: 700;
+}
+
+.ts-withdraw-link {
+	margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+	.ts-withdraw__grid { grid-template-columns: 1fr; }
 }

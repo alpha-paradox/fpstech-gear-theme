@@ -58,53 +58,65 @@ Acești termeni și condiții se aplică tuturor comenzilor plasate pe [techstor
 - Email: [techstore_firma camp="email"]
 - Program: [techstore_firma camp="hours"]
 
-## 2. Produsele
+Vânzătorul produselor și emitentul facturii este [techstore_firma camp="name"], CUI [techstore_firma camp="cui"]. Contractul de vânzare se încheie între dumneavoastră și [techstore_firma camp="name"].
+
+## 2. Rolul nostru în vânzare
+
+Acționăm ca comerciant (vânzător direct): vindem produsele în nume propriu și pe cont propriu, emitem factura și răspundem față de dumneavoastră pentru comandă, livrare, retur și garanție. Nu suntem marketplace, intermediar, agent sau distribuitor care vinde în numele altor firme.
+
+Pentru produsele marcate „Stoc furnizor”, distribuitorii parteneri ne livrează produsele sau le pot expedia direct către dumneavoastră, în numele nostru. Și în acest caz vânzătorul rămânem noi, iar factura o emitem noi.
+
+## 3. Produsele
 
 Vindem componente PC, periferice și produse IT, din stocul propriu sau din stocul partenerilor noștri (distribuitori autorizați). Pe pagina fiecărui produs afișăm disponibilitatea: „În stoc” (produs aflat în depozitul nostru) sau „Stoc furnizor” (produs livrat prin partenerii noștri, cu un termen de livrare mai lung, afișat pe pagină).
 
 Imaginile și descrierile au rol informativ și provin, în mare parte, de la producători și distribuitori. Pot exista diferențe minore de ambalaj sau aspect, fără impact asupra funcționalității. Specificațiile tehnice pot fi modificate de producător fără notificare prealabilă.
 
-## 3. Comanda și încheierea contractului
+## 4. Comanda și încheierea contractului
 
 Comanda se plasează online, prin coșul de cumpărături. După plasare primiți un email de confirmare a înregistrării comenzii. Contractul se consideră încheiat în momentul în care vă confirmăm disponibilitatea și expediem produsele.
 
 Ne rezervăm dreptul de a anula o comandă, cu informarea dumneavoastră și rambursarea integrală a sumelor plătite, în cazul în care produsul nu mai este disponibil la furnizor, prețul afișat este evident eronat (de exemplu din cauza unei erori tehnice) sau datele comenzii sunt incomplete ori incorecte.
 
-## 4. Prețuri și plată
+## 5. Anularea comenzii
 
-Prețurile sunt afișate în lei și includ TVA. Costul transportului se afișează separat, înainte de finalizarea comenzii. Metodele de plată disponibile sunt descrise în pagina [techstore_link slug="livrare-si-plata" text="Livrare și plată"]. Factura se emite electronic și se transmite pe email.
+Puteți anula gratuit o comandă până la predarea ei către curier, scriindu-ne la [techstore_firma camp="email"] sau sunând la [techstore_firma camp="phone"]. După expediere, folosiți dreptul de retragere (secțiunea 8). Cazurile, termenele și modul de rambursare sunt descrise în [techstore_link slug="politica-de-anulare" text="Politica de anulare a comenzii"].
 
-## 5. Livrarea
+## 6. Prețuri și plată
+
+Prețurile sunt afișate în lei și includ TVA. Costul transportului se afișează separat, înainte de finalizarea comenzii. Metodele de plată disponibile sunt descrise în pagina [techstore_link slug="livrare-si-plata" text="Livrare și plată"]. Plățile cu cardul sunt procesate de [techstore_procesator], cu autentificare 3-D Secure; nu vedem și nu stocăm datele cardului. Factura se emite electronic și se transmite pe email.
+
+## 7. Livrarea
 
 Termenele și costurile de livrare sunt detaliate în pagina [techstore_link slug="livrare-si-plata" text="Livrare și plată"]. Termenul exact pentru fiecare produs este afișat pe pagina produsului.
 
-## 6. Dreptul de retragere (retur)
+## 8. Dreptul de retragere (retur)
 
-Consumatorii (persoane fizice) au dreptul de a se retrage din contract în termen de 14 zile calendaristice de la primirea produsului, fără a invoca un motiv, conform OUG nr. 34/2014. Procedura este descrisă în [techstore_link slug="politica-de-retur" text="Politica de retur"].
+Consumatorii (persoane fizice) au dreptul de a se retrage din contract în termen de 14 zile calendaristice de la primirea produsului, fără a invoca un motiv, conform OUG nr. 34/2014. Vă puteți retrage online, direct de pe site, din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"] (butonul „Retrageți-vă din contract aici”), sau prin orice declarație neechivocă trimisă la [techstore_firma camp="email"]. Procedura este descrisă în [techstore_link slug="politica-de-retur" text="Politica de retur"].
 
-## 7. Garanția
+## 9. Garanția
 
 Produsele beneficiază de garanția legală de conformitate și, după caz, de garanția comercială a producătorului. Detalii în pagina [techstore_link slug="garantie" text="Garanție"].
 
-## 8. Configurații și compatibilitate
+## 10. Configurații și compatibilitate
 
 Configuratorul de pe site verifică automat compatibilitatea principalelor componente (socket, tip memorie, format placă de bază, putere sursă), pe baza datelor tehnice disponibile. Verificarea are rol de ajutor. Pentru configurații complexe, vă recomandăm să ne contactați înainte de comandă, iar noi verificăm gratuit lista de componente.
 
-## 9. Răspundere
+## 11. Răspundere
 
 Nu răspundem pentru întârzieri sau imposibilitatea de a ne îndeplini obligațiile din cauze de forță majoră ori din cauza unor terți (de exemplu curierul), în limitele permise de lege. Nu răspundem pentru pierderea datelor de pe dispozitivele clienților. Vă recomandăm să faceți copii de siguranță înainte de orice intervenție sau upgrade.
 
-## 10. Datele personale
+## 12. Datele personale
 
 Prelucrăm datele personale conform Regulamentului (UE) 2016/679 (GDPR). Detalii în [techstore_link slug="politica-de-confidentialitate" text="Politica de confidențialitate"] și în [techstore_link slug="politica-de-cookies" text="Politica de cookies"].
 
-## 11. Soluționarea reclamațiilor
+## 13. Soluționarea reclamațiilor
 
 Pentru orice problemă, vă rugăm să ne contactați întâi la [techstore_firma camp="email"] sau la [techstore_firma camp="phone"]. Răspundem în cel mult 30 de zile, de regulă mult mai repede.
 
-Dacă nu ajungem la o soluție, vă puteți adresa Autorității Naționale pentru Protecția Consumatorilor (ANPC), inclusiv prin procedura de Soluționare Alternativă a Litigiilor (SAL): https://anpc.ro/ce-este-sal/ și https://reclamatiisal.anpc.ro/.
+Dacă nu ajungem la o soluție, vă puteți adresa Autorității Naționale pentru Protecția Consumatorilor (ANPC), inclusiv prin procedura de Soluționare Alternativă a Litigiilor (SAL), pe platforma https://reclamatiisal.anpc.ro/ (detalii: https://anpc.ro/ce-este-sal/).
 
-## 12. Legea aplicabilă
+## 14. Legea aplicabilă
 
 Acești termeni sunt guvernați de legea română. Eventualele litigii se soluționează pe cale amiabilă sau, în caz contrar, de instanțele competente din România.
 
@@ -129,7 +141,7 @@ Această politică explică ce date personale colectăm, de ce le colectăm, câ
 - Date tehnice: adresa IP, tipul de browser, paginile vizitate (prin cookie-uri, doar cu acordul dumneavoastră pentru cele care nu sunt strict necesare).
 - Mesajele trimise prin email, formular de contact sau WhatsApp.
 
-Nu colectăm și nu stocăm datele cardului bancar. Plățile cu cardul sunt procesate direct de procesatorul de plăți.
+Nu colectăm și nu stocăm datele cardului bancar. Plățile cu cardul sunt procesate direct de [techstore_procesator].
 
 ## 3. De ce folosim datele și pe ce temei
 
@@ -147,7 +159,7 @@ Transmitem doar datele strict necesare, către:
 
 - firmele de curierat, pentru livrare;
 - distribuitorii și furnizorii parteneri, pentru produsele livrate direct din stocul lor (numele, adresa și telefonul de livrare);
-- procesatorul de plăți, pentru plățile online;
+- procesatorul plăților cu cardul ([techstore_procesator]), pentru plățile online;
 - furnizorii de servicii de facturare, contabilitate, găzduire web și email;
 - autoritățile publice, atunci când legea ne obligă.
 
@@ -186,7 +198,7 @@ Dacă v-ați răzgândit sau produsul nu este ce vă așteptați, îl puteți re
 
 ## Cum returnați un produs
 
-- Anunțați-ne în termen de 14 zile de la primirea coletului, la [techstore_firma camp="email"] sau la [techstore_firma camp="phone"]. Precizați numărul comenzii și produsul returnat. Puteți folosi și formularul de mai jos, dar nu este obligatoriu.
+- Anunțați-ne în termen de 14 zile de la primirea coletului. Cel mai simplu: online, din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"], cu butonul „Retrageți-vă din contract aici”; primiți imediat pe email confirmarea de primire. Ne puteți scrie și la [techstore_firma camp="email"] sau suna la [techstore_firma camp="phone"], precizând numărul comenzii și produsul returnat.
 - Trimiteți produsul în cel mult 14 zile de la notificare, la adresa: [techstore_firma camp="return_address"].
 - Produsul trebuie să fie complet (accesorii, manuale, cabluri), de preferință în ambalajul original, bine protejat pentru transport.
 
@@ -210,9 +222,66 @@ Dacă produsul a sosit defect sau deteriorat, anunțați-ne cât mai repede. Ace
 
 ## Formular de retragere (opțional)
 
+Modelul de mai jos (anexa la OUG nr. 34/2014) poate fi trimis pe email sau prin poștă. Nu este obligatoriu: formularul online din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"] are același efect.
+
 Către [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="email"]:
 
 Vă informez prin prezenta despre retragerea mea din contractul de vânzare a următoarelor produse: ………… Comandate la data de ………… / primite la data de ………… Numele consumatorului: ………… Adresa consumatorului: ………… Data: ………… Semnătura (doar dacă formularul este trimis pe hârtie).
+TXT
+	);
+
+	$pages['retragere-din-contract'] = array(
+		'Retragere din contract',
+		<<<'TXT'
+Conform OUG nr. 34/2014 (art. 11¹), vă puteți retrage online, direct de aici, din contractul încheiat pe [techstore_firma camp="site"], în termen de 14 zile calendaristice de la primirea produselor, fără să invocați un motiv. Apăsați „Retrageți-vă din contract aici”, completați datele și apăsați „Confirmați retragerea”. Primiți imediat pe email o confirmare de primire, cu conținutul declarației, data și ora.
+
+[techstore_retragere]
+
+## Ce urmează
+
+- Vă contactăm cu instrucțiunile de returnare.
+- Trimiteți produsele în cel mult 14 zile de la declarație, la adresa: [techstore_firma camp="return_address"].
+- Rambursăm sumele plătite, inclusiv costul livrării inițiale standard, în cel mult 14 zile de la primirea declarației. Putem amâna rambursarea până primim produsele sau dovada expedierii lor.
+
+Termenul de retragere este respectat dacă trimiteți declarația înainte de expirarea lui. Vă puteți retrage și prin orice altă declarație neechivocă trimisă la [techstore_firma camp="email"]. Costuri, excepții și detalii: [techstore_link slug="politica-de-retur" text="Politica de retur"].
+TXT
+	);
+
+	$pages['politica-de-anulare'] = array(
+		'Politica de anulare a comenzii',
+		<<<'TXT'
+Această politică explică cum se poate anula o comandă plasată pe [techstore_firma camp="site"] și cum se rambursează sumele plătite.
+
+## Anularea de către client, înainte de expediere
+
+- Puteți anula gratuit orice comandă până la predarea ei către curier.
+- Scrieți-ne la [techstore_firma camp="email"] sau sunați la [techstore_firma camp="phone"], cu numărul comenzii. Vă confirmăm anularea pe email.
+- Sistemele asamblate și configurate la cerere pot fi anulate gratuit până la începerea asamblării. După aceea vă contactăm pentru a găsi împreună o soluție.
+
+## După expediere
+
+Dacă comanda a fost deja predată curierului, nu o mai putem opri. Vă puteți exercita dreptul de retragere în 14 zile de la primire, online, din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"], conform [techstore_link slug="politica-de-retur" text="Politicii de retur"].
+
+## Anularea de către noi
+
+Putem anula o comandă, cu informarea dumneavoastră și rambursarea integrală a sumelor plătite, dacă:
+
+- produsul nu mai este disponibil, nici la noi, nici la furnizor;
+- prețul afișat este evident eronat (de exemplu din cauza unei erori tehnice);
+- datele comenzii sunt incomplete, incorecte sau nu pot fi confirmate;
+- plata online a fost respinsă sau nu a fost confirmată.
+
+## Comenzi neplătite
+
+O comandă cu plata online nefinalizată rămâne în așteptarea plății și poate fi anulată automat dacă plata nu se confirmă. Nu se percepe nicio sumă.
+
+## Rambursarea
+
+- Plată cu cardul: rambursăm integral, pe același card, prin [techstore_procesator], în cel mult 14 zile de la anulare. Data la care suma apare în cont depinde de banca emitentă a cardului.
+- Ordin de plată: rambursăm în contul din care s-a făcut plata, în cel mult 14 zile.
+- Ramburs la curier: dacă nu ați plătit nimic, nu este nimic de rambursat.
+
+Întrebări: [techstore_firma camp="email"], [techstore_firma camp="phone"]. Program: [techstore_firma camp="hours"].
 TXT
 	);
 
@@ -237,7 +306,7 @@ Verificați coletul în prezența curierului. Dacă ambalajul este deteriorat, c
 
 ## Metode de plată
 
-- Card bancar online (Visa, Mastercard), prin procesator securizat. Nu vedem și nu stocăm datele cardului.
+- Card bancar online (Visa, Mastercard), prin [techstore_procesator], cu autentificare 3-D Secure. Nu vedem și nu stocăm datele cardului.
 - Ramburs, la curier (numerar sau card, dacă oferă curierul).
 - Ordin de plată (transfer bancar), pe baza facturii proforma, util pentru firme.
 - Plata în rate, dacă opțiunea este afișată la finalizarea comenzii.
@@ -356,7 +425,7 @@ function techstore_legal_to_blocks( $text ) {
 				$items[] = '<!-- wp:list-item --><li>' . techstore_legal_inline( $line ) . '</li><!-- /wp:list-item -->';
 			}
 			$out[] = '<!-- wp:list --><ul class="wp-block-list">' . implode( '', $items ) . '</ul><!-- /wp:list -->';
-		} elseif ( preg_match( '/^\[techstore_cookie_list\]$/', $chunk ) ) {
+		} elseif ( preg_match( '/^\[techstore_(cookie_list|retragere)\]$/', $chunk ) ) {
 			$out[] = '<!-- wp:shortcode -->' . $chunk . '<!-- /wp:shortcode -->';
 		} else {
 			$out[] = '<!-- wp:paragraph --><p>' . techstore_legal_inline( preg_replace( '/\s*\n\s*/', ' ', $chunk ) ) . '</p><!-- /wp:paragraph -->';
@@ -511,4 +580,31 @@ function techstore_shortcode_cookie_list() {
 		return do_shortcode( '[cmplz-document type="cookie-statement" region="eu"]' );
 	}
 	return '<p>' . esc_html__( 'Lista detaliată a cookie-urilor (nume, scop, durată) este afișată în bannerul de cookie-uri, la „Preferințe”.', 'techstore' ) . '</p>';
+}
+
+add_shortcode( 'techstore_procesator', 'techstore_shortcode_processor' );
+/**
+ * [techstore_procesator] – numele procesatorului plăților cu cardul (Tech Store → NETOPIA și ANPC).
+ *
+ * @return string
+ */
+function techstore_shortcode_processor() {
+	$name = trim( (string) techstore_opt( 'card_processor' ) );
+	return '' !== $name ? esc_html( $name ) : esc_html__( 'procesatorul de plăți', 'techstore' );
+}
+
+add_filter( 'the_content', 'techstore_legal_hide_note', 8 );
+/**
+ * Ascunde nota „Text de început generat de tema…” când proprietarul a confirmat textele.
+ * Marcajul rămâne în conținutul salvat, deci tema poate actualiza în continuare paginile.
+ *
+ * @param string $content Conținutul.
+ * @return string
+ */
+function techstore_legal_hide_note( $content ) {
+	if ( ! is_string( $content ) || false === strpos( $content, 'ts-legal-note' ) || ! techstore_opt( 'legal_note_hide' ) ) {
+		return $content;
+	}
+	$content = (string) preg_replace( '#<!-- wp:paragraph \{"className":"ts-legal-note"\} -->.*?<!-- /wp:paragraph -->#s', '', $content );
+	return (string) preg_replace( '#<p class="ts-legal-note">.*?</p>#s', '', $content );
 }

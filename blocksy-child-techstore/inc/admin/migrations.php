@@ -18,14 +18,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TECHSTORE_MIGRATION_VERSION = '2.6.1';
+const TECHSTORE_MIGRATION_VERSION = '3.2.0';
 
 add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
 /**
  * Rulează pașii de actualizare încă neefectuați, o singură dată, pentru administratori.
  *
  *  - 2.5.0: pagina principală (banner „Asamblare PC” + FPS Brands);
- *  - 2.6.1: pagina Contact citește datele din setări (în loc de text fix).
+ *  - 2.6.1: pagina Contact citește datele din setări (în loc de text fix);
+ *  - 3.2.0: cerințele NETOPIA: paginile „Retragere din contract” și „Politica de anulare a comenzii”,
+ *    textele legale actualizate (doar paginile încă generate de temă) și linkurile noi în meniul din footer.
  */
 function techstore_maybe_migrate() {
 	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
@@ -46,6 +48,10 @@ function techstore_maybe_migrate() {
 		if ( $result ) {
 			$notices[] = $result;
 		}
+	}
+	// Pe o instalare nouă („0”) paginile legale le creează Configurarea inițială, nu migrarea.
+	if ( '0' !== $done && version_compare( $done, '3.2.0', '<' ) ) {
+		$notices[] = techstore_migrate_netopia_pages();
 	}
 	if ( $notices ) {
 		update_option( 'techstore_migration_notice', $notices, false );
@@ -258,4 +264,85 @@ function techstore_migrate_contact_page() {
 		default:
 			return null;
 	}
+}
+
+/**
+ * 3.2.0 – pagini legale pentru NETOPIA: creează paginile noi, actualizează paginile legale care
+ * încă au marcajul temei (cele editate manual nu se ating; WordPress păstrează revizia anterioară)
+ * și adaugă paginile noi în meniul din footer, după „Politica de retur”.
+ *
+ * @return array{type:string, message:string}
+ */
+function techstore_migrate_netopia_pages() {
+	if ( ! function_exists( 'techstore_setup_legal' ) ) {
+		return array( 'type' => 'warning', 'message' => __( 'Versiunea 3.2.0: paginile legale noi nu au putut fi create automat. Rulați Tech Store → Configurare inițială → Pagini legale.', 'techstore' ) );
+	}
+	$summary = techstore_setup_legal();
+	$added   = techstore_footer_menu_add_pages( array( 'retragere-din-contract', 'politica-de-anulare' ), 'politica-de-retur' );
+
+	return array(
+		'type'    => 'success',
+		'message' => __( 'Versiunea 3.2.0 (NETOPIA): au fost adăugate paginile „Retragere din contract” (formularul online de retragere) și „Politica de anulare a comenzii”, iar Termenii, Retur, Livrare și plată și Confidențialitate au primit secțiunile cerute (doar dacă nu fuseseră editate manual; versiunea anterioară e în Revizii).', 'techstore' )
+			. ' ' . $summary
+			/* translators: %d: numărul de linkuri */
+			. ' ' . sprintf( __( 'Linkuri noi în meniul din footer: %d.', 'techstore' ), $added )
+			. ' ' . __( 'Mai departe: Tech Store → NETOPIA și ANPC (siglele) și NETOPIA-GHID.md.', 'techstore' ),
+	);
+}
+
+/**
+ * Adaugă pagini în meniul din locația „techstore_footer”, dacă nu sunt deja acolo.
+ *
+ * @param string[] $slugs Pagini de adăugat.
+ * @param string   $after Slug-ul paginii după care se pun (dacă există în meniu).
+ * @return int Câte linkuri s-au adăugat.
+ */
+function techstore_footer_menu_add_pages( $slugs, $after = '' ) {
+	$locations = get_nav_menu_locations();
+	$menu_id   = isset( $locations['techstore_footer'] ) ? (int) $locations['techstore_footer'] : 0;
+	if ( ! $menu_id || ! wp_get_nav_menu_object( $menu_id ) ) {
+		return 0;
+	}
+	$items    = (array) wp_get_nav_menu_items( $menu_id, array( 'post_status' => 'any' ) );
+	$in_menu  = array();
+	$position = 0;
+	$after_id = $after ? techstore_find_page( $after ) : 0;
+	foreach ( $items as $item ) {
+		if ( 'post_type' === $item->type ) {
+			$in_menu[] = (int) $item->object_id;
+		}
+		if ( $after_id && (int) $item->object_id === $after_id ) {
+			$position = (int) $item->menu_order;
+		}
+	}
+
+	// Facem loc după pagina de referință.
+	if ( $position ) {
+		foreach ( $items as $item ) {
+			if ( (int) $item->menu_order > $position ) {
+				wp_update_post( array( 'ID' => $item->ID, 'menu_order' => (int) $item->menu_order + count( $slugs ) ) );
+			}
+		}
+	}
+
+	$added = 0;
+	foreach ( $slugs as $i => $slug ) {
+		$page_id = techstore_find_page( $slug );
+		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) || in_array( $page_id, $in_menu, true ) ) {
+			continue;
+		}
+		$args = array(
+			'menu-item-type'      => 'post_type',
+			'menu-item-object'    => 'page',
+			'menu-item-object-id' => $page_id,
+			'menu-item-status'    => 'publish',
+		);
+		if ( $position ) {
+			$args['menu-item-position'] = $position + 1 + $i;
+		}
+		if ( ! is_wp_error( wp_update_nav_menu_item( $menu_id, 0, $args ) ) ) {
+			++$added;
+		}
+	}
+	return $added;
 }
