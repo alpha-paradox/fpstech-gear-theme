@@ -78,7 +78,7 @@ Nem vállalunk felelősséget a vis maior vagy harmadik felek (például a futá
 
 ## 12. Személyes adatok
 
-A személyes adatokat az (EU) 2016/679 rendelet (GDPR) szerint kezeljük. Részletek az [techstore_link slug="politica-de-confidentialitate" text="Adatvédelmi tájékoztatóban"] és a [techstore_link slug="politica-de-cookies" text="Süti-szabályzatban"].
+A személyes adatokat az (EU) 2016/679 rendelet (GDPR) szerint kezeljük. Részletek az [techstore_link slug="politica-de-confidentialitate" text="Adatvédelmi tájékoztatóban"], a [techstore_link slug="politica-gdpr" text="GDPR-szabályzatban"] (az Ön jogai és gyakorlásuk módja) és a [techstore_link slug="politica-de-cookies" text="Süti-szabályzatban"].
 
 ## 13. Panaszok kezelése
 
@@ -97,7 +97,7 @@ TXT
 	'politica-de-confidentialitate' => array(
 		'Adatvédelmi tájékoztató',
 		<<<'TXT'
-Ez a tájékoztató ismerteti, hogy milyen személyes adatokat gyűjtünk, miért, meddig őrizzük meg őket, és milyen jogai vannak, az (EU) 2016/679 rendelet (GDPR) szerint.
+Ez a tájékoztató ismerteti, hogy milyen személyes adatokat gyűjtünk, miért, meddig őrizzük meg őket, és milyen jogai vannak, az (EU) 2016/679 rendelet (GDPR) szerint. Jogai gyakorlásának módját a [techstore_link slug="politica-gdpr" text="GDPR-szabályzat"] ismerteti.
 
 ## 1. Az adatkezelő
 
@@ -141,6 +141,7 @@ Az Ön adatait nem adjuk el. Ha egyes szolgáltatók az Európai Gazdasági Tér
 - A rendelések, visszaküldések és garanciák adatai: a garancia időtartama és a törvényes elévülési határidők alatt.
 - Vásárlói fiók: az Ön kérésére történő törlésig.
 - Hírlevél: a leiratkozásig.
+- A kapcsolatfelvételi űrlapon küldött üzenetek: legfeljebb 12 hónapig, utána automatikusan törlődnek.
 - Sütik: a [techstore_link slug="politica-de-cookies" text="Süti-szabályzat"] szerint.
 
 ## 6. Az Ön jogai
@@ -156,6 +157,55 @@ Titkosított kapcsolatot (HTTPS), korlátozott adat-hozzáférést és megbízha
 ## 8. Módosítások
 
 Ezt a tájékoztatót frissíthetjük. Az aktuális változat mindig ezen az oldalon olvasható.
+
+Utolsó frissítés: [techstore_data].
+TXT
+	),
+
+	'politica-gdpr' => array(
+		'GDPR-szabályzat',
+		<<<'TXT'
+Ez az oldal röviden ismerteti, hogyan tartjuk be az adatvédelemről szóló (EU) 2016/679 rendeletet (GDPR), milyen jogai vannak, és hogyan gyakorolhatja azokat. Hogy milyen adatokat gyűjtünk, miért és meddig őrizzük meg őket, részletesen az [techstore_link slug="politica-de-confidentialitate" text="Adatvédelmi tájékoztató"] ismerteti, a sütikről pedig a [techstore_link slug="politica-de-cookies" text="Süti-szabályzat"] szól.
+
+## 1. Az adatkezelő
+
+[techstore_firma camp="name"], adószám (CUI): [techstore_firma camp="cui"], [techstore_firma camp="address"]. Személyes adatokkal kapcsolatos kérdés vagy kérés esetén: [techstore_firma camp="email"], telefon: [techstore_firma camp="phone"].
+
+## 2. Az általunk követett elvek
+
+- Jogszerűség és átláthatóság: csak jogalap birtokában kezelünk adatokat, és tájékoztatjuk, mit teszünk velük.
+- Célhoz kötöttség: az adatokat csak arra a célra használjuk, amelyre gyűjtöttük őket.
+- Adattakarékosság: csak a szükséges adatokat kérjük (például a szállításhoz és a számlázáshoz).
+- Pontosság: a hibás adatokat azonnal kijavítjuk, amint tudomást szerzünk róluk.
+- Korlátozott tárolhatóság: az adatokat csak a szükséges ideig vagy a törvény által előírt ideig őrizzük.
+- Integritás és bizalmas jelleg: védjük az adatokat a jogosulatlan hozzáféréstől és az elvesztéstől.
+
+## 3. Az Ön jogai
+
+- Hozzáférési jog (15. cikk): megtudhatja, milyen adatokat tárolunk Önről, és másolatot kaphat.
+- Helyesbítéshez való jog (16. cikk): kijavítjuk a pontatlan vagy hiányos adatokat.
+- Törléshez való jog (17. cikk): töröljük az adatokat, ha már nincs rájuk szükség, kivéve azokat, amelyeket a törvény szerint meg kell őriznünk (például a számlákat).
+- Az adatkezelés korlátozásához való jog (18. cikk).
+- Adathordozhatósághoz való jog (20. cikk): az adatokat széles körben használt elektronikus formátumban kapja meg.
+- Tiltakozáshoz való jog (21. cikk), a közvetlen üzletszerzéssel szemben is, bármikor.
+- A hozzájárulás visszavonásának joga (7. cikk), a korábbi adatkezelés jogszerűségének érintése nélkül.
+- Az a jog, hogy ne terjedjen ki Önre kizárólag automatizált adatkezelésen alapuló döntés (22. cikk). Ilyen döntéseket nem hozunk.
+
+## 4. Hogyan gyakorolhatja jogait
+
+Küldje el kérését a [techstore_firma camp="email"] címre (lehetőleg „GDPR-kérés” tárggyal), vagy a [techstore_link slug="contact" text="kapcsolatfelvételi űrlapon"]. Személyazonossága megerősítéséhez további információt kérhetünk. Díjmentesen, legfeljebb egy hónapon belül válaszolunk; összetett esetekben a határidő további két hónappal meghosszabbítható, erről tájékoztatjuk. Az ügyfélfiókja adatait bármikor maga is módosíthatja a Fiókom oldalon.
+
+## 5. Adatbiztonság
+
+A weboldal titkosított kapcsolatot (HTTPS) használ. Az adatokhoz csak azok férnek hozzá, akiknek szükségük van rájuk, a kártyaadatok pedig nem jutnak el hozzánk (a kártyás fizetést a(z) [techstore_procesator] dolgozza fel). Adatvédelmi incidens esetén legfeljebb 72 órán belül értesítjük a felügyeleti hatóságot, és közvetlenül Önt is, ha jogaira nézve magas a kockázat.
+
+## 6. Címzettek és adattovábbítás
+
+Az adatokat csak a szükséges partnereknek továbbítjuk (futárszolgálatok, fizetésfeldolgozó, informatikai és könyvelési szolgáltatók), akiket az [techstore_link slug="politica-de-confidentialitate" text="Adatvédelmi tájékoztató"] sorol fel. Ha egy szolgáltató az Európai Gazdasági Térségen kívül kezel adatokat, gondoskodunk a GDPR által előírt garanciákról.
+
+## 7. Panaszok
+
+Ha úgy gondolja, hogy megsértették a jogait, kérjük, először írjon nekünk, hogy orvosolhassuk. Bármikor panaszt tehet a romániai adatvédelmi felügyeleti hatóságnál (ANSPDCP), B-dul G-ral. Gheorghe Magheru nr. 28-30, sector 1, Bukarest, www.dataprotection.ro.
 
 Utolsó frissítés: [techstore_data].
 TXT

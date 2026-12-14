@@ -227,9 +227,7 @@ function techstore_withdraw_handle() {
 
 	$token = strtolower( wp_generate_password( 24, false ) );
 	set_transient( 'ts_wd_done_' . $token, $result, HOUR_IN_SECONDS );
-	$back = wp_get_referer();
-	$back = $back ? $back : techstore_withdraw_page_url();
-	$back = $back ? $back : home_url( '/' );
+	$back = function_exists( 'techstore_form_back_url' ) ? techstore_form_back_url() : techstore_withdraw_page_url();
 	wp_safe_redirect( add_query_arg( 'retragere', $token, remove_query_arg( array( 'retragere', 'comanda' ), $back ) ) . '#retragere' );
 	exit;
 }

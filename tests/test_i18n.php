@@ -459,9 +459,9 @@ function get_post_field() { return 'garantie'; }
 function get_the_ID() { return 5; }
 set_lang( 'hu' );
 $pages = techstore_legal_pages( 'hu' );
-check( 'legal HU: 9 pagini, titlurile în maghiară', count( $pages ) === 9 && 'Garancia' === $pages['garantie'][0] && 'Süti-szabályzat' === $pages['politica-de-cookies'][0] );
+check( 'legal HU: 10 pagini, titlurile în maghiară', count( $pages ) === 10 && 'Garancia' === $pages['garantie'][0] && 'Süti-szabályzat' === $pages['politica-de-cookies'][0] );
 $pages_en = techstore_legal_pages( 'en' );
-check( 'legal EN: 9 pagini', count( $pages_en ) === 9 && 'Warranty' === $pages_en['garantie'][0] );
+check( 'legal EN: 10 pagini', count( $pages_en ) === 10 && 'Warranty' === $pages_en['garantie'][0] );
 $ro_pages = techstore_legal_pages();
 check( 'legal RO: șabloanele românești neatinse', 'Garanție' === $ro_pages['garantie'][0] );
 $blocks = techstore_legal_to_blocks( $pages['garantie'][1] );
@@ -471,13 +471,14 @@ $wd_blocks = techstore_legal_to_blocks( $ro_pages['retragere-din-contract'][1] )
 check( 'retragere: formularul e bloc shortcode separat (nu în <p>)', str_contains( $wd_blocks, '<!-- wp:shortcode -->[techstore_retragere]<!-- /wp:shortcode -->' ) && ! str_contains( $wd_blocks, '<p>[techstore_retragere]' ) );
 check( 'termeni: rolul de comerciant și emitentul facturii', str_contains( $ro_pages['termeni-si-conditii'][1], '## 2. Rolul nostru în vânzare' ) && str_contains( $ro_pages['termeni-si-conditii'][1], 'emitentul facturii' ) && str_contains( $ro_pages['termeni-si-conditii'][1], '## 5. Anularea comenzii' ) );
 check( 'termeni EN/HU: aceleași secțiuni noi', str_contains( $pages_en['termeni-si-conditii'][1], '## 2. Our role in the sale' ) && str_contains( $pages['termeni-si-conditii'][1], '## 2. Szerepünk az értékesítésben' ) );
-$GLOBALS['opts']['legal_note_hide'] = false;
 $note_blocks = techstore_legal_to_blocks( $ro_pages['garantie'][1] );
-same( 'nota de început: rămâne cât timp opțiunea e oprită', techstore_legal_hide_note( $note_blocks ), $note_blocks );
-$GLOBALS['opts']['legal_note_hide'] = true;
-$hidden = techstore_legal_hide_note( $note_blocks );
-check( 'nota de început: ascunsă cu opțiunea pornită, restul neatins', ! str_contains( $hidden, 'ts-legal-note' ) && str_contains( $hidden, 'Garanția legală de conformitate' ) );
-$GLOBALS['opts']['legal_note_hide'] = false;
+$hidden      = techstore_legal_hide_note( $note_blocks );
+check( 'nota de început: nu se afișează niciodată, restul neatins', ! str_contains( $hidden, 'ts-legal-note' ) && ! str_contains( $hidden, 'Text de început' ) && str_contains( $hidden, 'Garanția legală de conformitate' ) );
+$rendered = '<p class="ts-legal-note wp-block-paragraph">Text de început generat de tema Tech Store. <span hidden>techstore-legal-template</span></p>' . "\n" . '<p class="wp-block-paragraph">Acești termeni</p>';
+same( 'nota de început: scoasă și din HTML deja randat (termenii de la checkout)', techstore_legal_hide_note( $rendered ), '<p class="wp-block-paragraph">Acești termeni</p>' );
+check( 'GDPR: pagina există în RO/EN/HU, cu drepturile și ANSPDCP', isset( $ro_pages['politica-gdpr'], $pages['politica-gdpr'], $pages_en['politica-gdpr'] ) && str_contains( $ro_pages['politica-gdpr'][1], 'Dreptul la portabilitate' ) && str_contains( $ro_pages['politica-gdpr'][1], 'ANSPDCP' ) );
+$tc_blocks = techstore_legal_to_blocks( $ro_pages['termeni-si-conditii'][1] );
+check( 'link automat: paranteza de după adresă nu intră în link', str_contains( $tc_blocks, 'href="https://anpc.ro/ce-este-sal/"' ) && ! str_contains( $tc_blocks, 'ce-este-sal/)"' ) );
 $ro_note = 'Text de început generat de tema Tech Store.';
 $stored  = techstore_legal_to_blocks( $ro_pages['garantie'][1] ); // pagina salvată în baza de date (română)
 $content = techstore_i18n_content( $stored );

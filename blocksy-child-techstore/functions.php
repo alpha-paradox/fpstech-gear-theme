@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '3.2.0' );
+define( 'TECHSTORE_VERSION', '3.3.0' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
@@ -38,6 +38,7 @@ require_once TECHSTORE_DIR . '/inc/footer.php';
 require_once TECHSTORE_DIR . '/inc/withdrawal.php';   // Retragerea online din contract (art. 11¹ OUG 34/2014).
 require_once TECHSTORE_DIR . '/inc/brands.php';
 require_once TECHSTORE_DIR . '/inc/contact.php';
+require_once TECHSTORE_DIR . '/inc/contact-form.php'; // Formularul de contact (trimite pe email).
 require_once TECHSTORE_DIR . '/inc/pricing.php';        // Formula prețului (aceeași ca în Excel): funcții pure.
 require_once TECHSTORE_DIR . '/inc/inventory-api.php';  // API de inventar (oprit implicit, cu token).
 
@@ -45,6 +46,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once TECHSTORE_DIR . '/inc/woocommerce.php';
 	require_once TECHSTORE_DIR . '/inc/configurator.php';
 	require_once TECHSTORE_DIR . '/inc/filters.php';
+	require_once TECHSTORE_DIR . '/inc/checkout-terms.php'; // Căsuța de termeni la finalizarea comenzii.
 }
 
 // Admin.

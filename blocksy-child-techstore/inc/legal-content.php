@@ -108,7 +108,7 @@ Nu răspundem pentru întârzieri sau imposibilitatea de a ne îndeplini obliga�
 
 ## 12. Datele personale
 
-Prelucrăm datele personale conform Regulamentului (UE) 2016/679 (GDPR). Detalii în [techstore_link slug="politica-de-confidentialitate" text="Politica de confidențialitate"] și în [techstore_link slug="politica-de-cookies" text="Politica de cookies"].
+Prelucrăm datele personale conform Regulamentului (UE) 2016/679 (GDPR). Detalii în [techstore_link slug="politica-de-confidentialitate" text="Politica de confidențialitate"], în [techstore_link slug="politica-gdpr" text="Politica GDPR"] (drepturile dumneavoastră și cum le exercitați) și în [techstore_link slug="politica-de-cookies" text="Politica de cookies"].
 
 ## 13. Soluționarea reclamațiilor
 
@@ -127,7 +127,7 @@ TXT
 	$pages['politica-de-confidentialitate'] = array(
 		'Politica de confidențialitate',
 		<<<'TXT'
-Această politică explică ce date personale colectăm, de ce le colectăm, cât timp le păstrăm și ce drepturi aveți, conform Regulamentului (UE) 2016/679 (GDPR).
+Această politică explică ce date personale colectăm, de ce le colectăm, cât timp le păstrăm și ce drepturi aveți, conform Regulamentului (UE) 2016/679 (GDPR). Cum vă exercitați drepturile găsiți în [techstore_link slug="politica-gdpr" text="Politica GDPR"].
 
 ## 1. Operatorul de date
 
@@ -171,6 +171,7 @@ Nu vindem datele dumneavoastră. Dacă unii furnizori de servicii prelucrează d
 - Datele comenzilor, retururilor și garanțiilor: pe durata garanției și a termenelor legale de prescripție.
 - Contul de client: până la ștergerea lui la cererea dumneavoastră.
 - Newsletter: până la dezabonare.
+- Mesajele trimise prin formularul de contact: cel mult 12 luni, apoi se șterg automat.
 - Cookie-uri: conform [techstore_link slug="politica-de-cookies" text="Politicii de cookies"].
 
 ## 6. Drepturile dumneavoastră
@@ -186,6 +187,55 @@ Folosim conexiune criptată (HTTPS), acces restricționat la date și furnizori 
 ## 8. Modificări
 
 Putem actualiza această politică. Versiunea curentă este întotdeauna publicată pe această pagină.
+
+Ultima actualizare: [techstore_data].
+TXT
+	);
+
+	$pages['politica-gdpr'] = array(
+		'Politica GDPR',
+		<<<'TXT'
+Această pagină explică, pe scurt, cum respectăm Regulamentul (UE) 2016/679 privind protecția datelor (GDPR), ce drepturi aveți și cum le puteți exercita. Ce date colectăm, de ce și cât timp le păstrăm găsiți în detaliu în [techstore_link slug="politica-de-confidentialitate" text="Politica de confidențialitate"], iar despre cookie-uri în [techstore_link slug="politica-de-cookies" text="Politica de cookies"].
+
+## 1. Operatorul de date
+
+[techstore_firma camp="name"], CUI [techstore_firma camp="cui"], [techstore_firma camp="address"]. Pentru orice întrebare sau cerere legată de datele personale: [techstore_firma camp="email"], telefon [techstore_firma camp="phone"].
+
+## 2. Principiile pe care le respectăm
+
+- Legalitate și transparență: prelucrăm date doar pe un temei legal și vă spunem ce facem cu ele.
+- Limitarea scopului: folosim datele doar pentru scopurile pentru care le-am colectat.
+- Minimizarea datelor: cerem doar datele necesare (de exemplu pentru livrare și facturare).
+- Exactitate: corectăm datele greșite imediat ce aflăm.
+- Stocare limitată: păstrăm datele doar cât este nevoie sau cât cere legea.
+- Integritate și confidențialitate: protejăm datele împotriva accesului neautorizat și a pierderii.
+
+## 3. Drepturile dumneavoastră
+
+- Dreptul de acces (art. 15): aflați ce date avem despre dumneavoastră și primiți o copie.
+- Dreptul la rectificare (art. 16): corectăm datele inexacte sau incomplete.
+- Dreptul la ștergere (art. 17): ștergem datele când nu mai sunt necesare, cu excepția celor pe care legea ne obligă să le păstrăm (de exemplu facturile).
+- Dreptul la restricționarea prelucrării (art. 18).
+- Dreptul la portabilitate (art. 20): primiți datele într-un format electronic folosit în mod obișnuit.
+- Dreptul de opoziție (art. 21), inclusiv față de marketingul direct, oricând.
+- Dreptul de a vă retrage consimțământul (art. 7), fără să fie afectată prelucrarea făcută înainte.
+- Dreptul de a nu face obiectul unei decizii bazate exclusiv pe prelucrarea automată (art. 22). Nu luăm astfel de decizii.
+
+## 4. Cum vă exercitați drepturile
+
+Trimiteți o cerere la [techstore_firma camp="email"] (de preferință cu subiectul „Cerere GDPR”) sau prin [techstore_link slug="contact" text="formularul de contact"]. Vă putem cere informații suplimentare pentru a vă confirma identitatea. Răspundem gratuit, în cel mult o lună; în cazuri complexe termenul se poate prelungi cu încă două luni, cu informarea dumneavoastră. Datele din contul de client le puteți modifica oricând și singur, din Contul meu.
+
+## 5. Securitatea datelor
+
+Site-ul folosește conexiune criptată (HTTPS). Accesul la date este limitat la persoanele care au nevoie de ele, iar datele cardului nu ajung la noi (plata cu cardul este procesată de [techstore_procesator]). Dacă apare o încălcare a securității datelor, o notificăm Autorității de supraveghere în cel mult 72 de ore și vă anunțăm direct dacă există un risc ridicat pentru drepturile dumneavoastră.
+
+## 6. Destinatari și transferuri
+
+Transmitem datele doar partenerilor necesari (curieri, procesatorul de plăți, furnizori de servicii IT și contabilitate), enumerați în [techstore_link slug="politica-de-confidentialitate" text="Politica de confidențialitate"]. Dacă un furnizor prelucrează date în afara Spațiului Economic European, ne asigurăm că există garanțiile cerute de GDPR.
+
+## 7. Plângeri
+
+Dacă considerați că drepturile v-au fost încălcate, vă rugăm să ne scrieți întâi, ca să putem remedia. Aveți oricând dreptul să depuneți o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP), B-dul G-ral. Gheorghe Magheru nr. 28-30, sector 1, București, www.dataprotection.ro.
 
 Ultima actualizare: [techstore_data].
 TXT
@@ -451,7 +501,7 @@ function techstore_legal_inline( $text ) {
 		}
 		$escaped = esc_html( $part );
 		$html   .= preg_replace_callback(
-			'#\b(https?://[^\s,]+?|www\.[a-z0-9.-]+\.[a-z]{2,})(?=[\s,]|\.?$|\.\s)#i',
+			'#\b(https?://[^\s,()]+?|www\.[a-z0-9.-]+\.[a-z]{2,})(?=[\s,)]|\.?$|\.\s)#i',
 			function ( $m ) {
 				$url = str_starts_with( $m[1], 'http' ) ? $m[1] : 'https://' . $m[1];
 				return '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener">' . $m[1] . '</a>';
@@ -594,17 +644,19 @@ function techstore_shortcode_processor() {
 }
 
 add_filter( 'the_content', 'techstore_legal_hide_note', 8 );
+add_filter( 'woocommerce_format_content', 'techstore_legal_hide_note', 99 ); // Termenii afișați în pagina de finalizare a comenzii.
 /**
- * Ascunde nota „Text de început generat de tema…” când proprietarul a confirmat textele.
- * Marcajul rămâne în conținutul salvat, deci tema poate actualiza în continuare paginile.
+ * Nota „Text de început generat de tema…” nu se afișează niciodată pe site (v3.3.0; înainte depindea
+ * de o bifă). Rămâne doar în conținutul salvat, ca reamintire în editor, împreună cu marcajul,
+ * deci tema poate actualiza în continuare paginile needitate.
  *
- * @param string $content Conținutul.
+ * @param string $content Conținutul (blocuri sau HTML deja randat).
  * @return string
  */
 function techstore_legal_hide_note( $content ) {
-	if ( ! is_string( $content ) || false === strpos( $content, 'ts-legal-note' ) || ! techstore_opt( 'legal_note_hide' ) ) {
+	if ( ! is_string( $content ) || false === strpos( $content, 'ts-legal-note' ) ) {
 		return $content;
 	}
-	$content = (string) preg_replace( '#<!-- wp:paragraph \{"className":"ts-legal-note"\} -->.*?<!-- /wp:paragraph -->#s', '', $content );
-	return (string) preg_replace( '#<p class="ts-legal-note">.*?</p>#s', '', $content );
+	$content = (string) preg_replace( '#<!-- wp:paragraph \{"className":"ts-legal-note"\} -->.*?<!-- /wp:paragraph -->\s*#s', '', $content );
+	return (string) preg_replace( '#<p[^>]*\bts-legal-note\b[^>]*>.*?</p>\s*#s', '', $content );
 }

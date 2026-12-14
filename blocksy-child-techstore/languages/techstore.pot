@@ -953,3 +953,104 @@ msgid "procesatorul de plăți"
 msgstr ""
 msgid "Politica de anulare a comenzii"
 msgstr ""
+
+msgid "Mesaje contact"
+msgstr ""
+
+msgid "Mesaj contact"
+msgstr ""
+
+msgid "Caută mesaje"
+msgstr ""
+
+msgid "Niciun mesaj."
+msgstr ""
+
+msgid "Întrebare despre un produs"
+msgstr ""
+
+msgid "Ofertă pentru o configurație PC"
+msgstr ""
+
+msgid "Comandă sau livrare"
+msgstr ""
+
+msgid "Retur sau garanție"
+msgstr ""
+
+msgid "Date personale (GDPR)"
+msgstr ""
+
+msgid "Altceva"
+msgstr ""
+
+msgid "Număr comandă (dacă e cazul)"
+msgstr ""
+
+msgid "Subiect"
+msgstr ""
+
+msgid "Mesajul dumneavoastră"
+msgstr ""
+
+msgid "Mesajul este prea scurt. Scrieți-ne câteva detalii."
+msgstr ""
+
+msgid "Bifați acordul pentru folosirea datelor, ca să vă putem răspunde."
+msgstr ""
+
+msgid "Mesajul nu a putut fi trimis. Vă rugăm să ne scrieți direct pe email."
+msgstr ""
+
+msgid "Prea multe mesaje trimise de la această conexiune. Încercați din nou peste o oră sau scrieți-ne direct pe email."
+msgstr ""
+
+msgid "Mesaj nou din formularul de contact %1$s, trimis la %2$s."
+msgstr ""
+
+msgid "Pagina"
+msgstr ""
+
+msgid "Clientul a fost de acord cu folosirea datelor pentru a primi răspuns (Politica de confidențialitate). Pentru a-i răspunde, folosiți „Răspunde” în acest email."
+msgstr ""
+
+msgid "[%1$s] %2$s – %3$s"
+msgstr ""
+
+msgid "Trimite-ne un mesaj"
+msgstr ""
+
+msgid "Mulțumim! Mesajul a fost trimis."
+msgstr ""
+
+msgid "Vă răspundem cât mai repede, de regulă în aceeași zi lucrătoare, la adresa de email indicată."
+msgstr ""
+
+msgid "Mesajul a fost înregistrat, dar emailul de notificare nu a plecat acum. Dacă este urgent, scrieți-ne la %s."
+msgstr ""
+
+msgid "Alegeți subiectul"
+msgstr ""
+
+msgid "Sunt de acord ca datele de mai sus să fie folosite pentru a-mi răspunde (detalii în %s)."
+msgstr ""
+
+msgid "Trimite mesajul"
+msgstr ""
+
+msgid "Câmpurile marcate cu * sunt obligatorii."
+msgstr ""
+
+msgid "Termenii și condițiile"
+msgstr ""
+
+msgid "Am citit și sunt de acord cu %s site-ului."
+msgstr ""
+
+msgid "Bifați căsuța de mai sus: pentru a plasa comanda trebuie să fiți de acord cu Termenii și condițiile."
+msgstr ""
+
+msgid "Politica GDPR"
+msgstr ""
+msgid "Mesajul clientului"
+msgstr ""

@@ -93,9 +93,9 @@ function techstore_contact_html() {
 	if ( ! $items ) {
 		// Vizitatorii nu văd nimic stricat; administratorul primește indicația.
 		if ( current_user_can( 'manage_options' ) ) {
-			return '<p class="ts-contact__empty">' . esc_html__( 'Completați telefonul și emailul în Tech Store → Setări → Contact și header; apar aici automat. (Mesajul îl vedeți doar dumneavoastră, ca administrator.)', 'techstore' ) . '</p>';
+			return '<p class="ts-contact__empty">' . esc_html__( 'Completați telefonul și emailul în Tech Store → Setări → Contact și header; apar aici automat. (Mesajul îl vedeți doar dumneavoastră, ca administrator.)', 'techstore' ) . '</p>' . apply_filters( 'techstore_contact_after_cards', '' );
 		}
-		return '';
+		return (string) apply_filters( 'techstore_contact_after_cards', '' );
 	}
 
 	ob_start();
@@ -120,7 +120,8 @@ function techstore_contact_html() {
 		<?php endforeach; ?>
 	</div>
 	<?php
-	return (string) ob_get_clean();
+	// Formularul de contact (inc/contact-form.php) se adaugă aici, sub carduri.
+	return (string) ob_get_clean() . apply_filters( 'techstore_contact_after_cards', '' );
 }
 
 add_shortcode( 'techstore_contact', 'techstore_contact_html' );

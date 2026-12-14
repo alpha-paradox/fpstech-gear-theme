@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TECHSTORE_MIGRATION_VERSION = '3.2.0';
+const TECHSTORE_MIGRATION_VERSION = '3.3.0';
 
 add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
 /**
@@ -27,7 +27,8 @@ add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
  *  - 2.5.0: pagina principală (banner „Asamblare PC” + FPS Brands);
  *  - 2.6.1: pagina Contact citește datele din setări (în loc de text fix);
  *  - 3.2.0: cerințele NETOPIA: paginile „Retragere din contract” și „Politica de anulare a comenzii”,
- *    textele legale actualizate (doar paginile încă generate de temă) și linkurile noi în meniul din footer.
+ *    textele legale actualizate (doar paginile încă generate de temă) și linkurile noi în meniul din footer;
+ *  - 3.3.0: pagina „Politica GDPR”, linkurile către ea din Termeni și Confidențialitate, linkul ANPC reparat.
  */
 function techstore_maybe_migrate() {
 	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
@@ -52,6 +53,9 @@ function techstore_maybe_migrate() {
 	// Pe o instalare nouă („0”) paginile legale le creează Configurarea inițială, nu migrarea.
 	if ( '0' !== $done && version_compare( $done, '3.2.0', '<' ) ) {
 		$notices[] = techstore_migrate_netopia_pages();
+	}
+	if ( '0' !== $done && version_compare( $done, '3.3.0', '<' ) ) {
+		$notices[] = techstore_migrate_gdpr_page();
 	}
 	if ( $notices ) {
 		update_option( 'techstore_migration_notice', $notices, false );
@@ -345,4 +349,26 @@ function techstore_footer_menu_add_pages( $slugs, $after = '' ) {
 		}
 	}
 	return $added;
+}
+
+/**
+ * 3.3.0 – pagina „Politica GDPR”: creată, legată din Termeni și Confidențialitate (paginile încă
+ * generate de temă se regenerează; revizia veche rămâne) și pusă în meniul din footer după
+ * „Politica de confidențialitate”.
+ *
+ * @return array{type:string, message:string}
+ */
+function techstore_migrate_gdpr_page() {
+	if ( ! function_exists( 'techstore_setup_legal' ) ) {
+		return array( 'type' => 'warning', 'message' => __( 'Versiunea 3.3.0: pagina „Politica GDPR” nu a putut fi creată automat. Rulați Tech Store → Configurare inițială → Pagini legale.', 'techstore' ) );
+	}
+	$summary = techstore_setup_legal();
+	$added   = techstore_footer_menu_add_pages( array( 'politica-gdpr' ), 'politica-de-confidentialitate' );
+	return array(
+		'type'    => 'success',
+		'message' => __( 'Versiunea 3.3.0: a fost adăugată pagina „Politica GDPR”, iar nota „Text de început…” nu mai apare pe site (nici în termenii de la finalizarea comenzii). Pagina Contact are acum formular, iar la finalizarea comenzii căsuța de termeni are text clar și mesaj de eroare vizibil.', 'techstore' )
+			. ' ' . $summary
+			/* translators: %d: numărul de linkuri */
+			. ' ' . sprintf( __( 'Linkuri noi în meniul din footer: %d.', 'techstore' ), $added ),
+	);
 }

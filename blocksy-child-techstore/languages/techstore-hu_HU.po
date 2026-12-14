@@ -954,3 +954,105 @@ msgid "procesatorul de plăți"
 msgstr "a fizetésfeldolgozó"
 msgid "Politica de anulare a comenzii"
 msgstr "Rendeléslemondási szabályzat"
+
+#. v3.3.0 – formular de contact, checkout, GDPR
+msgid "Mesaje contact"
+msgstr "Kapcsolatfelvételi üzenetek"
+
+msgid "Mesaj contact"
+msgstr "Kapcsolatfelvételi üzenet"
+
+msgid "Caută mesaje"
+msgstr "Üzenetek keresése"
+
+msgid "Niciun mesaj."
+msgstr "Nincs üzenet."
+
+msgid "Întrebare despre un produs"
+msgstr "Kérdés egy termékről"
+
+msgid "Ofertă pentru o configurație PC"
+msgstr "Árajánlat PC-konfigurációra"
+
+msgid "Comandă sau livrare"
+msgstr "Rendelés vagy szállítás"
+
+msgid "Retur sau garanție"
+msgstr "Visszaküldés vagy garancia"
+
+msgid "Date personale (GDPR)"
+msgstr "Személyes adatok (GDPR)"
+
+msgid "Altceva"
+msgstr "Egyéb"
+
+msgid "Număr comandă (dacă e cazul)"
+msgstr "Rendelésszám (ha van)"
+
+msgid "Subiect"
+msgstr "Tárgy"
+
+msgid "Mesajul dumneavoastră"
+msgstr "Az Ön üzenete"
+
+msgid "Mesajul este prea scurt. Scrieți-ne câteva detalii."
+msgstr "Az üzenet túl rövid. Kérjük, írjon néhány részletet."
+
+msgid "Bifați acordul pentru folosirea datelor, ca să vă putem răspunde."
+msgstr "Kérjük, jelölje be az adatai felhasználásához való hozzájárulást, hogy válaszolhassunk."
+
+msgid "Mesajul nu a putut fi trimis. Vă rugăm să ne scrieți direct pe email."
+msgstr "Az üzenetet nem sikerült elküldeni. Kérjük, írjon nekünk közvetlenül e-mailben."
+
+msgid "Prea multe mesaje trimise de la această conexiune. Încercați din nou peste o oră sau scrieți-ne direct pe email."
+msgstr "Túl sok üzenet érkezett erről a kapcsolatról. Próbálja újra egy óra múlva, vagy írjon nekünk közvetlenül e-mailben."
+
+msgid "Mesaj nou din formularul de contact %1$s, trimis la %2$s."
+msgstr "Új üzenet a(z) %1$s kapcsolatfelvételi űrlapjáról, elküldve: %2$s."
+
+msgid "Pagina"
+msgstr "Oldal"
+
+msgid "Clientul a fost de acord cu folosirea datelor pentru a primi răspuns (Politica de confidențialitate). Pentru a-i răspunde, folosiți „Răspunde” în acest email."
+msgstr "Az ügyfél hozzájárult adatai felhasználásához a válasz érdekében (Adatvédelmi tájékoztató). A válaszhoz használja ebben az e-mailben a „Válasz” gombot."
+
+msgid "[%1$s] %2$s – %3$s"
+msgstr "[%1$s] %2$s – %3$s"
+
+msgid "Trimite-ne un mesaj"
+msgstr "Küldjön nekünk üzenetet"
+
+msgid "Mulțumim! Mesajul a fost trimis."
+msgstr "Köszönjük! Az üzenetet elküldtük."
+
+msgid "Vă răspundem cât mai repede, de regulă în aceeași zi lucrătoare, la adresa de email indicată."
+msgstr "A lehető leghamarabb, általában még aznap (munkanapon) válaszolunk a megadott e-mail-címre."
+
+msgid "Mesajul a fost înregistrat, dar emailul de notificare nu a plecat acum. Dacă este urgent, scrieți-ne la %s."
+msgstr "Az üzenetet rögzítettük, de az értesítő e-mailt most nem sikerült elküldeni. Ha sürgős, írjon nekünk: %s."
+
+msgid "Alegeți subiectul"
+msgstr "Válasszon tárgyat"
+
+msgid "Sunt de acord ca datele de mai sus să fie folosite pentru a-mi răspunde (detalii în %s)."
+msgstr "Hozzájárulok, hogy a fenti adatokat a válaszadáshoz felhasználják (részletek: %s)."
+
+msgid "Trimite mesajul"
+msgstr "Üzenet küldése"
+
+msgid "Câmpurile marcate cu * sunt obligatorii."
+msgstr "A *-gal jelölt mezők kötelezőek."
+
+msgid "Termenii și condițiile"
+msgstr "általános szerződési feltételeit"
+
+msgid "Am citit și sunt de acord cu %s site-ului."
+msgstr "Elolvastam és elfogadom a weboldal %s."
+
+msgid "Bifați căsuța de mai sus: pentru a plasa comanda trebuie să fiți de acord cu Termenii și condițiile."
+msgstr "Jelölje be a fenti négyzetet: a rendelés leadásához el kell fogadnia az Általános szerződési feltételeket."
+
+msgid "Politica GDPR"
+msgstr "GDPR-szabályzat"
+msgid "Mesajul clientului"
+msgstr "Az ügyfél üzenete"

@@ -213,7 +213,7 @@ function techstore_system_checks() {
 	$add( techstore_opt( 'netopia_logo' ) ? 'ok' : 'warn', __( 'Sigla NETOPIA în footer', 'techstore' ), techstore_opt( 'netopia_logo' ) ? __( 'Setată.', 'techstore' ) : __( 'Lipsește. NETOPIA o cere pe site (Identitate vizuală din contul NETOPIA).', 'techstore' ), $compliance_url, __( 'Setează', 'techstore' ) );
 	$add( techstore_opt( 'anpc_sal_img' ) ? 'ok' : 'warn', __( 'Pictograma ANPC SAL', 'techstore' ), techstore_opt( 'anpc_sal_img' ) ? __( 'Setată, cu link către reclamatiisal.anpc.ro.', 'techstore' ) : __( 'Se afișează insigna text. Pentru verificarea NETOPIA, puneți pictograma oficială de pe anpc.ro (250 × 50 px).', 'techstore' ), $compliance_url, __( 'Setează', 'techstore' ) );
 	$legal_missing = array();
-	foreach ( array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-de-retur', 'retragere-din-contract', 'politica-de-anulare', 'livrare-si-plata' ) as $slug ) {
+	foreach ( array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-gdpr', 'politica-de-retur', 'retragere-din-contract', 'politica-de-anulare', 'livrare-si-plata' ) as $slug ) {
 		$page_id = function_exists( 'techstore_find_page' ) ? techstore_find_page( $slug ) : 0;
 		if ( ! $page_id || 'publish' !== get_post_status( $page_id ) ) {
 			$legal_missing[] = $slug;
@@ -226,10 +226,7 @@ function techstore_system_checks() {
 	if ( ! techstore_opt( 'withdraw_enabled' ) ) {
 		$legal_missing[] = __( 'formularul online de retragere este oprit', 'techstore' );
 	}
-	$add( $legal_missing ? 'warn' : 'ok', __( 'Pagini legale cerute de NETOPIA', 'techstore' ), $legal_missing ? __( 'Lipsesc: ', 'techstore' ) . implode( ', ', $legal_missing ) : __( 'Termeni, Confidențialitate (GDPR), Retur, Retragere din contract (formular online), Anulare, Livrare și plată – publicate.', 'techstore' ), admin_url( 'admin.php?page=techstore-setup' ), __( 'Configurare inițială', 'techstore' ) );
-	if ( ! techstore_opt( 'legal_note_hide' ) ) {
-		$add( 'warn', __( 'Nota „Text de început” pe paginile legale', 'techstore' ), __( 'Se vede pe site. După ce verificați textele, ascundeți-o din Tech Store → NETOPIA și ANPC, înainte de verificarea NETOPIA.', 'techstore' ), $compliance_url, __( 'Setări', 'techstore' ) );
-	}
+	$add( $legal_missing ? 'warn' : 'ok', __( 'Pagini legale cerute de NETOPIA', 'techstore' ), $legal_missing ? __( 'Lipsesc: ', 'techstore' ) . implode( ', ', $legal_missing ) : __( 'Termeni, Confidențialitate, GDPR, Retur, Retragere din contract (formular online), Anulare, Livrare și plată – publicate.', 'techstore' ), admin_url( 'admin.php?page=techstore-setup' ), __( 'Configurare inițială', 'techstore' ) );
 	if ( ! is_ssl() && 0 !== strpos( (string) get_option( 'home' ), 'https://' ) ) {
 		$add( 'error', __( 'Certificat SSL (HTTPS)', 'techstore' ), __( 'Adresa site-ului nu începe cu https://. NETOPIA cere HTTPS.', 'techstore' ), admin_url( 'options-general.php' ), __( 'Setări generale', 'techstore' ) );
 	}

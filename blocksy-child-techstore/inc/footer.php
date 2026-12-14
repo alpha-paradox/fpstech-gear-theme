@@ -29,7 +29,7 @@ function techstore_register_footer_menu() {
  * @return string[]
  */
 function techstore_footer_legal_slugs() {
-	return array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-de-cookies', 'politica-de-retur', 'retragere-din-contract', 'politica-de-anulare', 'livrare-si-plata', 'garantie', 'despre-noi', 'contact' );
+	return array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-gdpr', 'politica-de-cookies', 'politica-de-retur', 'retragere-din-contract', 'politica-de-anulare', 'livrare-si-plata', 'garantie', 'despre-noi', 'contact' );
 }
 
 add_filter(

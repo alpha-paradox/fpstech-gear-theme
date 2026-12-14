@@ -20,9 +20,9 @@ Tech Store → **NETOPIA și ANPC**:
 - **Sigla NETOPIA**: în contul NETOPIA, secțiunea **Identitate vizuală**, descărcați sigla. În WordPress: Media → Adaugă, încărcați-o, copiați „Adresa fișierului” și lipiți-o în câmpul „Sigla NETOPIA”. Apare în footer, la „Plăți securizate”, cu link către netopia-payments.com.
 - **Pictograma ANPC SAL**: descărcați pictograma oficială SAL de pe anpc.ro (250 × 50 px; după Ordinul ANPC 270/2026 duce la platforma națională reclamatiisal.anpc.ro, pictograma SOL nu mai e necesară). Încărcați-o în Media și lipiți adresa în „Pictograma ANPC SAL”. Până atunci, footer-ul arată o insignă text cu același link.
 
-## Pasul 3 – Citiți textele și ascundeți nota
+## Pasul 3 – Citiți textele
 
-Toate paginile legale au nota „Text de început generat de tema Tech Store. Verificați-l cu un jurist…”. NETOPIA respinge de obicei site-uri cu astfel de note. Citiți paginile (mai ales cele de mai jos), corectați ce nu corespunde realității, apoi bifați **Ascunde nota „Text de început…”** în Tech Store → NETOPIA și ANPC.
+De la v3.3.0, nota „Text de început generat de tema…” nu mai apare pe site (rămâne doar în editor, ca reamintire). Citiți totuși paginile (mai ales cele de mai jos) și corectați ce nu corespunde realității.
 
 De verificat în mod special:
 
@@ -44,14 +44,14 @@ De verificat în mod special:
 | 2 | Prețuri și moneda | prețuri în lei, cu TVA, pe card și în pagina produsului | tema (deja) |
 | 3 | Datele de contact complete (nume, CUI, adresă, telefon, email) | footer + Termeni (secțiunea 1) + Contact | tema, din Tech Store → Firmă (deja completate) |
 | 4 | Domeniu care nu e de risc | componente PC și periferice | – |
-| 5 | Termeni și condiții | pagina Termeni și condiții, legată și la finalizarea comenzii | tema |
+| 5 | Termeni și condiții | pagina Termeni și condiții; la finalizarea comenzii clientul trebuie să bifeze „Am citit și sunt de acord cu Termenii și condițiile site-ului”, altfel comanda nu se plasează și apare un mesaj roșu lângă căsuță | tema |
 | 6 | Entitatea juridică care vinde și emite factura, în Termeni | Termeni, secțiunea 1: „Vânzătorul produselor și emitentul facturii este …” | tema (nou în 3.2.0) |
 | 7 | Rolul firmei (comerciant / marketplace / intermediar …), în Termeni | Termeni, secțiunea 2 „Rolul nostru în vânzare”: comerciant, vânzător direct | tema (nou în 3.2.0) |
 | 8 | Politica de confidențialitate | pagina Politica de confidențialitate | tema |
 | 9 | Politica de livrare | pagina Livrare și plată | tema |
 | 10 | Politica de anulare a comenzii | pagina **Politica de anulare a comenzii** + Termeni, secțiunea 5 | tema (nou în 3.2.0) |
 | 11 | Modalitate online de retragere (art. 11¹ OUG 34/2014) | pagina **Retragere din contract**: butonul „Retrageți-vă din contract aici”, confirmarea „Confirmați retragerea”, confirmare pe email cu data și ora; link în footer, în Politica de retur și în pagina comenzii din „Contul meu” | tema (nou în 3.2.0) |
-| 12 | Politica GDPR | Politica de confidențialitate (scrisă după GDPR: operator, temeiuri, destinatari, durate, drepturi, ANSPDCP) | tema |
+| 12 | Politica GDPR | pagina **Politica GDPR** (drepturile și cum se exercită) + Politica de confidențialitate (ce date, de ce, cât timp) | tema (pagina GDPR nouă în 3.3.0) |
 | 13 | SSL (https) | https://fpstech-gear.ro | găzduirea (deja) |
 | Logo | Sigla NETOPIA | footer, „Plăți securizate” | **dumneavoastră**: Pasul 2 |
 | Logo | Măsurile ANPC (SAL) | footer, pictograma SAL → reclamatiisal.anpc.ro | **dumneavoastră**: Pasul 2 (pictograma oficială) |

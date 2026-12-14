@@ -1,6 +1,16 @@
-# Tech Store – temă copil Blocksy (v3.2.0)
+# Tech Store – temă copil Blocksy (v3.3.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.3.0 – Nota legală dispare, pagina GDPR, formular de contact, termenii la checkout
+
+- **Nota „Text de început generat de tema…”** nu mai apare nicăieri pe site: pe toate paginile legale, în toate limbile și în fereastra cu termenii de la finalizarea comenzii (`woocommerce_format_content`). Rămâne doar în conținutul salvat, ca reamintire în editor; bifa `legal_note_hide` din v3.2.0 a fost scoasă (nu mai e nevoie de ea).
+- **Pagina nouă „Politica GDPR”** (`politica-gdpr`, RO/EN/HU): operatorul, principiile, cele 8 drepturi (art. 7, 15–18, 20–22), cum se exercită (email / formular, termen o lună), securitate și incidente (72 h), destinatari, plângere la ANSPDCP. Legată din Termeni (secț. 12) și din Confidențialitate; în Confidențialitate s-a adăugat și păstrarea mesajelor de contact (12 luni).
+- **Formular de contact** (`inc/contact-form.php`): sub cardurile de pe pagina Contact (și `[techstore_formular_contact]`; dacă pagina Contact a fost editată fără `[techstore_contact]`, formularul se adaugă la final). Câmpuri: nume, email, telefon, număr comandă, subiect (listă), mesaj, acord cu Politica de confidențialitate. Mesajul pleacă pe email (`contact_form_email`, gol = emailul de contact), mereu în română, cu toate datele, limba paginii și `Reply-To` = clientul. Copie privată 12 luni în Tech Store → Mesaje contact (`ts_mesaj`), apoi ștergere automată. Câmp-capcană, 5 mesaje/oră/IP, fără nonce pentru vizitatori (cache).
+- **Finalizarea comenzii** (`inc/checkout-terms.php`, `assets/js/checkout.js`): textul căsuței devine „Am citit și sunt de acord cu Termenii și condițiile site-ului.” (doar dacă textul din WooCommerce nu a fost personalizat), căsuța nu e niciodată bifată din oficiu; fără bifă, la „Plasează comanda” apare un mesaj alb pe roșu chiar sub căsuță, căsuța se încadrează în roșu și pagina derulează la ea. Toate mesajele de eroare WooCommerce au acum contrast mare (roșu închis pe roz deschis, ~10:1) în ambele scheme.
+- Reparat: linkurile automate din paginile legale nu mai includ paranteza de după adresă (linkul ANPC din Termeni ducea la `…/ce-este-sal/)`). Redirecționarea după trimiterea formularelor revine pe pagina formularului (înainte, la formularul de contact, ducea la prima pagină).
+- **Migrare 3.3.0**: creează „Politica GDPR”, regenerează paginile legale încă generate de temă și pune GDPR în meniul din footer după „Politica de confidențialitate”.
+- Verificat pe WordPress local (fără WooCommerce): migrarea de pe 3.2.0, absența notei pe toate cele 10 pagini legale (RO/EN/HU), formularul de contact (validare, capcană, redirecționare, email interceptat: destinatar, subiect, Reply-To, text în română și de pe /hu/), traducerile EN/HU; căsuța de termeni într-o machetă de checkout cu scriptul și stilurile temei (mesaj, derulare, ștergerea erorii la bifare). Checkout-ul real WooCommerce nu a rulat local.
 
 ## v3.2.0 – Cerințele NETOPIA
 

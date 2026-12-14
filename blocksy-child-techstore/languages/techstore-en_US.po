@@ -954,3 +954,105 @@ msgid "procesatorul de plăți"
 msgstr "the payment processor"
 msgid "Politica de anulare a comenzii"
 msgstr "Order cancellation policy"
+
+#. v3.3.0 – formular de contact, checkout, GDPR
+msgid "Mesaje contact"
+msgstr "Contact messages"
+
+msgid "Mesaj contact"
+msgstr "Contact message"
+
+msgid "Caută mesaje"
+msgstr "Search messages"
+
+msgid "Niciun mesaj."
+msgstr "No messages."
+
+msgid "Întrebare despre un produs"
+msgstr "Question about a product"
+
+msgid "Ofertă pentru o configurație PC"
+msgstr "Quote for a PC build"
+
+msgid "Comandă sau livrare"
+msgstr "Order or delivery"
+
+msgid "Retur sau garanție"
+msgstr "Return or warranty"
+
+msgid "Date personale (GDPR)"
+msgstr "Personal data (GDPR)"
+
+msgid "Altceva"
+msgstr "Something else"
+
+msgid "Număr comandă (dacă e cazul)"
+msgstr "Order number (if applicable)"
+
+msgid "Subiect"
+msgstr "Subject"
+
+msgid "Mesajul dumneavoastră"
+msgstr "Your message"
+
+msgid "Mesajul este prea scurt. Scrieți-ne câteva detalii."
+msgstr "The message is too short. Please give us a few details."
+
+msgid "Bifați acordul pentru folosirea datelor, ca să vă putem răspunde."
+msgstr "Please tick the consent to the use of your data, so that we can reply."
+
+msgid "Mesajul nu a putut fi trimis. Vă rugăm să ne scrieți direct pe email."
+msgstr "The message could not be sent. Please write to us directly by email."
+
+msgid "Prea multe mesaje trimise de la această conexiune. Încercați din nou peste o oră sau scrieți-ne direct pe email."
+msgstr "Too many messages sent from this connection. Try again in an hour or write to us directly by email."
+
+msgid "Mesaj nou din formularul de contact %1$s, trimis la %2$s."
+msgstr "New message from the %1$s contact form, sent on %2$s."
+
+msgid "Pagina"
+msgstr "Page"
+
+msgid "Clientul a fost de acord cu folosirea datelor pentru a primi răspuns (Politica de confidențialitate). Pentru a-i răspunde, folosiți „Răspunde” în acest email."
+msgstr "The customer agreed to the use of their data in order to receive a reply (Privacy policy). To reply, use \"Reply\" in this email."
+
+msgid "[%1$s] %2$s – %3$s"
+msgstr "[%1$s] %2$s – %3$s"
+
+msgid "Trimite-ne un mesaj"
+msgstr "Send us a message"
+
+msgid "Mulțumim! Mesajul a fost trimis."
+msgstr "Thank you! Your message has been sent."
+
+msgid "Vă răspundem cât mai repede, de regulă în aceeași zi lucrătoare, la adresa de email indicată."
+msgstr "We will reply as soon as possible, usually on the same working day, to the email address you gave."
+
+msgid "Mesajul a fost înregistrat, dar emailul de notificare nu a plecat acum. Dacă este urgent, scrieți-ne la %s."
+msgstr "Your message has been recorded, but the notification email could not be sent right now. If it is urgent, write to us at %s."
+
+msgid "Alegeți subiectul"
+msgstr "Choose a subject"
+
+msgid "Sunt de acord ca datele de mai sus să fie folosite pentru a-mi răspunde (detalii în %s)."
+msgstr "I agree that the data above may be used to reply to me (details in the %s)."
+
+msgid "Trimite mesajul"
+msgstr "Send message"
+
+msgid "Câmpurile marcate cu * sunt obligatorii."
+msgstr "Fields marked with * are required."
+
+msgid "Termenii și condițiile"
+msgstr "terms and conditions"
+
+msgid "Am citit și sunt de acord cu %s site-ului."
+msgstr "I have read and agree to the website %s."
+
+msgid "Bifați căsuța de mai sus: pentru a plasa comanda trebuie să fiți de acord cu Termenii și condițiile."
+msgstr "Tick the box above: to place the order you must agree to the Terms and conditions."
+
+msgid "Politica GDPR"
+msgstr "GDPR policy"
+msgid "Mesajul clientului"
+msgstr "Customer's message"

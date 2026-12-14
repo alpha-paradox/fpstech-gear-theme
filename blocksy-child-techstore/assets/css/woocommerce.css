@@ -705,8 +705,81 @@ table.woocommerce-product-attributes,
 	color: var(--ts-text);
 }
 
-.woocommerce-error {
-	border-left-color: var(--ts-red);
+/* Erorile: contrast puternic în ambele scheme (text roșu închis pe fundal deschis, ~10:1). */
+.woocommerce-error,
+.woocommerce-notices-wrapper .woocommerce-error,
+.woocommerce-NoticeGroup .woocommerce-error,
+.wc-block-components-notice-banner.is-error {
+	background: #fff1f2;
+	border: 2px solid #dc2626;
+	border-left-width: 6px;
+	color: #7f1d1d;
+	font-weight: 600;
+}
+
+.woocommerce-error li,
+.woocommerce-error strong,
+.woocommerce-error a,
+.wc-block-components-notice-banner.is-error .wc-block-components-notice-banner__content {
+	color: #7f1d1d;
+}
+
+.woocommerce-error a {
+	text-decoration: underline;
+}
+
+.woocommerce-error::before {
+	color: #dc2626;
+}
+
+/* Căsuța de termeni la finalizarea comenzii */
+.woocommerce-terms-and-conditions-wrapper .woocommerce-form__label-for-checkbox {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	font-weight: 600;
+	color: var(--ts-text);
+}
+
+.woocommerce-terms-and-conditions-wrapper #terms {
+	flex: 0 0 auto;
+	width: 20px;
+	height: 20px;
+	margin-top: 2px;
+	accent-color: var(--ts-accent-solid);
+}
+
+.woocommerce-terms-and-conditions-wrapper .woocommerce-terms-and-conditions-link {
+	text-decoration: underline;
+}
+
+.woocommerce-terms-and-conditions-wrapper.ts-terms-invalid .validate-required {
+	padding: 12px 14px;
+	border: 2px solid #dc2626;
+	border-radius: var(--ts-radius-xs);
+	background: #fff1f2;
+}
+
+.woocommerce-terms-and-conditions-wrapper.ts-terms-invalid .validate-required,
+.woocommerce-terms-and-conditions-wrapper.ts-terms-invalid .woocommerce-form__label-for-checkbox,
+.woocommerce-terms-and-conditions-wrapper.ts-terms-invalid .woocommerce-terms-and-conditions-checkbox-text,
+.woocommerce-terms-and-conditions-wrapper.ts-terms-invalid .validate-required a {
+	color: #7f1d1d;
+}
+
+.woocommerce-terms-and-conditions-wrapper.ts-terms-invalid #terms {
+	outline: 3px solid #dc2626;
+	outline-offset: 2px;
+}
+
+.ts-terms-error {
+	margin: 8px 0 0;
+	padding: 10px 14px;
+	border-radius: var(--ts-radius-xs);
+	background: #b91c1c;
+	color: #fff;
+	font-weight: 700;
+	line-height: 1.45;
 }
 
 /* Progres livrare gratuită */

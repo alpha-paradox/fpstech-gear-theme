@@ -78,7 +78,7 @@ We are not liable for delays or for our inability to fulfil our obligations due 
 
 ## 12. Personal data
 
-We process personal data in accordance with Regulation (EU) 2016/679 (GDPR). Details in the [techstore_link slug="politica-de-confidentialitate" text="Privacy policy"] and in the [techstore_link slug="politica-de-cookies" text="Cookie policy"].
+We process personal data in accordance with Regulation (EU) 2016/679 (GDPR). Details in the [techstore_link slug="politica-de-confidentialitate" text="Privacy policy"], in the [techstore_link slug="politica-gdpr" text="GDPR policy"] (your rights and how to exercise them) and in the [techstore_link slug="politica-de-cookies" text="Cookie policy"].
 
 ## 13. Complaints
 
@@ -97,7 +97,7 @@ TXT
 	'politica-de-confidentialitate' => array(
 		'Privacy policy',
 		<<<'TXT'
-This policy explains what personal data we collect, why we collect it, how long we keep it and what rights you have, in accordance with Regulation (EU) 2016/679 (GDPR).
+This policy explains what personal data we collect, why we collect it, how long we keep it and what rights you have, in accordance with Regulation (EU) 2016/679 (GDPR). How to exercise your rights is explained in the [techstore_link slug="politica-gdpr" text="GDPR policy"].
 
 ## 1. The data controller
 
@@ -141,6 +141,7 @@ We do not sell your data. If some service providers process data outside the Eur
 - Order, return and warranty data: for the duration of the warranty and of the legal limitation periods.
 - Customer account: until you ask for it to be deleted.
 - Newsletter: until you unsubscribe.
+- Messages sent through the contact form: 12 months at most, then they are deleted automatically.
 - Cookies: as set out in the [techstore_link slug="politica-de-cookies" text="Cookie policy"].
 
 ## 6. Your rights
@@ -156,6 +157,55 @@ We use an encrypted connection (HTTPS), restricted access to data and trusted pr
 ## 8. Changes
 
 We may update this policy. The current version is always published on this page.
+
+Last updated: [techstore_data].
+TXT
+	),
+
+	'politica-gdpr' => array(
+		'GDPR policy',
+		<<<'TXT'
+This page explains briefly how we comply with Regulation (EU) 2016/679 on data protection (GDPR), what rights you have and how you can exercise them. What data we collect, why and how long we keep it is described in detail in the [techstore_link slug="politica-de-confidentialitate" text="Privacy policy"], and cookies in the [techstore_link slug="politica-de-cookies" text="Cookie policy"].
+
+## 1. The data controller
+
+[techstore_firma camp="name"], Tax ID [techstore_firma camp="cui"], [techstore_firma camp="address"]. For any question or request about personal data: [techstore_firma camp="email"], phone [techstore_firma camp="phone"].
+
+## 2. The principles we follow
+
+- Lawfulness and transparency: we process data only on a legal basis and we tell you what we do with it.
+- Purpose limitation: we use the data only for the purposes for which we collected it.
+- Data minimisation: we ask only for the data we need (for example for delivery and invoicing).
+- Accuracy: we correct wrong data as soon as we find out.
+- Storage limitation: we keep the data only as long as needed or as required by law.
+- Integrity and confidentiality: we protect the data against unauthorised access and loss.
+
+## 3. Your rights
+
+- Right of access (art. 15): find out what data we hold about you and receive a copy.
+- Right to rectification (art. 16): we correct inaccurate or incomplete data.
+- Right to erasure (art. 17): we delete the data when it is no longer needed, except data we must keep by law (for example invoices).
+- Right to restriction of processing (art. 18).
+- Right to data portability (art. 20): receive the data in a commonly used electronic format.
+- Right to object (art. 21), including to direct marketing, at any time.
+- Right to withdraw your consent (art. 7), without affecting processing carried out before.
+- Right not to be subject to a decision based solely on automated processing (art. 22). We do not take such decisions.
+
+## 4. How to exercise your rights
+
+Send a request to [techstore_firma camp="email"] (preferably with the subject "GDPR request") or through the [techstore_link slug="contact" text="contact form"]. We may ask for additional information to confirm your identity. We reply free of charge, within one month at most; in complex cases the deadline may be extended by two more months, and we will let you know. You can change the data in your customer account yourself at any time, in My account.
+
+## 5. Data security
+
+The website uses an encrypted connection (HTTPS). Access to data is limited to the people who need it, and card details never reach us (card payments are processed by [techstore_procesator]). If a personal data breach occurs, we notify the supervisory authority within 72 hours at most and we inform you directly if there is a high risk to your rights.
+
+## 6. Recipients and transfers
+
+We share data only with the partners we need (couriers, the payment processor, IT and accounting service providers), listed in the [techstore_link slug="politica-de-confidentialitate" text="Privacy policy"]. If a provider processes data outside the European Economic Area, we make sure the safeguards required by the GDPR are in place.
+
+## 7. Complaints
+
+If you believe your rights have been infringed, please write to us first so that we can fix it. You always have the right to lodge a complaint with the National Supervisory Authority for Personal Data Processing (ANSPDCP), B-dul G-ral. Gheorghe Magheru nr. 28-30, sector 1, Bucharest, www.dataprotection.ro.
 
 Last updated: [techstore_data].
 TXT
