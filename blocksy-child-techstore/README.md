@@ -1,6 +1,12 @@
-# Tech Store – temă copil Blocksy (v3.4.0)
+# Tech Store – temă copil Blocksy (v3.4.1)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.4.1 – Descrierile pentru Google ale paginilor legale noi, emailul pentru retururi
+
+- **Descrieri SEO**: verificat pe live după v3.4.0: la Politica GDPR, Cookies, Retragere din contract și Politica de anulare, Rank Math genera descrierea (meta description, Facebook, X) din nota „Text de început generat de tema…”, care e ascunsă doar la afișare. Acum descrierea e înlocuită cu textul paginii din `techstore_seo_page_texts()` (texte noi pentru `politica-gdpr`, `retragere-din-contract`, `politica-de-anulare`, traduse EN/HU) sau, dacă nu există, nota e scoasă (`techstore_seo_legal_note_description`, prioritatea 25, și în schema JSON-LD). O descriere scrisă manual în Rank Math nu e atinsă.
+- **Emailul pentru retururi**: câmpul nou `[techstore_firma camp="return_email"]` (setarea `withdraw_email`, altfel emailul de contact) apare în Politica de retur, Retragere din contract, Politica de anulare și în Termeni (propoziția despre retragere), în RO/EN/HU. Restul paginilor și formularul de contact folosesc emailul de contact. Migrarea 3.4.1 regenerează paginile legale încă generate de temă.
+- Teste noi în `tests/test_seo.php` (nota scoasă din descriere și din schema, descrieri proprii pentru paginile noi). Emailurile pe pagini verificate pe WordPress local; descrierea Rank Math nu a putut fi verificată local (Rank Math lipsește din mediul de test).
 
 ## v3.4.0 – Footer: „Informații” și „Legal”, pictograma oficială ANPC SAL, sigla NETOPIA
 

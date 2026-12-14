@@ -1060,3 +1060,15 @@ msgstr "Az ügyfél üzenete"
 #. v3.4.0 – footer
 msgid "Legal"
 msgstr "Jogi információk"
+
+#. v3.4.1 – descrieri SEO pagini legale noi
+msgid "Drepturile dumneavoastră privind datele personale (GDPR) și cum le exercitați: acces, rectificare, ștergere, portabilitate, opoziție."
+msgstr "Az Ön személyes adatokkal kapcsolatos jogai (GDPR) és gyakorlásuk módja: hozzáférés, helyesbítés, törlés, adathordozhatóság, tiltakozás."
+
+msgid "Retrageți-vă online din contract în 14 zile de la primirea produselor: formularul de retragere și confirmarea pe email."
+msgstr "Álljon el online a szerződéstől a termékek átvételétől számított 14 napon belül: elállási űrlap és e-mailes visszaigazolás."
+
+msgid "Cum anulați o comandă înainte și după expediere și cum se rambursează sumele plătite."
+msgstr "Hogyan mondhat le egy rendelést feladás előtt és után, és hogyan térítjük vissza a kifizetett összegeket."
+msgid "emailul pentru retururi"
+msgstr "visszaküldési e-mail-cím"

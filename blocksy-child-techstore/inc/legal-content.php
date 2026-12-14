@@ -92,7 +92,7 @@ Termenele și costurile de livrare sunt detaliate în pagina [techstore_link slu
 
 ## 8. Dreptul de retragere (retur)
 
-Consumatorii (persoane fizice) au dreptul de a se retrage din contract în termen de 14 zile calendaristice de la primirea produsului, fără a invoca un motiv, conform OUG nr. 34/2014. Vă puteți retrage online, direct de pe site, din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"] (butonul „Retrageți-vă din contract aici”), sau prin orice declarație neechivocă trimisă la [techstore_firma camp="email"]. Procedura este descrisă în [techstore_link slug="politica-de-retur" text="Politica de retur"].
+Consumatorii (persoane fizice) au dreptul de a se retrage din contract în termen de 14 zile calendaristice de la primirea produsului, fără a invoca un motiv, conform OUG nr. 34/2014. Vă puteți retrage online, direct de pe site, din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"] (butonul „Retrageți-vă din contract aici”), sau prin orice declarație neechivocă trimisă la [techstore_firma camp="return_email"]. Procedura este descrisă în [techstore_link slug="politica-de-retur" text="Politica de retur"].
 
 ## 9. Garanția
 
@@ -248,7 +248,7 @@ Dacă v-ați răzgândit sau produsul nu este ce vă așteptați, îl puteți re
 
 ## Cum returnați un produs
 
-- Anunțați-ne în termen de 14 zile de la primirea coletului. Cel mai simplu: online, din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"], cu butonul „Retrageți-vă din contract aici”; primiți imediat pe email confirmarea de primire. Ne puteți scrie și la [techstore_firma camp="email"] sau suna la [techstore_firma camp="phone"], precizând numărul comenzii și produsul returnat.
+- Anunțați-ne în termen de 14 zile de la primirea coletului. Cel mai simplu: online, din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"], cu butonul „Retrageți-vă din contract aici”; primiți imediat pe email confirmarea de primire. Ne puteți scrie și la [techstore_firma camp="return_email"] sau suna la [techstore_firma camp="phone"], precizând numărul comenzii și produsul returnat.
 - Trimiteți produsul în cel mult 14 zile de la notificare, la adresa: [techstore_firma camp="return_address"].
 - Produsul trebuie să fie complet (accesorii, manuale, cabluri), de preferință în ambalajul original, bine protejat pentru transport.
 
@@ -274,7 +274,7 @@ Dacă produsul a sosit defect sau deteriorat, anunțați-ne cât mai repede. Ace
 
 Modelul de mai jos (anexa la OUG nr. 34/2014) poate fi trimis pe email sau prin poștă. Nu este obligatoriu: formularul online din pagina [techstore_link slug="retragere-din-contract" text="Retragere din contract"] are același efect.
 
-Către [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="email"]:
+Către [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="return_email"]:
 
 Vă informez prin prezenta despre retragerea mea din contractul de vânzare a următoarelor produse: ………… Comandate la data de ………… / primite la data de ………… Numele consumatorului: ………… Adresa consumatorului: ………… Data: ………… Semnătura (doar dacă formularul este trimis pe hârtie).
 TXT
@@ -293,7 +293,7 @@ Conform OUG nr. 34/2014 (art. 11¹), vă puteți retrage online, direct de aici,
 - Trimiteți produsele în cel mult 14 zile de la declarație, la adresa: [techstore_firma camp="return_address"].
 - Rambursăm sumele plătite, inclusiv costul livrării inițiale standard, în cel mult 14 zile de la primirea declarației. Putem amâna rambursarea până primim produsele sau dovada expedierii lor.
 
-Termenul de retragere este respectat dacă trimiteți declarația înainte de expirarea lui. Vă puteți retrage și prin orice altă declarație neechivocă trimisă la [techstore_firma camp="email"]. Costuri, excepții și detalii: [techstore_link slug="politica-de-retur" text="Politica de retur"].
+Termenul de retragere este respectat dacă trimiteți declarația înainte de expirarea lui. Vă puteți retrage și prin orice altă declarație neechivocă trimisă la [techstore_firma camp="return_email"]. Costuri, excepții și detalii: [techstore_link slug="politica-de-retur" text="Politica de retur"].
 TXT
 	);
 
@@ -305,7 +305,7 @@ Această politică explică cum se poate anula o comandă plasată pe [techstore
 ## Anularea de către client, înainte de expediere
 
 - Puteți anula gratuit orice comandă până la predarea ei către curier.
-- Scrieți-ne la [techstore_firma camp="email"] sau sunați la [techstore_firma camp="phone"], cu numărul comenzii. Vă confirmăm anularea pe email.
+- Scrieți-ne la [techstore_firma camp="return_email"] sau sunați la [techstore_firma camp="phone"], cu numărul comenzii. Vă confirmăm anularea pe email.
 - Sistemele asamblate și configurate la cerere pot fi anulate gratuit până la începerea asamblării. După aceea vă contactăm pentru a găsi împreună o soluție.
 
 ## După expediere
@@ -331,7 +331,7 @@ O comandă cu plata online nefinalizată rămâne în așteptarea plății și p
 - Ordin de plată: rambursăm în contul din care s-a făcut plata, în cel mult 14 zile.
 - Ramburs la curier: dacă nu ați plătit nimic, nu este nimic de rambursat.
 
-Întrebări: [techstore_firma camp="email"], [techstore_firma camp="phone"]. Program: [techstore_firma camp="hours"].
+Întrebări: [techstore_firma camp="return_email"], [techstore_firma camp="phone"]. Program: [techstore_firma camp="hours"].
 TXT
 	);
 
@@ -518,7 +518,7 @@ function techstore_legal_inline( $text ) {
 
 add_shortcode( 'techstore_firma', 'techstore_shortcode_company' );
 /**
- * [techstore_firma camp="name|cui|reg|address|return_address|hours|phone|email|site"]
+ * [techstore_firma camp="name|cui|reg|address|return_address|hours|phone|email|return_email|site"]
  *
  * @param array $atts Atribute.
  * @return string
@@ -536,6 +536,7 @@ function techstore_shortcode_company( $atts ) {
 		'hours'          => __( 'programul', 'techstore' ),
 		'phone'          => __( 'telefonul', 'techstore' ),
 		'email'          => __( 'emailul', 'techstore' ),
+		'return_email'   => __( 'emailul pentru retururi', 'techstore' ),
 	);
 
 	switch ( $field ) {
@@ -544,6 +545,11 @@ function techstore_shortcode_company( $atts ) {
 		case 'phone':
 			$value = (string) techstore_opt( 'phone' );
 			return $value ? '<a href="' . esc_url( techstore_tel_url( $value ) ) . '">' . esc_html( $value ) . '</a>' : techstore_missing( $labels['phone'], 'general' );
+		case 'return_email':
+			// Retur, retragere și anulare: adresa din Tech Store → NETOPIA și ANPC, altfel emailul de contact.
+			$value = (string) techstore_opt( 'withdraw_email' );
+			$value = is_email( $value ) ? $value : (string) techstore_opt( 'email' );
+			return $value ? '<a href="' . esc_url( 'mailto:' . $value ) . '">' . esc_html( $value ) . '</a>' : techstore_missing( $labels['return_email'], 'compliance' );
 		case 'email':
 			$value = (string) techstore_opt( 'email' );
 			return $value ? '<a href="' . esc_url( 'mailto:' . $value ) . '">' . esc_html( $value ) . '</a>' : techstore_missing( $labels['email'], 'general' );

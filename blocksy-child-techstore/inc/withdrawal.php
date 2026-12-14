@@ -350,7 +350,7 @@ add_shortcode( 'techstore_retragere', 'techstore_withdraw_shortcode' );
  */
 function techstore_withdraw_shortcode() {
 	if ( ! techstore_withdraw_on() ) {
-		$email = (string) techstore_opt( 'email' );
+		$email = techstore_withdraw_shop_email();
 		return $email ? '<p>' . sprintf(
 			/* translators: %s: email */
 			esc_html__( 'Pentru retragerea din contract, scrieți-ne la %s.', 'techstore' ),

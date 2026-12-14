@@ -1060,3 +1060,15 @@ msgstr "Customer's message"
 #. v3.4.0 – footer
 msgid "Legal"
 msgstr "Legal"
+
+#. v3.4.1 – descrieri SEO pagini legale noi
+msgid "Drepturile dumneavoastră privind datele personale (GDPR) și cum le exercitați: acces, rectificare, ștergere, portabilitate, opoziție."
+msgstr "Your rights regarding personal data (GDPR) and how to exercise them: access, rectification, erasure, portability, objection."
+
+msgid "Retrageți-vă online din contract în 14 zile de la primirea produselor: formularul de retragere și confirmarea pe email."
+msgstr "Withdraw from the contract online within 14 days of receiving the products: the withdrawal form and the email confirmation."
+
+msgid "Cum anulați o comandă înainte și după expediere și cum se rambursează sumele plătite."
+msgstr "How to cancel an order before and after shipping and how the amounts paid are refunded."
+msgid "emailul pentru retururi"
+msgstr "returns email address"

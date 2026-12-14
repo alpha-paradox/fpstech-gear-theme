@@ -416,7 +416,19 @@ foreach ( array( 'rank_math/frontend/title', 'rank_math/frontend/description', '
 }
 check( 'robots: captare (1) + limbi (30) = două filtre', 2 === count( $GLOBALS['hooks']['rank_math/frontend/robots'] ) || 3 === count( $GLOBALS['hooks']['rank_math/frontend/robots'] ) );
 check( 'hreflang de rezervă + diagnostic în wp_head', ! empty( $GLOBALS['hooks']['wp_head'] ) );
-check( 'descrierea: rezerva (prio 20) și traducerea (prio 30) sunt două filtre', 2 === count( $GLOBALS['hooks']['rank_math/frontend/description'] ) );
+check( 'descrierea: rezerva (prio 20), nota legală (prio 25) și traducerea (prio 30) sunt trei filtre', 3 === count( $GLOBALS['hooks']['rank_math/frontend/description'] ) );
+
+// v3.4.1: nota „Text de început…” nu ajunge în descrierea pentru Google.
+$GLOBALS['conditions'] = array();
+$note = 'Text de început generat de tema Tech Store. Verificați-l cu un jurist și adaptați-l la modul real de lucru al firmei. techstore-legal-template';
+check( 'nota legală: recunoscută', techstore_seo_has_legal_note( $note ) && ! techstore_seo_has_legal_note( 'Termenii și condițiile magazinului' ) );
+same( 'nota legală: scoasă din descriere, restul păstrat', techstore_seo_strip_legal_note( $note . ' Această pagină explică drepturile.' ), 'Această pagină explică drepturile.' );
+same( 'nota legală: descriere fără notă neatinsă', techstore_seo_legal_note_description( 'Descriere scrisă manual.' ), 'Descriere scrisă manual.' );
+$schema = techstore_seo_legal_note_schema( array( '@graph' => array( array( '@type' => 'WebPage', 'description' => $note ) ) ) );
+check( 'nota legală: scoasă și din schema', ! techstore_seo_has_legal_note( (string) $schema['@graph'][0]['description'] ) );
+foreach ( array( 'politica-gdpr', 'retragere-din-contract', 'politica-de-anulare' ) as $slug ) {
+	check( "descriere SEO proprie: $slug", ! empty( techstore_seo_page_texts()[ $slug ]['desc'] ) );
+}
 
 echo $fail ? "\n$fail TESTE ESUATE\n" : "\nALL PASSED\n";
 exit( $fail ? 1 : 0 );

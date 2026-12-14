@@ -62,7 +62,7 @@ Delivery times and costs are detailed on the page [techstore_link slug="livrare-
 
 ## 8. Right of withdrawal (returns)
 
-Consumers (individuals) have the right to withdraw from the contract within 14 calendar days of receiving the product, without giving any reason, in accordance with Government Emergency Ordinance no. 34/2014. You can withdraw online, directly on the website, on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"] (the "Withdraw from the contract here" button), or by any unequivocal statement sent to [techstore_firma camp="email"]. The procedure is described in the [techstore_link slug="politica-de-retur" text="Returns policy"].
+Consumers (individuals) have the right to withdraw from the contract within 14 calendar days of receiving the product, without giving any reason, in accordance with Government Emergency Ordinance no. 34/2014. You can withdraw online, directly on the website, on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"] (the "Withdraw from the contract here" button), or by any unequivocal statement sent to [techstore_firma camp="return_email"]. The procedure is described in the [techstore_link slug="politica-de-retur" text="Returns policy"].
 
 ## 9. Warranty
 
@@ -218,7 +218,7 @@ If you have changed your mind or the product is not what you expected, you can r
 
 ## How to return a product
 
-- Let us know within 14 days of receiving the parcel. The easiest way: online, on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"], with the "Withdraw from the contract here" button; you immediately receive an acknowledgement of receipt by email. You can also write to us at [techstore_firma camp="email"] or call [techstore_firma camp="phone"], stating the order number and the product being returned.
+- Let us know within 14 days of receiving the parcel. The easiest way: online, on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"], with the "Withdraw from the contract here" button; you immediately receive an acknowledgement of receipt by email. You can also write to us at [techstore_firma camp="return_email"] or call [techstore_firma camp="phone"], stating the order number and the product being returned.
 - Send the product within 14 days at most of notifying us, to the address: [techstore_firma camp="return_address"].
 - The product must be complete (accessories, manuals, cables), preferably in its original packaging, well protected for transport.
 
@@ -244,7 +244,7 @@ If the product arrived defective or damaged, let us know as soon as possible. Th
 
 The model below (annex to Government Emergency Ordinance no. 34/2014) can be sent by email or by post. It is not mandatory: the online form on the page [techstore_link slug="retragere-din-contract" text="Withdrawal from the contract"] has the same effect.
 
-To [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="email"]:
+To [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="return_email"]:
 
 I hereby notify you of my withdrawal from the contract of sale of the following products: ………… Ordered on ………… / received on ………… Consumer's name: ………… Consumer's address: ………… Date: ………… Signature (only if the form is sent on paper).
 TXT
@@ -263,7 +263,7 @@ In accordance with Government Emergency Ordinance no. 34/2014 (art. 11¹), you c
 - Send the products within 14 days at most of the statement, to the address: [techstore_firma camp="return_address"].
 - We refund the amounts paid, including the standard initial delivery cost, within 14 days at most of receiving the statement. We may withhold the refund until we receive the products or proof that they have been sent.
 
-The withdrawal period is met if you send the statement before it expires. You can also withdraw by any other unequivocal statement sent to [techstore_firma camp="email"]. Costs, exceptions and details: [techstore_link slug="politica-de-retur" text="Returns policy"].
+The withdrawal period is met if you send the statement before it expires. You can also withdraw by any other unequivocal statement sent to [techstore_firma camp="return_email"]. Costs, exceptions and details: [techstore_link slug="politica-de-retur" text="Returns policy"].
 TXT
 	),
 
@@ -275,7 +275,7 @@ This policy explains how an order placed on [techstore_firma camp="site"] can be
 ## Cancellation by the customer, before shipping
 
 - You can cancel any order free of charge until it is handed over to the courier.
-- Write to us at [techstore_firma camp="email"] or call [techstore_firma camp="phone"], with the order number. We confirm the cancellation by email.
+- Write to us at [techstore_firma camp="return_email"] or call [techstore_firma camp="phone"], with the order number. We confirm the cancellation by email.
 - Systems assembled and configured on request can be cancelled free of charge until assembly starts. After that, we contact you to find a solution together.
 
 ## After shipping
@@ -301,7 +301,7 @@ An order whose online payment has not been completed stays pending payment and m
 - Bank transfer: we refund to the account the payment was made from, within 14 days at most.
 - Cash on delivery: if you have not paid anything, there is nothing to refund.
 
-Questions: [techstore_firma camp="email"], [techstore_firma camp="phone"]. Opening hours: [techstore_firma camp="hours"].
+Questions: [techstore_firma camp="return_email"], [techstore_firma camp="phone"]. Opening hours: [techstore_firma camp="hours"].
 TXT
 	),
 

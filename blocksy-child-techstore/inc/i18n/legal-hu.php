@@ -62,7 +62,7 @@ A szállítási határidőket és költségeket a [techstore_link slug="livrare-
 
 ## 8. Elállási jog (visszaküldés)
 
-A fogyasztók (magánszemélyek) a termék átvételétől számított 14 naptári napon belül indoklás nélkül elállhatnak a szerződéstől, a 34/2014. sz. sürgősségi kormányrendelet (OUG) értelmében. Online, közvetlenül a weboldalon is elállhat a [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon (a „Itt állhat el a szerződéstől” gombbal), vagy a [techstore_firma camp="email"] címre küldött bármilyen egyértelmű nyilatkozattal. Az eljárást a [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"] ismerteti.
+A fogyasztók (magánszemélyek) a termék átvételétől számított 14 naptári napon belül indoklás nélkül elállhatnak a szerződéstől, a 34/2014. sz. sürgősségi kormányrendelet (OUG) értelmében. Online, közvetlenül a weboldalon is elállhat a [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon (a „Itt állhat el a szerződéstől” gombbal), vagy a [techstore_firma camp="return_email"] címre küldött bármilyen egyértelmű nyilatkozattal. Az eljárást a [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"] ismerteti.
 
 ## 9. Garancia
 
@@ -218,7 +218,7 @@ Ha meggondolta magát, vagy a termék nem olyan, mint amire számított, az átv
 
 ## Hogyan küldhet vissza egy terméket
 
-- Értesítsen minket a csomag átvételétől számított 14 napon belül. A legegyszerűbb: online, az [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon, a „Itt állhat el a szerződéstől” gombbal; az átvételi visszaigazolást azonnal megkapja e-mailben. Írhat nekünk a [techstore_firma camp="email"] címre, vagy hívhatja a [techstore_firma camp="phone"] számot is, megadva a rendelésszámot és a visszaküldött terméket.
+- Értesítsen minket a csomag átvételétől számított 14 napon belül. A legegyszerűbb: online, az [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon, a „Itt állhat el a szerződéstől” gombbal; az átvételi visszaigazolást azonnal megkapja e-mailben. Írhat nekünk a [techstore_firma camp="return_email"] címre, vagy hívhatja a [techstore_firma camp="phone"] számot is, megadva a rendelésszámot és a visszaküldött terméket.
 - Küldje el a terméket az értesítéstől számított legfeljebb 14 napon belül erre a címre: [techstore_firma camp="return_address"].
 - A terméknek hiánytalannak kell lennie (tartozékok, kézikönyvek, kábelek), lehetőleg az eredeti csomagolásban, a szállításhoz megfelelően védve.
 
@@ -244,7 +244,7 @@ Ha a termék hibásan vagy sérülten érkezett, kérjük, minél előbb értes�
 
 Az alábbi minta (a 34/2014. sz. sürgősségi kormányrendelet melléklete) e-mailben vagy postán küldhető el. Nem kötelező: az [techstore_link slug="retragere-din-contract" text="Elállás a szerződéstől"] oldalon található online űrlap ugyanilyen hatályú.
 
-Címzett: [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="email"]:
+Címzett: [techstore_firma camp="name"], [techstore_firma camp="return_address"], [techstore_firma camp="return_email"]:
 
 Ezúton értesítem, hogy elállok az alábbi termékek adásvételi szerződésétől: ………… Megrendelés dátuma ………… / átvétel dátuma ………… A fogyasztó neve: ………… A fogyasztó címe: ………… Dátum: ………… Aláírás (csak ha az űrlapot papíron küldi).
 TXT
@@ -263,7 +263,7 @@ A 34/2014. sz. sürgősségi kormányrendelet (11¹. cikk) értelmében innen, o
 - Küldje el a termékeket a nyilatkozattól számított legfeljebb 14 napon belül erre a címre: [techstore_firma camp="return_address"].
 - A kifizetett összegeket, beleértve az eredeti normál szállítási költséget is, a nyilatkozat beérkezésétől számított legfeljebb 14 napon belül visszatérítjük. A visszatérítést visszatarthatjuk, amíg meg nem kapjuk a termékeket vagy a feladásuk igazolását.
 
-Az elállási határidő akkor teljesül, ha a nyilatkozatot a határidő lejárta előtt elküldi. Bármilyen más, a [techstore_firma camp="email"] címre küldött egyértelmű nyilatkozattal is elállhat. Költségek, kivételek és részletek: [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"].
+Az elállási határidő akkor teljesül, ha a nyilatkozatot a határidő lejárta előtt elküldi. Bármilyen más, a [techstore_firma camp="return_email"] címre küldött egyértelmű nyilatkozattal is elállhat. Költségek, kivételek és részletek: [techstore_link slug="politica-de-retur" text="Visszaküldési szabályzat"].
 TXT
 	),
 
@@ -275,7 +275,7 @@ Ez a szabályzat ismerteti, hogyan mondható le a [techstore_firma camp="site"] 
 ## Lemondás a vásárló részéről, feladás előtt
 
 - Bármely rendelést díjmentesen lemondhat, amíg át nem adtuk a futárnak.
-- Írjon nekünk a [techstore_firma camp="email"] címre, vagy hívja a [techstore_firma camp="phone"] számot, a rendelésszámmal. A lemondást e-mailben visszaigazoljuk.
+- Írjon nekünk a [techstore_firma camp="return_email"] címre, vagy hívja a [techstore_firma camp="phone"] számot, a rendelésszámmal. A lemondást e-mailben visszaigazoljuk.
 - Az egyedi igény szerint összeszerelt és konfigurált rendszerek az összeszerelés megkezdéséig díjmentesen lemondhatók. Ezt követően felvesszük Önnel a kapcsolatot, hogy közösen megoldást találjunk.
 
 ## Feladás után
@@ -301,7 +301,7 @@ Az a rendelés, amelynek online fizetése nem fejeződött be, fizetésre vár, 
 - Átutalás: arra a számlára térítünk vissza, amelyről a fizetés érkezett, legfeljebb 14 napon belül.
 - Utánvét: ha nem fizetett semmit, nincs mit visszatéríteni.
 
-Kérdések: [techstore_firma camp="email"], [techstore_firma camp="phone"]. Nyitvatartás: [techstore_firma camp="hours"].
+Kérdések: [techstore_firma camp="return_email"], [techstore_firma camp="phone"]. Nyitvatartás: [techstore_firma camp="hours"].
 TXT
 	),
 

@@ -1056,3 +1056,14 @@ msgid "Mesajul clientului"
 msgstr ""
 msgid "Legal"
 msgstr ""
+
+msgid "Drepturile dumneavoastră privind datele personale (GDPR) și cum le exercitați: acces, rectificare, ștergere, portabilitate, opoziție."
+msgstr ""
+
+msgid "Retrageți-vă online din contract în 14 zile de la primirea produselor: formularul de retragere și confirmarea pe email."
+msgstr ""
+
+msgid "Cum anulați o comandă înainte și după expediere și cum se rambursează sumele plătite."
+msgstr ""
+msgid "emailul pentru retururi"
+msgstr ""

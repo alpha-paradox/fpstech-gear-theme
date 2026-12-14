@@ -88,6 +88,76 @@ function techstore_seo_filter_title( $title ) {
 	return techstore_seo_translate_text( $title, true );
 }
 
+add_filter( 'rank_math/frontend/description', 'techstore_seo_legal_note_description', 25 );
+add_filter( 'rank_math/opengraph/facebook/og_description', 'techstore_seo_legal_note_description', 25 );
+add_filter( 'rank_math/opengraph/twitter/twitter_description', 'techstore_seo_legal_note_description', 25 );
+/**
+ * Descrierea generată automat de Rank Math din primul paragraf al unei pagini legale ar fi
+ * nota „Text de început generat de tema…” (ascunsă pe pagină, dar prezentă în conținutul salvat).
+ * O înlocuim cu descrierea paginii din techstore_seo_page_texts() sau, dacă nu există, o scoatem
+ * (Rank Math folosește atunci textul următor sau nimic). O descriere scrisă manual nu are nota.
+ *
+ * @param string $description Descrierea.
+ * @return string
+ */
+function techstore_seo_legal_note_description( $description ) {
+	if ( ! is_string( $description ) || ! techstore_seo_has_legal_note( $description ) ) {
+		return $description;
+	}
+	if ( is_singular( 'page' ) ) {
+		$slug  = (string) get_post_field( 'post_name', get_queried_object_id() );
+		$texts = techstore_seo_page_texts();
+		if ( ! empty( $texts[ $slug ]['desc'] ) ) {
+			return $texts[ $slug ]['desc'];
+		}
+	}
+	return techstore_seo_strip_legal_note( $description );
+}
+
+/**
+ * Textul conține nota paginilor legale (în orice limbă) sau marcajul ei?
+ *
+ * @param string $text Text.
+ * @return bool
+ */
+function techstore_seo_has_legal_note( $text ) {
+	return false !== strpos( $text, 'techstore-legal-template' ) || false !== strpos( $text, 'Text de început generat' );
+}
+
+/**
+ * Scoate nota și marcajul dintr-un text simplu.
+ *
+ * @param string $text Text.
+ * @return string
+ */
+function techstore_seo_strip_legal_note( $text ) {
+	$text = (string) preg_replace( '/Text de început generat de tema[^.]*\.(?:\s*Verificați-l[^.]*\.)?/u', '', $text );
+	$text = str_replace( 'techstore-legal-template', '', $text );
+	return trim( (string) preg_replace( '/\s+/u', ' ', $text ) );
+}
+
+add_filter( 'rank_math/json_ld', 'techstore_seo_legal_note_schema', 98 );
+/**
+ * Același lucru în schema (JSON-LD): nicio descriere cu nota paginilor legale.
+ *
+ * @param array $data Datele schemei.
+ * @return array
+ */
+function techstore_seo_legal_note_schema( $data ) {
+	if ( ! is_array( $data ) ) {
+		return $data;
+	}
+	array_walk_recursive(
+		$data,
+		function ( &$value ) {
+			if ( is_string( $value ) && techstore_seo_has_legal_note( $value ) ) {
+				$value = techstore_seo_legal_note_description( $value );
+			}
+		}
+	);
+	return $data;
+}
+
 add_filter( 'rank_math/frontend/description', 'techstore_seo_filter_description', 30 );
 /**
  * Descrierea meta, în limba paginii.
@@ -387,6 +457,21 @@ function techstore_seo_page_texts() {
 		'politica-de-cookies'          => array(
 			'title'   => '',
 			'desc'    => __( 'Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla.', 'techstore' ),
+			'keyword' => '',
+		),
+		'politica-gdpr'                => array(
+			'title'   => '',
+			'desc'    => __( 'Drepturile dumneavoastră privind datele personale (GDPR) și cum le exercitați: acces, rectificare, ștergere, portabilitate, opoziție.', 'techstore' ),
+			'keyword' => '',
+		),
+		'retragere-din-contract'       => array(
+			'title'   => '',
+			'desc'    => __( 'Retrageți-vă online din contract în 14 zile de la primirea produselor: formularul de retragere și confirmarea pe email.', 'techstore' ),
+			'keyword' => '',
+		),
+		'politica-de-anulare'          => array(
+			'title'   => '',
+			'desc'    => __( 'Cum anulați o comandă înainte și după expediere și cum se rambursează sumele plătite.', 'techstore' ),
 			'keyword' => '',
 		),
 	);
