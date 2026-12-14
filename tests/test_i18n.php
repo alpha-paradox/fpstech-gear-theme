@@ -478,7 +478,7 @@ $rendered = '<p class="ts-legal-note wp-block-paragraph">Text de început genera
 same( 'nota de început: scoasă și din HTML deja randat (termenii de la checkout)', techstore_legal_hide_note( $rendered ), '<p class="wp-block-paragraph">Acești termeni</p>' );
 check( 'GDPR: pagina există în RO/EN/HU, cu drepturile și ANSPDCP', isset( $ro_pages['politica-gdpr'], $pages['politica-gdpr'], $pages_en['politica-gdpr'] ) && str_contains( $ro_pages['politica-gdpr'][1], 'Dreptul la portabilitate' ) && str_contains( $ro_pages['politica-gdpr'][1], 'ANSPDCP' ) );
 $tc_blocks = techstore_legal_to_blocks( $ro_pages['termeni-si-conditii'][1] );
-check( 'link automat: paranteza de după adresă nu intră în link', str_contains( $tc_blocks, 'href="https://anpc.ro/ce-este-sal/"' ) && ! str_contains( $tc_blocks, 'ce-este-sal/)"' ) );
+check( 'link automat: paranteza de după adresă nu intră în link', str_contains( $tc_blocks, 'href="https://anpc.ro/sal/"' ) && ! str_contains( $tc_blocks, 'sal/)"' ) && str_contains( $tc_blocks, 'href="https://reclamatiisal.anpc.ro"' ) );
 $ro_note = 'Text de început generat de tema Tech Store.';
 $stored  = techstore_legal_to_blocks( $ro_pages['garantie'][1] ); // pagina salvată în baza de date (română)
 $content = techstore_i18n_content( $stored );

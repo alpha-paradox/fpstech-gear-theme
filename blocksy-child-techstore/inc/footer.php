@@ -97,31 +97,26 @@ function techstore_render_footer_info() {
 				</ul>
 			</div>
 
-			<div class="ts-footer__col">
-				<p class="ts-footer__title"><?php esc_html_e( 'Informații', 'techstore' ); ?></p>
-				<?php
-				if ( has_nav_menu( 'techstore_footer' ) ) {
-					wp_nav_menu(
-						array(
-							'theme_location' => 'techstore_footer',
-							'container'      => false,
-							'menu_class'     => 'ts-footer__links',
-							'depth'          => 1,
-							'fallback_cb'    => false,
-						)
-					);
-				} else {
-					echo '<ul class="ts-footer__links">';
-					foreach ( techstore_footer_legal_slugs() as $slug ) {
-						$page = get_page_by_path( $slug );
-						if ( $page && 'publish' === $page->post_status ) {
-							echo '<li><a href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( get_the_title( $page ) ) . '</a></li>';
-						}
-					}
-					echo '</ul>';
+			<?php
+			$groups = techstore_footer_link_groups();
+			$titles = array(
+				'info'  => __( 'Informații', 'techstore' ),
+				'legal' => __( 'Legal', 'techstore' ),
+			);
+			foreach ( $titles as $group => $title ) :
+				if ( empty( $groups[ $group ] ) ) {
+					continue;
 				}
 				?>
-			</div>
+				<div class="ts-footer__col ts-footer__col--<?php echo esc_attr( $group ); ?>">
+					<p class="ts-footer__title"><?php echo esc_html( $title ); ?></p>
+					<ul class="ts-footer__links">
+						<?php foreach ( $groups[ $group ] as $link ) : ?>
+							<li><a href="<?php echo esc_url( $link['url'] ); ?>"<?php echo $link['external'] ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $link['title'] ); ?></a></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			<?php endforeach; ?>
 
 			<div class="ts-footer__col">
 				<p class="ts-footer__title"><?php esc_html_e( 'Protecția consumatorului', 'techstore' ); ?></p>
@@ -148,24 +143,91 @@ function techstore_render_footer_info() {
 }
 
 /**
+ * Paginile de informații din footer (coloana „Informații”, în această ordine).
+ * Restul paginilor din meniul „Footer – Informații” (termeni, politici, retur…) merg în coloana „Legal”.
+ *
+ * @return string[]
+ */
+function techstore_footer_info_slugs() {
+	return array( 'contact', 'despre-noi', 'garantie', 'livrare-si-plata' );
+}
+
+/**
+ * Linkurile din footer, împărțite în „Informații” și „Legal”.
+ *
+ * Sursa e meniul din locația „Tech Store – footer informații” (Aspect → Meniuri), în ordinea lui;
+ * paginile din techstore_footer_info_slugs() trec la „Informații” (în ordinea de acolo), linkurile
+ * personalizate (nu pagini) tot la „Informații”, iar restul paginilor la „Legal”.
+ * Fără meniu: paginile publicate din techstore_footer_legal_slugs().
+ *
+ * @return array{info: array<int, array{url:string,title:string,external:bool}>, legal: array<int, array{url:string,title:string,external:bool}>}
+ */
+function techstore_footer_link_groups() {
+	$info_slugs = techstore_footer_info_slugs();
+	$info       = array();
+	$legal      = array();
+	$custom     = array();
+	$home_host  = wp_parse_url( home_url(), PHP_URL_HOST );
+
+	$add = function ( $slug, $link ) use ( $info_slugs, &$info, &$legal ) {
+		$pos = array_search( $slug, $info_slugs, true );
+		if ( false !== $pos ) {
+			$info[ (int) $pos ] = $link;
+		} else {
+			$legal[] = $link;
+		}
+	};
+
+	$locations = get_nav_menu_locations();
+	$items     = ! empty( $locations['techstore_footer'] ) ? wp_get_nav_menu_items( (int) $locations['techstore_footer'] ) : false;
+	if ( $items ) {
+		foreach ( $items as $item ) {
+			if ( ! empty( $item->menu_item_parent ) ) {
+				continue; // Doar primul nivel.
+			}
+			$link = array(
+				'url'      => (string) $item->url,
+				'title'    => (string) apply_filters( 'the_title', $item->title, $item->ID ),
+				'external' => '_blank' === $item->target || ( wp_parse_url( (string) $item->url, PHP_URL_HOST ) && wp_parse_url( (string) $item->url, PHP_URL_HOST ) !== $home_host ),
+			);
+			if ( 'post_type' === $item->type && 'page' === $item->object ) {
+				$add( (string) get_post_field( 'post_name', (int) $item->object_id ), $link );
+			} else {
+				$custom[] = $link;
+			}
+		}
+	} else {
+		foreach ( techstore_footer_legal_slugs() as $slug ) {
+			$page = get_page_by_path( $slug );
+			if ( $page && 'publish' === $page->post_status ) {
+				$add( $slug, array( 'url' => (string) get_permalink( $page ), 'title' => get_the_title( $page ), 'external' => false ) );
+			}
+		}
+	}
+	ksort( $info );
+	return array(
+		'info'  => array_merge( array_values( $info ), $custom ),
+		'legal' => $legal,
+	);
+}
+
+/**
  * Protecția consumatorului și plățile: pictograma ANPC SAL (Ordinul ANPC 449/2022, modificat prin
- * Ordinul 270/2026: 250 × 50 px, link către reclamatiisal.anpc.ro), linkul de retragere din contract
+ * Ordinul 270/2026: pictograma oficială, link către reclamatiisal.anpc.ro), linkul de retragere din contract
  * și sigla NETOPIA. Imaginile oficiale se încarcă în Media și se setează în Tech Store → NETOPIA și ANPC.
  */
 function techstore_footer_badges() {
+	// Pictograma oficială ANPC (descărcată de pe anpc.ro/sal, inclusă în temă); o imagine din Media o poate înlocui.
 	$sal_img  = (string) techstore_opt( 'anpc_sal_img' );
+	$sal_img  = $sal_img ? $sal_img : TECHSTORE_URI . '/assets/img/anpc-sal.png';
 	$sal_text = __( 'ANPC – Soluționarea alternativă a litigiilor', 'techstore' );
 	?>
 	<div class="ts-footer__badges">
-		<a class="ts-sal<?php echo $sal_img ? ' ts-sal--img' : ''; ?>" href="https://reclamatiisal.anpc.ro/" target="_blank" rel="noopener nofollow"<?php echo $sal_img ? '' : ' aria-label="' . esc_attr( $sal_text ) . '"'; ?>>
-			<?php if ( $sal_img ) : ?>
-				<img src="<?php echo esc_url( $sal_img ); ?>" width="250" height="50" alt="<?php echo esc_attr( $sal_text ); ?>" loading="lazy" decoding="async">
-			<?php else : ?>
-				<strong>ANPC</strong><span><?php esc_html_e( 'Soluționarea alternativă a litigiilor (SAL)', 'techstore' ); ?></span>
-			<?php endif; ?>
+		<a class="ts-sal ts-sal--img" href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener nofollow">
+			<img src="<?php echo esc_url( $sal_img ); ?>" width="201" height="50" alt="<?php echo esc_attr( $sal_text ); ?>" loading="lazy" decoding="async">
 		</a>
 		<p class="ts-footer__minor">
-			<a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener nofollow"><?php esc_html_e( 'Ce este SAL?', 'techstore' ); ?></a>
+			<a href="https://anpc.ro/sal/" target="_blank" rel="noopener nofollow"><?php esc_html_e( 'Ce este SAL?', 'techstore' ); ?></a>
 			<?php
 			$withdraw = function_exists( 'techstore_withdraw_page_url' ) && techstore_withdraw_on() ? techstore_withdraw_page_url() : '';
 			if ( $withdraw ) :
@@ -176,6 +238,7 @@ function techstore_footer_badges() {
 	</div>
 	<?php
 	$logo = (string) techstore_opt( 'netopia_logo' );
+	$logo = $logo ? $logo : techstore_netopia_plugin_logo();
 	if ( $logo ) :
 		$link = (string) techstore_opt( 'netopia_link' );
 		$img  = '<img src="' . esc_url( $logo ) . '" alt="' . esc_attr__( 'Plăți securizate prin NETOPIA Payments', 'techstore' ) . '" loading="lazy" decoding="async">';
@@ -193,6 +256,30 @@ function techstore_footer_badges() {
 	<?php endif; ?>
 	<p class="ts-footer__pay"><?php echo techstore_icon( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Card, ramburs, transfer bancar', 'techstore' ); ?></p>
 	<?php
+}
+
+/**
+ * Sigla NETOPIA livrată de pluginul oficial „NETOPIA Payments” (img/netopiapayments.gif), dacă pluginul
+ * e activ. Folosită în footer până când proprietarul pune sigla din contul NETOPIA (Identitate vizuală).
+ *
+ * @return string Adresa imaginii sau șir gol.
+ */
+function techstore_netopia_plugin_logo() {
+	if ( ! defined( 'WP_PLUGIN_DIR' ) ) {
+		return '';
+	}
+	$folder = 'netopia-payments-payment-gateway';
+	$active = false;
+	foreach ( (array) get_option( 'active_plugins', array() ) as $plugin ) {
+		if ( 0 === strpos( (string) $plugin, $folder . '/' ) ) {
+			$active = true;
+			break;
+		}
+	}
+	if ( ! $active || ! is_readable( WP_PLUGIN_DIR . '/' . $folder . '/img/netopiapayments.gif' ) ) {
+		return '';
+	}
+	return plugins_url( $folder . '/img/netopiapayments.gif' );
 }
 
 /**

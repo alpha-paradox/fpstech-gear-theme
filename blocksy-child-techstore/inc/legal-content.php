@@ -114,7 +114,7 @@ Prelucrăm datele personale conform Regulamentului (UE) 2016/679 (GDPR). Detalii
 
 Pentru orice problemă, vă rugăm să ne contactați întâi la [techstore_firma camp="email"] sau la [techstore_firma camp="phone"]. Răspundem în cel mult 30 de zile, de regulă mult mai repede.
 
-Dacă nu ajungem la o soluție, vă puteți adresa Autorității Naționale pentru Protecția Consumatorilor (ANPC), inclusiv prin procedura de Soluționare Alternativă a Litigiilor (SAL), pe platforma https://reclamatiisal.anpc.ro/ (detalii: https://anpc.ro/ce-este-sal/).
+Dacă nu ajungem la o soluție, vă puteți adresa Autorității Naționale pentru Protecția Consumatorilor (ANPC), inclusiv prin procedura de Soluționare Alternativă a Litigiilor (SAL), pe platforma https://reclamatiisal.anpc.ro (detalii: https://anpc.ro/sal/).
 
 ## 14. Legea aplicabilă
 

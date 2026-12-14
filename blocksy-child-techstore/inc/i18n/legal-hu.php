@@ -84,7 +84,7 @@ A személyes adatokat az (EU) 2016/679 rendelet (GDPR) szerint kezeljük. Részl
 
 Bármilyen probléma esetén kérjük, először a [techstore_firma camp="email"] címen vagy a [techstore_firma camp="phone"] telefonszámon keressen meg minket. Legfeljebb 30 napon belül válaszolunk, általában jóval hamarabb.
 
-Ha nem jutunk megoldásra, fordulhat az Országos Fogyasztóvédelmi Hatósághoz (ANPC), beleértve az Alternatív Vitarendezési (SAL) eljárást is, a https://reclamatiisal.anpc.ro/ platformon (részletek: https://anpc.ro/ce-este-sal/).
+Ha nem jutunk megoldásra, fordulhat az Országos Fogyasztóvédelmi Hatósághoz (ANPC), beleértve az Alternatív Vitarendezési (SAL) eljárást is, a https://reclamatiisal.anpc.ro platformon (részletek: https://anpc.ro/sal/).
 
 ## 14. Irányadó jog
 

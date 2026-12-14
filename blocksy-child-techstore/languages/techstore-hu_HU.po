@@ -1056,3 +1056,7 @@ msgid "Politica GDPR"
 msgstr "GDPR-szabályzat"
 msgid "Mesajul clientului"
 msgstr "Az ügyfél üzenete"
+
+#. v3.4.0 – footer
+msgid "Legal"
+msgstr "Jogi információk"

@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TECHSTORE_MIGRATION_VERSION = '3.3.0';
+const TECHSTORE_MIGRATION_VERSION = '3.4.0';
 
 add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
 /**
@@ -28,7 +28,8 @@ add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
  *  - 2.6.1: pagina Contact citește datele din setări (în loc de text fix);
  *  - 3.2.0: cerințele NETOPIA: paginile „Retragere din contract” și „Politica de anulare a comenzii”,
  *    textele legale actualizate (doar paginile încă generate de temă) și linkurile noi în meniul din footer;
- *  - 3.3.0: pagina „Politica GDPR”, linkurile către ea din Termeni și Confidențialitate, linkul ANPC reparat.
+ *  - 3.3.0: pagina „Politica GDPR”, linkurile către ea din Termeni și Confidențialitate, linkul ANPC reparat;
+ *  - 3.4.0: linkurile ANPC din paginile legale (anpc.ro/ce-este-sal/ nu mai există: acum anpc.ro/sal/).
  */
 function techstore_maybe_migrate() {
 	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
@@ -56,6 +57,13 @@ function techstore_maybe_migrate() {
 	}
 	if ( '0' !== $done && version_compare( $done, '3.3.0', '<' ) ) {
 		$notices[] = techstore_migrate_gdpr_page();
+	}
+	if ( '0' !== $done && version_compare( $done, '3.4.0', '<' ) && function_exists( 'techstore_setup_legal' ) ) {
+		techstore_setup_legal(); // Regenerează doar paginile legale încă generate de temă.
+		$notices[] = array(
+			'type'    => 'success',
+			'message' => __( 'Versiunea 3.4.0: footer-ul are acum coloanele „Informații” (Contact, Despre noi, Garanție, Livrare și plată) și „Legal”, pictograma oficială ANPC SAL cu link către reclamatiisal.anpc.ro și sigla NETOPIA; linkurile ANPC din paginile legale au fost actualizate.', 'techstore' ),
+		);
 	}
 	if ( $notices ) {
 		update_option( 'techstore_migration_notice', $notices, false );

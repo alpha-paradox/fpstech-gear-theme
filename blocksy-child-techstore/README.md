@@ -1,6 +1,14 @@
-# Tech Store – temă copil Blocksy (v3.3.0)
+# Tech Store – temă copil Blocksy (v3.4.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.4.0 – Footer: „Informații” și „Legal”, pictograma oficială ANPC SAL, sigla NETOPIA
+
+- **Footer cu 5 coloane**: firmă și contact · Magazin · **Informații** (Contact, Despre noi, Garanție, Livrare și plată, în această ordine) · **Legal** (Termeni, Confidențialitate, GDPR, Cookies, Retur, Retragere din contract, Anulare) · Protecția consumatorului. Linkurile vin în continuare din meniul „Footer – Informații” (Aspect → Meniuri): paginile din `techstore_footer_info_slugs()` și linkurile personalizate merg la „Informații”, restul paginilor la „Legal”. Pe ecrane mai mici: 3, 2, apoi o coloană.
+- **Pictograma oficială ANPC SAL** (`assets/img/anpc-sal.png`, descărcată de pe anpc.ro/sal – „PICTOGRAMA SAL ONLINE”, 201 × 50 px, afișată la mărimea ei) cu link către `https://reclamatiisal.anpc.ro`. Setarea `anpc_sal_img` o poate înlocui. Pictograma SOL nu se mai pune: Ordinul ANPC 270/2026 a scos-o, platforma europeană SOL fiind închisă.
+- **Linkuri ANPC reparate**: `anpc.ro/ce-este-sal/` răspunde acum 404; „Ce este SAL?” din footer și textele din Termeni (RO/EN/HU) duc la `https://anpc.ro/sal/`. Migrarea 3.4.0 regenerează paginile legale încă generate de temă.
+- **Sigla NETOPIA**: dacă nu e setată una în Tech Store → NETOPIA și ANPC, footer-ul folosește sigla din pluginul oficial NETOPIA Payments (`img/netopiapayments.gif`, cât timp pluginul e activ), pe fundal alb.
+- Verificat pe WordPress local: migrarea, coloanele (desktop 1366 px și telefon 375 px), pictograma și sigla implicite, linkurile din Termeni.
 
 ## v3.3.0 – Nota legală dispare, pagina GDPR, formular de contact, termenii la checkout
 

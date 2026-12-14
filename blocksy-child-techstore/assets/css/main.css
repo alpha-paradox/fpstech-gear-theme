@@ -708,8 +708,8 @@ h1, h2, h3, h4, h5, h6 {
 	margin-inline: auto;
 	padding-block: clamp(40px, 6vw, 64px) 32px;
 	display: grid;
-	grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
-	gap: 32px;
+	grid-template-columns: 1.3fr 0.9fr 0.9fr 1.1fr 1.2fr;
+	gap: 28px;
 }
 
 .ts-footer__name {
@@ -842,9 +842,10 @@ h1, h2, h3, h4, h5, h6 {
 
 .ts-footer .ts-sal--img img {
 	display: block;
-	width: 250px;
+	width: auto;
 	max-width: 100%;
-	height: auto;
+	height: 50px;
+	border-radius: 4px;
 }
 
 .ts-footer__minor {
@@ -858,6 +859,14 @@ h1, h2, h3, h4, h5, h6 {
 
 .ts-footer__netopia {
 	margin-bottom: 12px;
+}
+
+.ts-footer__netopia a,
+.ts-footer__netopia > img {
+	display: inline-flex;
+	padding: 8px 12px;
+	border-radius: var(--ts-radius-xs);
+	background: #fff; /* siglele de plată sunt făcute pentru fundal deschis */
 }
 
 .ts-footer__netopia img {
@@ -891,6 +900,10 @@ h1, h2, h3, h4, h5, h6 {
 /* Rândul „Copyright © …” din footer-ul Blocksy: dublura copyright-ului de mai sus */
 .ts-hide-blocksy-copyright #footer [data-row="bottom"] {
 	display: none;
+}
+
+@media (max-width: 1200px) {
+	.ts-footer__inner { grid-template-columns: repeat(3, 1fr); }
 }
 
 @media (max-width: 960px) {

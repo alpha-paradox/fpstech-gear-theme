@@ -84,7 +84,7 @@ We process personal data in accordance with Regulation (EU) 2016/679 (GDPR). Det
 
 For any problem, please contact us first at [techstore_firma camp="email"] or at [techstore_firma camp="phone"]. We reply within 30 days at the most, usually much faster.
 
-If we cannot reach a solution, you may contact the National Authority for Consumer Protection (ANPC), including through the Alternative Dispute Resolution (SAL) procedure, on the platform https://reclamatiisal.anpc.ro/ (details: https://anpc.ro/ce-este-sal/).
+If we cannot reach a solution, you may contact the National Authority for Consumer Protection (ANPC), including through the Alternative Dispute Resolution (SAL) procedure, on the platform https://reclamatiisal.anpc.ro (details: https://anpc.ro/sal/).
 
 ## 14. Governing law
 

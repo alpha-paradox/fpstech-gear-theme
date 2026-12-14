@@ -1056,3 +1056,7 @@ msgid "Politica GDPR"
 msgstr "GDPR policy"
 msgid "Mesajul clientului"
 msgstr "Customer's message"
+
+#. v3.4.0 – footer
+msgid "Legal"
+msgstr "Legal"

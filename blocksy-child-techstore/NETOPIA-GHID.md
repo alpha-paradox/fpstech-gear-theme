@@ -17,8 +17,8 @@ NETOPIA verifică site-ul înainte să activeze plata cu cardul. Lista lor are d
 
 Tech Store → **NETOPIA și ANPC**:
 
-- **Sigla NETOPIA**: în contul NETOPIA, secțiunea **Identitate vizuală**, descărcați sigla. În WordPress: Media → Adaugă, încărcați-o, copiați „Adresa fișierului” și lipiți-o în câmpul „Sigla NETOPIA”. Apare în footer, la „Plăți securizate”, cu link către netopia-payments.com.
-- **Pictograma ANPC SAL**: descărcați pictograma oficială SAL de pe anpc.ro (250 × 50 px; după Ordinul ANPC 270/2026 duce la platforma națională reclamatiisal.anpc.ro, pictograma SOL nu mai e necesară). Încărcați-o în Media și lipiți adresa în „Pictograma ANPC SAL”. Până atunci, footer-ul arată o insignă text cu același link.
+- **Sigla NETOPIA**: în contul NETOPIA, secțiunea **Identitate vizuală**, descărcați sigla. În WordPress: Media → Adaugă, încărcați-o, copiați „Adresa fișierului” și lipiți-o în câmpul „Sigla NETOPIA”. Apare în footer, la „Plăți securizate”, cu link către netopia-payments.com. Până o puneți, footer-ul folosește sigla mică din pluginul NETOPIA Payments.
+- **Pictograma ANPC SAL**: de la v3.4.0 e inclusă în temă (fișierul oficial de pe anpc.ro/sal) și duce la https://reclamatiisal.anpc.ro. Nu trebuie făcut nimic. Pictograma SOL nu mai e necesară (Ordinul ANPC 270/2026).
 
 ## Pasul 3 – Citiți textele
 
@@ -54,7 +54,7 @@ De verificat în mod special:
 | 12 | Politica GDPR | pagina **Politica GDPR** (drepturile și cum se exercită) + Politica de confidențialitate (ce date, de ce, cât timp) | tema (pagina GDPR nouă în 3.3.0) |
 | 13 | SSL (https) | https://fpstech-gear.ro | găzduirea (deja) |
 | Logo | Sigla NETOPIA | footer, „Plăți securizate” | **dumneavoastră**: Pasul 2 |
-| Logo | Măsurile ANPC (SAL) | footer, pictograma SAL → reclamatiisal.anpc.ro | **dumneavoastră**: Pasul 2 (pictograma oficială) |
+| Logo | Măsurile ANPC (SAL) | footer, pictograma oficială SAL → https://reclamatiisal.anpc.ro | tema (din 3.4.0) |
 
 ## Formularul de retragere – ce se întâmplă la o declarație
 
