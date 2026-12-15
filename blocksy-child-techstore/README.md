@@ -1,6 +1,16 @@
-# Tech Store – temă copil Blocksy (v3.4.1)
+# Tech Store – temă copil Blocksy (v3.5.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.5.0 – SEO: titluri în română, descrieri noi, brandul produsului în schema, texte recomandate
+
+- **Titluri în română** (verificat pe live la v3.4.1): Magazin ieșea „Shop - …”, Coșul „Cart - …”, Contul meu „My account - …”, pagina 404 „Page Not Found - …”, categoriile „… Archives - …”. Rank Math le ia din numele paginilor din baza de date, care la WooCommerce e în engleză. `techstore_seo_auto_title()` (filtrul `rank_math/frontend/title`, prioritatea 10) pune titlul din `techstore_seo_title_segments()`: pagina principală, Magazin, Coș, Finalizare comandă, Contul meu, 404, paginile principale și legale. Categoriile: „Ventilatoare: prețuri și stoc - …”, cu „pagina N” la paginile următoare. Un titlu scris în Rank Math (pe pagină sau pe categorie) are prioritate. Traduceri EN/HU în catalog.
+- **Descrieri noi** (100–160 de caractere) pentru toate paginile din `techstore_seo_page_texts()`. `techstore_seo_auto_description()` (prioritatea 12, și pentru Open Graph și X) pune descrierea nouă când Rank Math n-are una **sau are încă una dintre cele puse de versiunile anterioare** (`techstore_seo_legacy_descriptions()`); o descriere scrisă de client rămâne. Panoul Tech Store → SEO nu mai scrie titlul în meta pentru pagina principală (îl pune tema).
+- **Brandul produsului în schema**: `techstore_seo_product_schema()` (`rank_math/json_ld`, prioritatea 90) adaugă `brand` (`Brand`, din atributul „Producător”, taxonomia `pa_producator`) la nodul `Product` și scoate „ - Numele magazinului” din `name` (Rank Math îl punea în numele produsului). Fără atribut nu se inventează brand.
+- **Setare nouă**: Tech Store → SEO → „Titluri, descrieri și brand recomandate” (`seo_auto_meta`, pornită).
+- **Stare sistem**: verificare nouă „Fișiere vechi WordPress pe server” (`readme.html`, `license.txt`, `wp-config-sample.php`). Fișierele se șterg din hosting; tema nu le poate bloca (le servește direct serverul). Fragmentul pentru `.htaccess` e în ghid.
+- **Ghid nou**: `SEO-TEXTE-PAGINI.md` – ce să scrieți pe pagina principală, Magazin, categorii, produse, Despre noi, Contact, Configurator, cu probleme găsite pe live (categorii goale în pagina principală, termene de livrare, produse fără poze).
+- Teste: `tests/test_seo.php` (titluri pe contexte, descrieri vechi/noi/ale clientului, schema produsului, lungimi, traduceri). Traducerile EN/HU ale textelor noi sunt scrise de asistent: merită citite o dată de un vorbitor. Rank Math lipsește din mediul de test, deci filtrele au fost verificate cu simulări, nu pe un Rank Math real.
 
 ## v3.4.1 – Descrierile pentru Google ale paginilor legale noi, emailul pentru retururi
 

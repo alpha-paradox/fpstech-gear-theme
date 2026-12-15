@@ -293,7 +293,7 @@ function techstore_seo_items() {
 		}
 		$name = $page_names[ $key ] ?? $key;
 		$meta = array(
-			'rank_math_title'         => array( $text['title'], 'titlul din Google' ),
+			'rank_math_title'         => array( 'front' === $key ? '' : $text['title'], 'titlul din Google' ), // Titlurile paginilor le pune tema singură (techstore_seo_auto_title).
 			'rank_math_description'   => array( $text['desc'], 'descrierea din Google' ),
 			'rank_math_focus_keyword' => array( $text['keyword'], 'cuvântul-cheie principal' ),
 		);

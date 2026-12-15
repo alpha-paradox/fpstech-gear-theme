@@ -11,7 +11,7 @@ define( 'TECHSTORE_DIR', dirname( __DIR__ ) . '/blocksy-child-techstore' );
 define( 'RANK_MATH_VERSION', '1.0.283' );
 
 $GLOBALS['opts']      = array(
-	'seo_translate' => true, 'seo_fallback' => true, 'seo_faceted' => true, 'seo_robots_txt' => true,
+	'seo_translate' => true, 'seo_fallback' => true, 'seo_auto_meta' => true, 'seo_faceted' => true, 'seo_robots_txt' => true,
 	'phone' => '0732 123 456', 'email' => 'contact@fpstech-gear.ro', 'footer_about' => 'Componente PC, periferice și sisteme gaming.',
 );
 $GLOBALS['lang']      = 'ro';
@@ -38,7 +38,10 @@ function get_queried_object() { return $GLOBALS['conditions']['term'] ?? null; }
 function is_shop() { return ! empty( $GLOBALS['conditions']['shop'] ); }
 function is_product_category() { return ! empty( $GLOBALS['conditions']['cat'] ); }
 function is_search() { return ! empty( $GLOBALS['conditions']['search'] ); }
-function is_paged() { return false; }
+function is_paged() { return ! empty( $GLOBALS['conditions']['paged'] ); }
+function get_query_var( $k ) { return $GLOBALS['conditions']['paged'] ?? 0; }
+function get_post_field( $f, $id ) { return $GLOBALS['conditions']['slug'] ?? ''; }
+function get_the_terms( $id, $tax ) { return $GLOBALS['conditions']['terms'] ?? false; }
 function esc_html( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
 function is_404() { return ! empty( $GLOBALS['conditions']['404'] ); }
 function is_singular() { return ! empty( $GLOBALS['conditions']['singular'] ); }
@@ -72,7 +75,7 @@ function techstore_find_page( $slug ) { return $GLOBALS['pages'][ $slug ] ?? 0; 
 function wc_get_page_id( $k ) { return 'shop' === $k ? 20 : -1; }
 function rank_math() { return null; }
 
-class WP_Term { public $name = ''; }
+class WP_Term { public $name = ''; public $term_id = 0; }
 
 // Rank Math\Helper::update_modules() simulat: adaugă modulele în opțiunea rank_math_modules.
 eval( 'namespace RankMath; class Helper { public static function update_modules( $m ) { $s = (array) get_option( "rank_math_modules", array() ); foreach ( $m as $k => $v ) { if ( "on" === $v ) { $s[] = $k; } } update_option( "rank_math_modules", array_values( array_unique( $s ) ) ); } }' );
@@ -271,7 +274,7 @@ same( 'stare: descrierea paginii Contact scrisă de client => ok', $state['page_
 same( 'stare: titlul paginii Contact lipsește', isset( $state['page_contact_rank_math_title'] ), false );
 same( 'stare: descrierea paginii Configurator de completat', $state['page_configurator-pc_rank_math_description'], 'todo' );
 check( 'pagini inexistente (despre-noi) nu apar', ! isset( $state['page_despre-noi_rank_math_description'] ) );
-check( 'pagina principală (ID 29) are titlu, descriere, cuvânt-cheie', isset( $state['page_front_rank_math_title'], $state['page_front_rank_math_description'], $state['page_front_rank_math_focus_keyword'] ) );
+check( 'pagina principală (ID 29) are descriere și cuvânt-cheie; titlul îl pune tema singură', isset( $state['page_front_rank_math_description'], $state['page_front_rank_math_focus_keyword'] ) && ! isset( $state['page_front_rank_math_title'] ) );
 check( 'magazinul (ID 20) are descriere', isset( $state['page_shop_rank_math_description'] ) );
 
 $res = techstore_seo_apply();
@@ -292,7 +295,7 @@ same( 'apply: sitemap autori oprit', $GLOBALS['options']['rank-math-options-site
 same( 'apply: sitemap categorii pornit', $GLOBALS['options']['rank-math-options-sitemap']['tax_product_cat_sitemap'], 'on' );
 same( 'apply: meta Contact a clientului neatins', $GLOBALS['postmeta'][12]['rank_math_description'], 'Descrierea mea pentru contact' );
 check( 'apply: meta Configurator completat', '' !== ( $GLOBALS['postmeta'][13]['rank_math_description'] ?? '' ) );
-check( 'apply: pagina principală are titlu cu %sitename%', 0 === strpos( $GLOBALS['postmeta'][29]['rank_math_title'] ?? '', '%sitename% %sep% ' ) );
+check( 'apply: titlul paginii principale nu se scrie în meta (îl pune tema, titlul automat)', ! isset( $GLOBALS['postmeta'][29]['rank_math_title'] ) );
 $mods = $GLOBALS['options']['rank_math_modules'];
 check( 'apply: pornește local-seo, 404-monitor, redirections', in_array( 'local-seo', $mods, true ) && in_array( '404-monitor', $mods, true ) && in_array( 'redirections', $mods, true ) );
 same( 'apply: modulele existente păstrate fără dubluri', count( array_keys( $mods, 'sitemap', true ) ), 1 );
@@ -416,7 +419,7 @@ foreach ( array( 'rank_math/frontend/title', 'rank_math/frontend/description', '
 }
 check( 'robots: captare (1) + limbi (30) = două filtre', 2 === count( $GLOBALS['hooks']['rank_math/frontend/robots'] ) || 3 === count( $GLOBALS['hooks']['rank_math/frontend/robots'] ) );
 check( 'hreflang de rezervă + diagnostic în wp_head', ! empty( $GLOBALS['hooks']['wp_head'] ) );
-check( 'descrierea: rezerva (prio 20), nota legală (prio 25) și traducerea (prio 30) sunt trei filtre', 3 === count( $GLOBALS['hooks']['rank_math/frontend/description'] ) );
+check( 'descrierea: recomandată (prio 12), rezerva (20), nota legală (25) și traducerea (30) sunt patru filtre', 4 === count( $GLOBALS['hooks']['rank_math/frontend/description'] ) );
 
 // v3.4.1: nota „Text de început…” nu ajunge în descrierea pentru Google.
 $GLOBALS['conditions'] = array();
@@ -429,6 +432,100 @@ check( 'nota legală: scoasă și din schema', ! techstore_seo_has_legal_note( (
 foreach ( array( 'politica-gdpr', 'retragere-din-contract', 'politica-de-anulare' ) as $slug ) {
 	check( "descriere SEO proprie: $slug", ! empty( techstore_seo_page_texts()[ $slug ]['desc'] ) );
 }
+
+
+/* ===== 9. v3.5.0: titluri, descrieri și brand recomandate ===== */
+$GLOBALS['lang'] = 'ro';
+$site            = 'FpsTech Gear';
+$GLOBALS['conditions'] = array( 'cart' => true );
+same( 'titlu auto: coș', techstore_seo_auto_title( 'Cart - ' . $site ), 'Coș de cumpărături - ' . $site );
+$GLOBALS['conditions'] = array( '404' => true );
+same( 'titlu auto: 404', techstore_seo_auto_title( 'Page Not Found - ' . $site ), 'Pagina nu a fost găsită - ' . $site );
+$GLOBALS['conditions'] = array( 'shop' => true, 'id' => 20 );
+same( 'titlu auto: magazin (în loc de „Shop”)', techstore_seo_auto_title( 'Shop - ' . $site ), 'Magazin de componente PC și periferice - ' . $site );
+$GLOBALS['postmeta'][20]['rank_math_title'] = 'Titlul meu pentru magazin';
+same( 'titlu auto: titlul scris de client rămâne', techstore_seo_auto_title( 'Titlul meu pentru magazin' ), 'Titlul meu pentru magazin' );
+unset( $GLOBALS['postmeta'][20]['rank_math_title'] );
+$GLOBALS['conditions'] = array( 'shop' => true, 'id' => 20, 'paged' => 3 );
+same( 'titlu auto: magazin, pagina 3', techstore_seo_auto_title( 'Shop' ), 'Magazin de componente PC și periferice - pagina 3 - ' . $site );
+$term       = new WP_Term();
+$term->name = 'Ventilatoare';
+$term->term_id = 7;
+$GLOBALS['conditions'] = array( 'cat' => true, 'term' => $term );
+same( 'titlu auto: categorie', techstore_seo_auto_title( 'Ventilatoare Archives - ' . $site ), 'Ventilatoare: prețuri și stoc - ' . $site );
+$GLOBALS['conditions'] = array( 'cat' => true, 'term' => $term, 'paged' => 2 );
+same( 'titlu auto: categorie, pagina 2', techstore_seo_auto_title( 'x' ), 'Ventilatoare: prețuri și stoc - pagina 2 - ' . $site );
+$GLOBALS['conditions'] = array( 'cat' => true, 'term' => $term, 'term_meta' => 'Titlu categorie scris de client' );
+same( 'titlu auto: categorie cu titlu de la client', techstore_seo_auto_title( 'Titlu categorie scris de client' ), 'Titlu categorie scris de client' );
+$GLOBALS['conditions'] = array( 'singular' => true, 'slug' => 'contact', 'id' => 12 );
+same( 'titlu auto: pagina Contact', techstore_seo_auto_title( 'Contact - ' . $site ), 'Contact: telefon, email și WhatsApp - ' . $site );
+$GLOBALS['conditions'] = array( 'front' => true, 'id' => 29 );
+same( 'titlu auto: pagina principală', techstore_seo_auto_title( $site . ' - slogan' ), 'Componente PC, periferice și sisteme gaming - ' . $site );
+$GLOBALS['conditions'] = array( 'singular' => true, 'slug' => 'o-pagina-noua', 'id' => 99 );
+same( 'titlu auto: pagină necunoscută rămâne', techstore_seo_auto_title( 'O pagină - ' . $site ), 'O pagină - ' . $site );
+$GLOBALS['conditions'] = array( 'singular' => true, 'product' => true, 'id' => 140 );
+same( 'titlu auto: produsul rămâne neatins', techstore_seo_auto_title( 'Noctua NT-H1 - ' . $site ), 'Noctua NT-H1 - ' . $site );
+$GLOBALS['opts']['seo_auto_meta'] = false;
+$GLOBALS['conditions']            = array( 'cart' => true );
+same( 'titlu auto: setarea oprită => neatins', techstore_seo_auto_title( 'Cart - ' . $site ), 'Cart - ' . $site );
+$GLOBALS['opts']['seo_auto_meta'] = true;
+$GLOBALS['lang']                  = 'en';
+$GLOBALS['conditions']            = array( 'cart' => true );
+same( 'titlu auto en: coș', techstore_seo_filter_title( techstore_seo_auto_title( 'Cart - ' . $site ) ), 'Shopping cart - ' . $site );
+$GLOBALS['lang'] = 'hu';
+same( 'titlu auto hu: coș', techstore_seo_filter_title( techstore_seo_auto_title( 'Cart - ' . $site ) ), 'Kosár - ' . $site );
+$GLOBALS['lang'] = 'ro';
+
+foreach ( techstore_seo_title_segments() as $key => $segment ) {
+	check( "titlu: $key are sub 63 de caractere cu numele magazinului (" . mb_strlen( $segment . ' - ' . $site ) . ')', mb_strlen( $segment . ' - ' . $site ) <= 62 );
+	check( "titlu: $key nu conține separatorul ' - ' (altfel traducerea pe bucăți îl rupe)", false === strpos( $segment, ' - ' ) );
+	foreach ( array( 'en', 'hu' ) as $code ) {
+		check( "titlu $code tradus: $key", isset( $CATALOGS[ $code ][ $segment ] ) || preg_match( '/^[\x20-\x7E]+$/', $segment ) );
+	}
+}
+foreach ( techstore_seo_page_texts() as $key => $t ) {
+	check( "descriere: $key are 100–160 de caractere (" . mb_strlen( $t['desc'] ) . ')', mb_strlen( $t['desc'] ) >= 100 && mb_strlen( $t['desc'] ) <= 160 );
+}
+$legacy = techstore_seo_legacy_descriptions();
+foreach ( techstore_seo_page_texts() as $key => $t ) {
+	check( "descriere veche cunoscută: $key", ! empty( $legacy[ $key ] ) );
+}
+
+// Descrieri: goală și veche => cea nouă; scrisă de client => rămâne.
+$texts = techstore_seo_page_texts();
+$GLOBALS['conditions'] = array( 'singular' => true, 'slug' => 'contact', 'id' => 12 );
+same( 'descriere auto: goală => cea recomandată', techstore_seo_auto_description( '' ), $texts['contact']['desc'] );
+same( 'descriere auto: cea veche a temei => cea nouă', techstore_seo_auto_description( $legacy['contact'][0] ), $texts['contact']['desc'] );
+same( 'descriere auto: scrisă de client rămâne', techstore_seo_auto_description( 'Descrierea mea pentru contact' ), 'Descrierea mea pentru contact' );
+$GLOBALS['conditions'] = array( 'shop' => true, 'id' => 20 );
+same( 'descriere auto: magazin gol => cea recomandată', techstore_seo_auto_description( '' ), $texts['shop']['desc'] );
+$GLOBALS['conditions'] = array( 'singular' => true, 'slug' => 'o-pagina-noua', 'id' => 99 );
+same( 'descriere auto: pagină necunoscută neatinsă', techstore_seo_auto_description( 'Ceva' ), 'Ceva' );
+$GLOBALS['lang']       = 'en';
+$GLOBALS['conditions'] = array( 'singular' => true, 'slug' => 'contact', 'id' => 12 );
+same( 'descriere auto en: cea veche (română) => cea nouă, în engleză', techstore_seo_auto_description( $legacy['contact'][0] ), $CATALOGS['en'][ $texts['contact']['desc'] ] );
+$GLOBALS['lang'] = 'ro';
+
+// Schema produsului: brand din atributul „Producător”, numele fără numele magazinului.
+$brand_term       = new WP_Term();
+$brand_term->name = 'Noctua';
+$GLOBALS['conditions'] = array( 'singular' => true, 'product' => true, 'id' => 116, 'terms' => array( $brand_term ) );
+$ld  = array(
+	'WebSite'     => array( '@type' => 'WebSite', 'name' => $site ),
+	'richSnippet' => array( '@type' => 'Product', 'name' => 'Noctua NT-H1 - ' . $site, 'sku' => 'PTNTH1' ),
+);
+$out = techstore_seo_product_schema( $ld );
+same( 'schema produs: brand adăugat', $out['richSnippet']['brand'], array( '@type' => 'Brand', 'name' => 'Noctua' ) );
+same( 'schema produs: numele fără numele magazinului', $out['richSnippet']['name'], 'Noctua NT-H1' );
+same( 'schema produs: alte entități neatinse', $out['WebSite'], $ld['WebSite'] );
+$ld['richSnippet']['brand'] = array( '@type' => 'Brand', 'name' => 'Alt brand' );
+same( 'schema produs: brandul existent rămâne', techstore_seo_product_schema( $ld )['richSnippet']['brand']['name'], 'Alt brand' );
+$GLOBALS['conditions']['terms'] = false;
+check( 'schema produs: fără atribut „Producător” nu se inventează brand', ! isset( techstore_seo_product_schema( array( 'richSnippet' => array( '@type' => 'Product', 'name' => 'X' ) ) )['richSnippet']['brand'] ) );
+$GLOBALS['conditions'] = array( 'singular' => true, 'id' => 12 );
+check( 'schema produs: pe alte pagini nu se schimbă nimic', techstore_seo_product_schema( $ld ) === $ld );
+$GLOBALS['conditions'] = array();
+check( 'hook-uri noi: titlu auto, descriere auto (3) și schema produsului', 2 === count( $GLOBALS['hooks']['rank_math/frontend/title'] ) && ! empty( $GLOBALS['hooks']['rank_math/opengraph/facebook/og_description'] ) && 3 === count( $GLOBALS['hooks']['rank_math/json_ld'] ) );
 
 echo $fail ? "\n$fail TESTE ESUATE\n" : "\nALL PASSED\n";
 exit( $fail ? 1 : 0 );

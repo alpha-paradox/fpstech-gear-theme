@@ -248,6 +248,21 @@ function techstore_system_checks() {
 		$add( 'warn', __( 'Afișare erori PHP', 'techstore' ), __( 'WP_DEBUG afișează erorile pe site. Pe un magazin live, setați WP_DEBUG_DISPLAY la false în wp-config.php.', 'techstore' ) );
 	}
 
+	// Fișiere WordPress de informare, publice pe server (arată versiunea și ajută pe cei care scanează site-uri).
+	$leftover = array();
+	foreach ( array( 'readme.html', 'license.txt', 'wp-config-sample.php' ) as $leftover_file ) {
+		if ( file_exists( ABSPATH . $leftover_file ) ) {
+			$leftover[] = $leftover_file;
+		}
+	}
+	$add(
+		$leftover ? 'warn' : 'ok',
+		__( 'Fișiere vechi WordPress pe server', 'techstore' ),
+		$leftover
+			? __( 'Se pot deschide public: ', 'techstore' ) . implode( ', ', $leftover ) . ' – ' . __( 'se șterg din Manager de fișiere (hosting), folderul rădăcină al site-ului. WordPress le recreează la fiecare actualizare majoră; ștergeți-le din nou.', 'techstore' )
+			: __( 'readme.html, license.txt și wp-config-sample.php nu există pe server.', 'techstore' )
+	);
+
 	// Fișierele temei.
 	$required = array( 'functions.php', 'style.css', 'template-landing.php', 'assets/css/tokens.css', 'assets/css/main.css', 'assets/css/woocommerce.css', 'inc/settings.php', 'inc/woocommerce.php' );
 	$missing  = array_filter(

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 3.1.2\n"
+"Project-Id-Version: Tech Store 3.5.0\n"
 "Language: hu_HU\n"
 "Language-Team: Magyar\n"
 "MIME-Version: 1.0\n"
@@ -1072,3 +1072,82 @@ msgid "Cum anulați o comandă înainte și după expediere și cum se rambursea
 msgstr "Hogyan mondhat le egy rendelést feladás előtt és után, és hogyan térítjük vissza a kifizetett összegeket."
 msgid "emailul pentru retururi"
 msgstr "visszaküldési e-mail-cím"
+
+#. v3.5.0 – titluri și descrieri SEO recomandate
+#, php-format
+msgid "%s: prețuri și stoc"
+msgstr "%s: árak és készlet"
+
+#, php-format
+msgid "pagina %d"
+msgstr "oldal %d"
+
+msgid "magazin componente pc"
+msgstr "pc-alkatrész webáruház"
+
+msgid "Componente PC, periferice și sisteme gaming, cu verificare de compatibilitate înainte de livrare. Configurator PC online și consultanță tehnică."
+msgstr "PC-alkatrészek, perifériák és gamer gépek, szállítás előtti kompatibilitás-ellenőrzéssel. Online PC-konfigurátor és szakmai tanácsadás."
+
+msgid "Magazin online de componente PC, periferice și accesorii gaming. Filtrează după specificații și vezi stocul și termenul de livrare la fiecare produs."
+msgstr "Online áruház PC-alkatrészekkel, perifériákkal és gamer kiegészítőkkel. Szűrjön a jellemzők szerint, és minden terméknél lássa a készletet és a szállítási időt."
+
+msgid "Scrie-ne, sună-ne sau trimite un mesaj pe WhatsApp pentru întrebări despre produse, comenzi sau compatibilitate. Îți răspundem în aceeași zi lucrătoare."
+msgstr "Írjon nekünk, hívjon, vagy küldjön WhatsApp-üzenetet termékekkel, rendelésekkel vagy kompatibilitással kapcsolatos kérdésekkel. Ugyanazon a munkanapon válaszolunk."
+
+msgid "Configurator PC online: alegi procesorul, placa de bază, memoria și restul pieselor, iar îți arătăm doar componentele compatibile, cu prețul total pe loc."
+msgstr "Online PC-konfigurátor: kiválasztja a processzort, az alaplapot, a memóriát és a többi alkatrészt, mi pedig csak a kompatibilis termékeket mutatjuk, az összárral együtt, azonnal."
+
+msgid "Echipă pasionată de hardware, cu experiență în service și în configurarea de sisteme pentru gaming și birou. Produse noi, cu factură și garanție."
+msgstr "A hardver iránt szenvedélyes csapat, szervizes tapasztalattal, játékra és irodai munkára szánt rendszerek összeállításában. Új termékek, számlával és garanciával."
+
+msgid "Termenii și condițiile magazinului online: cum se plasează o comandă, plata, livrarea, returul și garanția, explicate într-un singur loc."
+msgstr "Az áruház általános szerződési feltételei: hogyan adhat le rendelést, fizetés, szállítás, visszaküldés és garancia, egy helyen elmagyarázva."
+
+msgid "Cum prelucrăm datele personale ale clienților și ale vizitatorilor: ce date colectăm, de ce le folosim și ce drepturi aveți conform GDPR."
+msgstr "Hogyan kezeljük az ügyfelek és a látogatók személyes adatait: milyen adatokat gyűjtünk, miért használjuk őket, és milyen jogai vannak a GDPR szerint."
+
+msgid "Condițiile de retur și de renunțare la comandă: termenul de 14 zile, cum trimiteți produsul înapoi și cum se face rambursarea banilor."
+msgstr "A visszaküldés és az elállás feltételei: a 14 napos határidő, hogyan küldje vissza a terméket, és hogyan történik a visszatérítés."
+
+msgid "Livrare prin curier în toată România, termene pentru produsele din stoc și de la furnizor, plata cu cardul, ramburs sau transfer bancar."
+msgstr "Futárszolgálattal szállítunk egész Romániában, a raktári és a beszállítói termékek szállítási idejével; fizetés kártyával, utánvéttel vagy banki átutalással."
+
+msgid "Garanția produselor: 2 ani garanție legală pentru persoane fizice, cum trimiteți un produs în garanție și ce nu acoperă garanția."
+msgstr "Termékgarancia: 2 év törvényes garancia magánszemélyeknek, hogyan küldhet be egy terméket garanciális javításra, és mire nem terjed ki a garancia."
+
+msgid "Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla sau șterge din setările browserului dumneavoastră."
+msgstr "Milyen sütiket használ az oldal, mire valók, és hogyan szabályozhatja vagy törölheti őket a böngészője beállításaiban."
+
+msgid "Retrageți-vă online din contract în 14 zile de la primirea produselor: completați formularul de retragere și primiți confirmarea pe email."
+msgstr "Álljon el online a szerződéstől a termékek átvételétől számított 14 napon belül: töltse ki az elállási űrlapot, és e-mailben megkapja a visszaigazolást."
+
+msgid "Cum anulați o comandă înainte sau după expediere, ce se întâmplă cu produsul și cum se rambursează sumele plătite, pas cu pas."
+msgstr "Hogyan mondhatja le a rendelést a feladás előtt vagy után, és hogyan térítjük vissza a kifizetett összegeket, lépésről lépésre."
+
+msgid "Magazin de componente PC și periferice"
+msgstr "PC-alkatrészek és perifériák webáruháza"
+
+msgid "Coș de cumpărături"
+msgstr "Kosár"
+
+msgid "Pagina nu a fost găsită"
+msgstr "Az oldal nem található"
+
+msgid "Contact: telefon, email și WhatsApp"
+msgstr "Kapcsolat: telefon, e-mail és WhatsApp"
+
+msgid "Configurator PC online: piese compatibile"
+msgstr "Online PC-konfigurátor: kompatibilis alkatrészek"
+
+msgid "Despre noi: magazin de componente PC"
+msgstr "Rólunk: PC-alkatrész webáruház"
+
+msgid "Livrare și metode de plată"
+msgstr "Szállítás és fizetési módok"
+
+msgid "Garanția produselor"
+msgstr "Termékgarancia"
+
+msgid "Retragere din contract: formular online"
+msgstr "Elállás a szerződéstől: online űrlap"
+

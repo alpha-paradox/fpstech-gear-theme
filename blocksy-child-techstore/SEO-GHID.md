@@ -1,5 +1,7 @@
 # Ghid SEO – FpsTech Gear
 
+> Ce să scrieți pe fiecare pagină (pagina principală, Magazin, categorii, produse, Despre noi, Contact): vezi `SEO-TEXTE-PAGINI.md`.
+
 Scris pentru proprietarul magazinului, nu pentru programatori. Acoperă: ce înseamnă SEO, ce s-a făcut în versiunea 2.9.0 a temei, cum se aplică și cum se modifică ulterior, și ce rămâne în sarcina dumneavoastră.
 
 ## 1. SEO pe scurt

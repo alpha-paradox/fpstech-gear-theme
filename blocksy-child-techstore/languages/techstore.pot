@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 3.1.2\n"
+"Project-Id-Version: Tech Store 3.5.0\n"
 "Language: \n"
 "Language-Team: Template\n"
 "MIME-Version: 1.0\n"
@@ -1067,3 +1067,82 @@ msgid "Cum anulați o comandă înainte și după expediere și cum se rambursea
 msgstr ""
 msgid "emailul pentru retururi"
 msgstr ""
+
+#. v3.5.0 – titluri și descrieri SEO recomandate
+#, php-format
+msgid "%s: prețuri și stoc"
+msgstr ""
+
+#, php-format
+msgid "pagina %d"
+msgstr ""
+
+msgid "magazin componente pc"
+msgstr ""
+
+msgid "Componente PC, periferice și sisteme gaming, cu verificare de compatibilitate înainte de livrare. Configurator PC online și consultanță tehnică."
+msgstr ""
+
+msgid "Magazin online de componente PC, periferice și accesorii gaming. Filtrează după specificații și vezi stocul și termenul de livrare la fiecare produs."
+msgstr ""
+
+msgid "Scrie-ne, sună-ne sau trimite un mesaj pe WhatsApp pentru întrebări despre produse, comenzi sau compatibilitate. Îți răspundem în aceeași zi lucrătoare."
+msgstr ""
+
+msgid "Configurator PC online: alegi procesorul, placa de bază, memoria și restul pieselor, iar îți arătăm doar componentele compatibile, cu prețul total pe loc."
+msgstr ""
+
+msgid "Echipă pasionată de hardware, cu experiență în service și în configurarea de sisteme pentru gaming și birou. Produse noi, cu factură și garanție."
+msgstr ""
+
+msgid "Termenii și condițiile magazinului online: cum se plasează o comandă, plata, livrarea, returul și garanția, explicate într-un singur loc."
+msgstr ""
+
+msgid "Cum prelucrăm datele personale ale clienților și ale vizitatorilor: ce date colectăm, de ce le folosim și ce drepturi aveți conform GDPR."
+msgstr ""
+
+msgid "Condițiile de retur și de renunțare la comandă: termenul de 14 zile, cum trimiteți produsul înapoi și cum se face rambursarea banilor."
+msgstr ""
+
+msgid "Livrare prin curier în toată România, termene pentru produsele din stoc și de la furnizor, plata cu cardul, ramburs sau transfer bancar."
+msgstr ""
+
+msgid "Garanția produselor: 2 ani garanție legală pentru persoane fizice, cum trimiteți un produs în garanție și ce nu acoperă garanția."
+msgstr ""
+
+msgid "Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla sau șterge din setările browserului dumneavoastră."
+msgstr ""
+
+msgid "Retrageți-vă online din contract în 14 zile de la primirea produselor: completați formularul de retragere și primiți confirmarea pe email."
+msgstr ""
+
+msgid "Cum anulați o comandă înainte sau după expediere, ce se întâmplă cu produsul și cum se rambursează sumele plătite, pas cu pas."
+msgstr ""
+
+msgid "Magazin de componente PC și periferice"
+msgstr ""
+
+msgid "Coș de cumpărături"
+msgstr ""
+
+msgid "Pagina nu a fost găsită"
+msgstr ""
+
+msgid "Contact: telefon, email și WhatsApp"
+msgstr ""
+
+msgid "Configurator PC online: piese compatibile"
+msgstr ""
+
+msgid "Despre noi: magazin de componente PC"
+msgstr ""
+
+msgid "Livrare și metode de plată"
+msgstr ""
+
+msgid "Garanția produselor"
+msgstr ""
+
+msgid "Retragere din contract: formular online"
+msgstr ""
+

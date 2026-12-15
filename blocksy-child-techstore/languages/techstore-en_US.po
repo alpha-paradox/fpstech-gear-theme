@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 3.1.2\n"
+"Project-Id-Version: Tech Store 3.5.0\n"
 "Language: en_US\n"
 "Language-Team: English\n"
 "MIME-Version: 1.0\n"
@@ -1072,3 +1072,82 @@ msgid "Cum anulați o comandă înainte și după expediere și cum se rambursea
 msgstr "How to cancel an order before and after shipping and how the amounts paid are refunded."
 msgid "emailul pentru retururi"
 msgstr "returns email address"
+
+#. v3.5.0 – titluri și descrieri SEO recomandate
+#, php-format
+msgid "%s: prețuri și stoc"
+msgstr "%s: prices and stock"
+
+#, php-format
+msgid "pagina %d"
+msgstr "page %d"
+
+msgid "magazin componente pc"
+msgstr "pc components store"
+
+msgid "Componente PC, periferice și sisteme gaming, cu verificare de compatibilitate înainte de livrare. Configurator PC online și consultanță tehnică."
+msgstr "PC components, peripherals and gaming systems, with a compatibility check before delivery. Online PC configurator and technical advice."
+
+msgid "Magazin online de componente PC, periferice și accesorii gaming. Filtrează după specificații și vezi stocul și termenul de livrare la fiecare produs."
+msgstr "Online store for PC components, peripherals and gaming accessories. Filter by specifications and see the stock and delivery time for each product."
+
+msgid "Scrie-ne, sună-ne sau trimite un mesaj pe WhatsApp pentru întrebări despre produse, comenzi sau compatibilitate. Îți răspundem în aceeași zi lucrătoare."
+msgstr "Write to us, call us or send a WhatsApp message with questions about products, orders or compatibility. We reply on the same working day."
+
+msgid "Configurator PC online: alegi procesorul, placa de bază, memoria și restul pieselor, iar îți arătăm doar componentele compatibile, cu prețul total pe loc."
+msgstr "Online PC configurator: pick the processor, motherboard, memory and the rest of the parts, and we show only the compatible components, with the total price updated on the spot."
+
+msgid "Echipă pasionată de hardware, cu experiență în service și în configurarea de sisteme pentru gaming și birou. Produse noi, cu factură și garanție."
+msgstr "A team passionate about hardware, with experience in repair service and in building systems for gaming and office. New products, with invoice and warranty."
+
+msgid "Termenii și condițiile magazinului online: cum se plasează o comandă, plata, livrarea, returul și garanția, explicate într-un singur loc."
+msgstr "The store's terms and conditions: how to place an order, payment, delivery, returns and warranty, explained in one place."
+
+msgid "Cum prelucrăm datele personale ale clienților și ale vizitatorilor: ce date colectăm, de ce le folosim și ce drepturi aveți conform GDPR."
+msgstr "How we process the personal data of customers and visitors: what data we collect, why we use it and what rights you have under the GDPR."
+
+msgid "Condițiile de retur și de renunțare la comandă: termenul de 14 zile, cum trimiteți produsul înapoi și cum se face rambursarea banilor."
+msgstr "Return and withdrawal conditions: the 14-day period, how to send the product back and how the refund is made."
+
+msgid "Livrare prin curier în toată România, termene pentru produsele din stoc și de la furnizor, plata cu cardul, ramburs sau transfer bancar."
+msgstr "Courier delivery across Romania, lead times for in-stock and supplier products, payment by card, cash on delivery or bank transfer."
+
+msgid "Garanția produselor: 2 ani garanție legală pentru persoane fizice, cum trimiteți un produs în garanție și ce nu acoperă garanția."
+msgstr "Product warranty: 2-year legal warranty for individuals, how to send a product under warranty and what the warranty does not cover."
+
+msgid "Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla sau șterge din setările browserului dumneavoastră."
+msgstr "Which cookies this site uses, what they are for and how you can control or delete them in your browser settings."
+
+msgid "Retrageți-vă online din contract în 14 zile de la primirea produselor: completați formularul de retragere și primiți confirmarea pe email."
+msgstr "Withdraw from the contract online within 14 days of receiving the products: fill in the withdrawal form and get the confirmation by email."
+
+msgid "Cum anulați o comandă înainte sau după expediere, ce se întâmplă cu produsul și cum se rambursează sumele plătite, pas cu pas."
+msgstr "How to cancel an order before or after shipping and how the amounts paid are refunded, step by step."
+
+msgid "Magazin de componente PC și periferice"
+msgstr "PC components and peripherals store"
+
+msgid "Coș de cumpărături"
+msgstr "Shopping cart"
+
+msgid "Pagina nu a fost găsită"
+msgstr "Page not found"
+
+msgid "Contact: telefon, email și WhatsApp"
+msgstr "Contact: phone, email and WhatsApp"
+
+msgid "Configurator PC online: piese compatibile"
+msgstr "Online PC configurator: compatible parts"
+
+msgid "Despre noi: magazin de componente PC"
+msgstr "About us: PC components store"
+
+msgid "Livrare și metode de plată"
+msgstr "Delivery and payment methods"
+
+msgid "Garanția produselor"
+msgstr "Product warranty"
+
+msgid "Retragere din contract: formular online"
+msgstr "Withdrawal from the contract: online form"
+

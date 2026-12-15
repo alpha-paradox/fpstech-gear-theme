@@ -406,57 +406,57 @@ function techstore_seo_page_texts() {
 	return array(
 		'front'                        => array(
 			'title'   => '%sitename% %sep% ' . __( 'Componente PC, periferice și sisteme gaming', 'techstore' ),
-			'desc'    => __( 'Componente PC, periferice și sisteme gaming cu verificare de compatibilitate. Configurator PC online și consultanță tehnică înainte de comandă.', 'techstore' ),
+			'desc'    => __( 'Componente PC, periferice și sisteme gaming, cu verificare de compatibilitate înainte de livrare. Configurator PC online și consultanță tehnică.', 'techstore' ),
 			'keyword' => __( 'componente pc', 'techstore' ),
 		),
 		'shop'                         => array(
 			'title'   => '',
-			'desc'    => __( 'Plăci video, procesoare, memorii RAM, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile între ele.', 'techstore' ),
-			'keyword' => '',
+			'desc'    => __( 'Magazin online de componente PC, periferice și accesorii gaming. Filtrează după specificații și vezi stocul și termenul de livrare la fiecare produs.', 'techstore' ),
+			'keyword' => __( 'magazin componente pc', 'techstore' ),
 		),
 		'contact'                      => array(
 			'title'   => '',
-			'desc'    => __( 'Scrie-ne sau sună-ne pentru întrebări despre produse, comenzi sau compatibilitatea componentelor. Telefon, email și WhatsApp.', 'techstore' ),
+			'desc'    => __( 'Scrie-ne, sună-ne sau trimite un mesaj pe WhatsApp pentru întrebări despre produse, comenzi sau compatibilitate. Îți răspundem în aceeași zi lucrătoare.', 'techstore' ),
 			'keyword' => '',
 		),
 		'configurator-pc'              => array(
 			'title'   => '',
-			'desc'    => __( 'Configurator PC online: alege procesorul, placa de bază, memoria și restul pieselor, iar compatibilitatea se verifică automat.', 'techstore' ),
+			'desc'    => __( 'Configurator PC online: alegi procesorul, placa de bază, memoria și restul pieselor, iar îți arătăm doar componentele compatibile, cu prețul total pe loc.', 'techstore' ),
 			'keyword' => __( 'configurator pc', 'techstore' ),
 		),
 		'despre-noi'                   => array(
 			'title'   => '',
-			'desc'    => __( 'Cine suntem și cum lucrăm: componente PC, periferice și sisteme gaming, cu consultanță tehnică înainte de comandă.', 'techstore' ),
+			'desc'    => __( 'Echipă pasionată de hardware, cu experiență în service și în configurarea de sisteme pentru gaming și birou. Produse noi, cu factură și garanție.', 'techstore' ),
 			'keyword' => '',
 		),
 		'termeni-si-conditii'          => array(
 			'title'   => '',
-			'desc'    => __( 'Termenii și condițiile magazinului: comenzi, plată, livrare, retur și garanție, într-un singur loc.', 'techstore' ),
+			'desc'    => __( 'Termenii și condițiile magazinului online: cum se plasează o comandă, plata, livrarea, returul și garanția, explicate într-un singur loc.', 'techstore' ),
 			'keyword' => '',
 		),
 		'politica-de-confidentialitate' => array(
 			'title'   => '',
-			'desc'    => __( 'Cum prelucrăm datele personale ale clienților: ce date colectăm, de ce le folosim și ce drepturi aveți.', 'techstore' ),
+			'desc'    => __( 'Cum prelucrăm datele personale ale clienților și ale vizitatorilor: ce date colectăm, de ce le folosim și ce drepturi aveți conform GDPR.', 'techstore' ),
 			'keyword' => '',
 		),
 		'politica-de-retur'            => array(
 			'title'   => '',
-			'desc'    => __( 'Condițiile de retur și de renunțare la comandă: termene, cum trimiteți produsul și cum se face rambursarea.', 'techstore' ),
+			'desc'    => __( 'Condițiile de retur și de renunțare la comandă: termenul de 14 zile, cum trimiteți produsul înapoi și cum se face rambursarea banilor.', 'techstore' ),
 			'keyword' => '',
 		),
 		'livrare-si-plata'             => array(
 			'title'   => '',
-			'desc'    => __( 'Modalități de livrare și de plată disponibile în magazin, termene și costuri.', 'techstore' ),
+			'desc'    => __( 'Livrare prin curier în toată România, termene pentru produsele din stoc și de la furnizor, plata cu cardul, ramburs sau transfer bancar.', 'techstore' ),
 			'keyword' => '',
 		),
 		'garantie'                     => array(
 			'title'   => '',
-			'desc'    => __( 'Cum funcționează garanția produselor: durată, ce acoperă și cum se face o reclamație.', 'techstore' ),
+			'desc'    => __( 'Garanția produselor: 2 ani garanție legală pentru persoane fizice, cum trimiteți un produs în garanție și ce nu acoperă garanția.', 'techstore' ),
 			'keyword' => '',
 		),
 		'politica-de-cookies'          => array(
 			'title'   => '',
-			'desc'    => __( 'Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla.', 'techstore' ),
+			'desc'    => __( 'Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla sau șterge din setările browserului dumneavoastră.', 'techstore' ),
 			'keyword' => '',
 		),
 		'politica-gdpr'                => array(
@@ -466,15 +466,222 @@ function techstore_seo_page_texts() {
 		),
 		'retragere-din-contract'       => array(
 			'title'   => '',
-			'desc'    => __( 'Retrageți-vă online din contract în 14 zile de la primirea produselor: formularul de retragere și confirmarea pe email.', 'techstore' ),
+			'desc'    => __( 'Retrageți-vă online din contract în 14 zile de la primirea produselor: completați formularul de retragere și primiți confirmarea pe email.', 'techstore' ),
 			'keyword' => '',
 		),
 		'politica-de-anulare'          => array(
 			'title'   => '',
-			'desc'    => __( 'Cum anulați o comandă înainte și după expediere și cum se rambursează sumele plătite.', 'techstore' ),
+			'desc'    => __( 'Cum anulați o comandă înainte sau după expediere, ce se întâmplă cu produsul și cum se rambursează sumele plătite, pas cu pas.', 'techstore' ),
 			'keyword' => '',
 		),
 	);
+}
+
+/**
+ * Descrierile din versiunile anterioare ale temei (în română), pe pagină. Dacă pagina are încă una
+ * dintre ele în Rank Math (adică n-a fost scrisă de dumneavoastră), tema o înlocuiește cu cea nouă.
+ *
+ * @return array<string, string[]>
+ */
+function techstore_seo_legacy_descriptions() {
+	return array(
+		'front'                         => array( 'Componente PC, periferice și sisteme gaming cu verificare de compatibilitate. Configurator PC online și consultanță tehnică înainte de comandă.' ),
+		'shop'                          => array( 'Plăci video, procesoare, memorii RAM, periferice și sisteme gaming. Filtrează după specificații și alege piese compatibile între ele.' ),
+		'contact'                       => array( 'Scrie-ne sau sună-ne pentru întrebări despre produse, comenzi sau compatibilitatea componentelor. Telefon, email și WhatsApp.' ),
+		'configurator-pc'               => array( 'Configurator PC online: alege procesorul, placa de bază, memoria și restul pieselor, iar compatibilitatea se verifică automat.' ),
+		'despre-noi'                    => array( 'Cine suntem și cum lucrăm: componente PC, periferice și sisteme gaming, cu consultanță tehnică înainte de comandă.' ),
+		'termeni-si-conditii'           => array( 'Termenii și condițiile magazinului: comenzi, plată, livrare, retur și garanție, într-un singur loc.' ),
+		'politica-de-confidentialitate' => array( 'Cum prelucrăm datele personale ale clienților: ce date colectăm, de ce le folosim și ce drepturi aveți.' ),
+		'politica-de-retur'             => array( 'Condițiile de retur și de renunțare la comandă: termene, cum trimiteți produsul și cum se face rambursarea.' ),
+		'livrare-si-plata'              => array( 'Modalități de livrare și de plată disponibile în magazin, termene și costuri.' ),
+		'garantie'                      => array( 'Cum funcționează garanția produselor: durată, ce acoperă și cum se face o reclamație.' ),
+		'politica-de-cookies'           => array( 'Ce cookie-uri folosește site-ul, la ce servesc și cum le puteți controla.' ),
+		'politica-gdpr'                 => array( 'Drepturile dumneavoastră privind datele personale (GDPR) și cum le exercitați: acces, rectificare, ștergere, portabilitate, opoziție.' ),
+		'retragere-din-contract'        => array( 'Retrageți-vă online din contract în 14 zile de la primirea produselor: formularul de retragere și confirmarea pe email.' ),
+		'politica-de-anulare'           => array( 'Cum anulați o comandă înainte și după expediere și cum se rambursează sumele plătite.' ),
+	);
+}
+
+/**
+ * Titlurile din Google (fără numele magazinului), în română, pentru paginile principale și cele
+ * ale magazinului. Rank Math le-ar lua din numele paginii din baza de date, care la WooCommerce
+ * e în engleză („Shop”, „Cart”, „My account”).
+ *
+ * @return array<string, string>
+ */
+function techstore_seo_title_segments() {
+	return array(
+		'front'                         => __( 'Componente PC, periferice și sisteme gaming', 'techstore' ),
+		'shop'                          => __( 'Magazin de componente PC și periferice', 'techstore' ),
+		'cart'                          => __( 'Coș de cumpărături', 'techstore' ),
+		'checkout'                      => __( 'Finalizare comandă', 'techstore' ),
+		'account'                       => __( 'Contul meu', 'techstore' ),
+		'404'                           => __( 'Pagina nu a fost găsită', 'techstore' ),
+		'contact'                       => __( 'Contact: telefon, email și WhatsApp', 'techstore' ),
+		'configurator-pc'               => __( 'Configurator PC online: piese compatibile', 'techstore' ),
+		'despre-noi'                    => __( 'Despre noi: magazin de componente PC', 'techstore' ),
+		'livrare-si-plata'              => __( 'Livrare și metode de plată', 'techstore' ),
+		'garantie'                      => __( 'Garanția produselor', 'techstore' ),
+		'termeni-si-conditii'           => __( 'Termeni și condiții', 'techstore' ),
+		'politica-de-confidentialitate' => __( 'Politica de confidențialitate', 'techstore' ),
+		'politica-de-retur'             => __( 'Politica de retur', 'techstore' ),
+		'politica-de-cookies'           => __( 'Politica de cookies', 'techstore' ),
+		'politica-gdpr'                 => __( 'Politica GDPR', 'techstore' ),
+		'retragere-din-contract'        => __( 'Retragere din contract: formular online', 'techstore' ),
+		'politica-de-anulare'           => __( 'Politica de anulare a comenzii', 'techstore' ),
+	);
+}
+
+/* -------------------------------------------------------------------------
+ * 4b. Titluri și descrieri recomandate, aplicate automat (v3.5.0)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Ce fel de pagină e cea curentă, ca cheie din techstore_seo_title_segments().
+ *
+ * @return string Cheia, sau gol pentru produse, articole și altele.
+ */
+function techstore_seo_context_key() {
+	if ( is_404() ) {
+		return '404';
+	}
+	if ( function_exists( 'is_shop' ) && is_shop() ) {
+		return 'shop';
+	}
+	foreach ( array( 'is_cart' => 'cart', 'is_checkout' => 'checkout', 'is_account_page' => 'account' ) as $fn => $key ) {
+		if ( function_exists( $fn ) && $fn() ) {
+			return $key;
+		}
+	}
+	if ( is_front_page() ) {
+		return 'front';
+	}
+	if ( is_singular( 'page' ) ) {
+		return (string) get_post_field( 'post_name', get_queried_object_id() );
+	}
+	return '';
+}
+
+/**
+ * Pagina din baza de date care ține setările Rank Math pentru cheia dată.
+ *
+ * @param string $key Cheia paginii.
+ * @return int ID sau 0.
+ */
+function techstore_seo_context_post_id( $key ) {
+	$woo = array( 'shop' => 'shop', 'cart' => 'cart', 'checkout' => 'checkout', 'account' => 'myaccount' );
+	if ( isset( $woo[ $key ] ) ) {
+		$id = function_exists( 'wc_get_page_id' ) ? (int) wc_get_page_id( $woo[ $key ] ) : 0;
+		return $id > 0 ? $id : 0;
+	}
+	if ( '404' === $key ) {
+		return 0;
+	}
+	return (int) get_queried_object_id();
+}
+
+add_filter( 'rank_math/frontend/title', 'techstore_seo_auto_title', 10 );
+/**
+ * Titlul în română pentru paginile principale, magazin, coș, cont, 404 și categorii de produse.
+ * Un titlu scris în Rank Math pentru pagina respectivă are prioritate.
+ *
+ * @param string $title Titlul de la Rank Math.
+ * @return string
+ */
+function techstore_seo_auto_title( $title ) {
+	if ( ! techstore_seo_on( 'seo_auto_meta' ) ) {
+		return $title;
+	}
+	$site     = (string) get_bloginfo( 'name' );
+	$segments = techstore_seo_title_segments();
+	$paged    = is_paged() ? max( 2, (int) get_query_var( 'paged' ) ) : 0;
+	$suffix   = $paged ? ' - ' . sprintf( __( 'pagina %d', 'techstore' ), $paged ) : '';
+
+	// Categorii de produse: „Ventilatoare: prețuri și stoc”.
+	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
+		$term = get_queried_object();
+		if ( ! $term instanceof WP_Term || '' === (string) $term->name ) {
+			return $title;
+		}
+		if ( '' !== trim( (string) get_term_meta( (int) $term->term_id, 'rank_math_title', true ) ) ) {
+			return $title;
+		}
+		/* translators: %s: numele categoriei */
+		$segment = sprintf( __( '%s: prețuri și stoc', 'techstore' ), techstore_t( (string) $term->name ) );
+		return $segment . $suffix . ' - ' . $site;
+	}
+
+	$key = techstore_seo_context_key();
+	if ( '' === $key || empty( $segments[ $key ] ) ) {
+		return $title;
+	}
+	$post_id = techstore_seo_context_post_id( $key );
+	if ( $post_id && '' !== trim( (string) get_post_meta( $post_id, 'rank_math_title', true ) ) ) {
+		return $title;
+	}
+	return $segments[ $key ] . ( 'shop' === $key ? $suffix : '' ) . ' - ' . $site;
+}
+
+add_filter( 'rank_math/frontend/description', 'techstore_seo_auto_description', 12 );
+add_filter( 'rank_math/opengraph/facebook/og_description', 'techstore_seo_auto_description', 12 );
+add_filter( 'rank_math/opengraph/twitter/twitter_description', 'techstore_seo_auto_description', 12 );
+/**
+ * Descrierea recomandată pentru paginile principale, dacă Rank Math nu are una sau are încă
+ * una dintre cele puse de versiunile anterioare ale temei. O descriere scrisă de dumneavoastră rămâne.
+ *
+ * @param string $description Descrierea de la Rank Math.
+ * @return string
+ */
+function techstore_seo_auto_description( $description ) {
+	if ( ! techstore_seo_on( 'seo_auto_meta' ) ) {
+		return $description;
+	}
+	$key   = techstore_seo_context_key();
+	$texts = techstore_seo_page_texts();
+	if ( '' === $key || empty( $texts[ $key ]['desc'] ) ) {
+		return $description;
+	}
+	$current = trim( (string) $description );
+	$legacy  = techstore_seo_legacy_descriptions();
+	if ( '' === $current || in_array( $current, $legacy[ $key ] ?? array(), true ) ) {
+		return $texts[ $key ]['desc'];
+	}
+	return $description;
+}
+
+add_filter( 'rank_math/json_ld', 'techstore_seo_product_schema', 90 );
+/**
+ * Schema produsului: adaugă brandul (atributul „Producător”) și scoate numele magazinului din
+ * numele produsului („Noctua NT-H1 - FpsTech Gear” → „Noctua NT-H1”). Fără brand, Google nu
+ * poate afișa produsul cu preț și producător.
+ *
+ * @param array $data Entitățile schemei.
+ * @return array
+ */
+function techstore_seo_product_schema( $data ) {
+	if ( ! techstore_seo_on( 'seo_auto_meta' ) || ! is_array( $data ) || ! function_exists( 'is_product' ) || ! is_product() ) {
+		return $data;
+	}
+	$brand = '';
+	$terms = get_the_terms( get_queried_object_id(), 'pa_producator' );
+	if ( is_array( $terms ) && ! empty( $terms[0]->name ) ) {
+		$brand = trim( (string) $terms[0]->name );
+	}
+	$site   = ' - ' . (string) get_bloginfo( 'name' );
+	$length = strlen( $site );
+	foreach ( $data as $key => $node ) {
+		if ( ! is_array( $node ) || ! isset( $node['@type'] ) || ! in_array( 'Product', (array) $node['@type'], true ) ) {
+			continue;
+		}
+		if ( '' !== $brand && empty( $node['brand'] ) ) {
+			$node['brand'] = array( '@type' => 'Brand', 'name' => $brand );
+		}
+		if ( ! empty( $node['name'] ) && is_string( $node['name'] ) && $length > 3 && substr( $node['name'], -$length ) === $site ) {
+			$node['name'] = substr( $node['name'], 0, -$length );
+		}
+		$data[ $key ] = $node;
+	}
+	return $data;
 }
 
 /* -------------------------------------------------------------------------
