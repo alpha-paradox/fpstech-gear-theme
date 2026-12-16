@@ -81,9 +81,10 @@ function techstore_xlsx_col_index( $letters ) {
  *
  * @param string $bytes Conținutul .xlsx.
  * @param string $sheet Numele foii dorite (altfel prima).
+ * @param bool   $strict Dacă e adevărat și foaia nu există, întoarce null (în loc de prima foaie).
  * @return array<int, array<int, string>>|null
  */
-function techstore_xlsx_read_sheet( $bytes, $sheet = 'Produse' ) {
+function techstore_xlsx_read_sheet( $bytes, $sheet = 'Produse', $strict = false ) {
 	$files = techstore_zip_read( $bytes );
 	if ( ! $files || empty( $files['xl/workbook.xml'] ) || ! function_exists( 'simplexml_load_string' ) ) {
 		return null;
@@ -140,7 +141,7 @@ function techstore_xlsx_read_sheet( $bytes, $sheet = 'Produse' ) {
 			$target = $path;
 		}
 	}
-	$target = $target ? $target : $first;
+	$target = $target ? $target : ( $strict ? '' : $first );
 	if ( ! $target || empty( $files[ $target ] ) || ! ( $ws = $load( $files[ $target ] ) ) ) {
 		return null;
 	}
@@ -624,4 +625,192 @@ function techstore_products_texts( $row, $site = 'FpsTech Gear' ) {
  */
 function techstore_html_text( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' );
+}
+
+/* -------------------------------------------------------------------------
+ * Descrieri și specificații dintr-un Excel (foile „Produse” și „Specificații”)
+ * ---------------------------------------------------------------------- */
+
+/**
+ * Text simplu (paragrafe, liste cu „•”) => HTML minimal.
+ *
+ * @param string $text Text.
+ * @return string
+ */
+function techstore_texts_plain_to_html( $text ) {
+	$out = array();
+	foreach ( preg_split( '/\n\s*\n/', str_replace( array( "\r\n", "\r" ), "\n", trim( (string) $text ) ) ) as $block ) {
+		$lines = array_values( array_filter( array_map( 'trim', explode( "\n", $block ) ), 'strlen' ) );
+		if ( ! $lines ) {
+			continue;
+		}
+		$bullets = array_filter( $lines, function ( $l ) { return 1 === preg_match( '/^(?:•|-)\s+/u', $l ); } );
+		if ( count( $bullets ) === count( $lines ) ) {
+			$out[] = '<ul>' . implode( '', array_map( function ( $l ) { return '<li>' . techstore_html_text( preg_replace( '/^(?:•|-)\s+/u', '', $l ) ) . '</li>'; }, $lines ) ) . '</ul>';
+		} else {
+			$out[] = '<p>' . implode( '<br>', array_map( 'techstore_html_text', $lines ) ) . '</p>';
+		}
+	}
+	return implode( '', $out );
+}
+
+/**
+ * Citește un .xlsx cu texte: foaia „Produse” (SKU, Descriere scurtă, Descriere lungă) și, opțional,
+ * foaia „Specificații” (SKU, Specificație, Valoare, Tip). Nu scrie nimic.
+ *
+ * @param string $bytes Conținutul .xlsx.
+ * @return array{items: array<string, array{short:string, long:string, specs:array<int, array{0:string,1:string,2:bool}>}>, error: string}
+ */
+function techstore_texts_read_xlsx( $bytes ) {
+	$prod = techstore_xlsx_read_sheet( $bytes, 'Produse', true );
+	if ( null === $prod ) {
+		return array( 'items' => array(), 'error' => 'bad_xlsx' );
+	}
+	$cols = array();
+	$head = null;
+	foreach ( $prod as $i => $line ) {
+		$found = array();
+		foreach ( $line as $col => $cell ) {
+			$f = techstore_products_fold( $cell );
+			if ( 'sku' === $f ) {
+				$found['sku'] = $col;
+			} elseif ( 'descriere scurta' === $f ) {
+				$found['short'] = $col;
+			} elseif ( 0 === strpos( $f, 'descriere lunga' ) ) {
+				$key = false !== strpos( $f, 'html' ) ? 'long_html' : 'long_text';
+				if ( ! isset( $found[ $key ] ) ) {
+					$found[ $key ] = $col;
+				}
+			}
+		}
+		if ( isset( $found['sku'] ) ) {
+			$head = $i;
+			$cols = $found;
+			break;
+		}
+	}
+	if ( null === $head ) {
+		return array( 'items' => array(), 'error' => 'no_header' );
+	}
+	if ( ! isset( $cols['short'] ) && ! isset( $cols['long_html'] ) && ! isset( $cols['long_text'] ) ) {
+		return array( 'items' => array(), 'error' => 'no_text_columns' );
+	}
+
+	$cell = static function ( $line, $key ) use ( $cols ) {
+		return isset( $cols[ $key ], $line[ $cols[ $key ] ] ) ? trim( (string) $line[ $cols[ $key ] ] ) : '';
+	};
+	$items = array();
+	foreach ( array_slice( $prod, $head + 1 ) as $line ) {
+		$sku = preg_replace( '/[^A-Za-z0-9._\-]/', '', $cell( $line, 'sku' ) );
+		if ( '' === $sku ) {
+			continue;
+		}
+		$long = $cell( $line, 'long_html' );
+		if ( '' === $long ) {
+			$long = techstore_texts_plain_to_html( $cell( $line, 'long_text' ) );
+		}
+		$items[ $sku ] = array( 'short' => $cell( $line, 'short' ), 'long' => $long, 'specs' => array() );
+	}
+
+	$spec = techstore_xlsx_read_sheet( $bytes, 'Specificații', true );
+	if ( is_array( $spec ) ) {
+		$sc   = array();
+		$shead = null;
+		foreach ( $spec as $i => $line ) {
+			$found = array();
+			foreach ( $line as $col => $c ) {
+				$f = techstore_products_fold( $c );
+				if ( in_array( $f, array( 'sku', 'specificatie', 'valoare', 'tip' ), true ) ) {
+					$found[ $f ] = $col;
+				}
+			}
+			if ( isset( $found['sku'], $found['specificatie'], $found['valoare'] ) ) {
+				$shead = $i;
+				$sc    = $found;
+				break;
+			}
+		}
+		if ( null !== $shead ) {
+			foreach ( array_slice( $spec, $shead + 1 ) as $line ) {
+				$sku   = preg_replace( '/[^A-Za-z0-9._\-]/', '', isset( $line[ $sc['sku'] ] ) ? (string) $line[ $sc['sku'] ] : '' );
+				$label = trim( preg_replace( '/\s+/', ' ', isset( $line[ $sc['specificatie'] ] ) ? (string) $line[ $sc['specificatie'] ] : '' ) );
+				$value = trim( preg_replace( '/\s+/', ' ', isset( $line[ $sc['valoare'] ] ) ? (string) $line[ $sc['valoare'] ] : '' ) );
+				if ( '' === $sku || '' === $label || '' === $value || ! isset( $items[ $sku ] ) || count( $items[ $sku ]['specs'] ) >= 40 ) {
+					continue;
+				}
+				$type = isset( $sc['tip'], $line[ $sc['tip'] ] ) ? techstore_products_fold( (string) $line[ $sc['tip'] ] ) : '';
+				$items[ $sku ]['specs'][] = array( substr( $label, 0, 80 ), substr( $value, 0, 500 ), false !== strpos( $type, 'global' ) || false !== strpos( $type, 'filtru' ) );
+			}
+		}
+	}
+
+	return array( 'items' => $items, 'error' => $items ? '' : 'no_rows' );
+}
+
+/**
+ * Textul e cel generat de import (sau gol), deci poate fi înlocuit fără grija că se pierde munca cuiva.
+ *
+ * @param string $text Descrierea curentă.
+ * @param string $sku  SKU.
+ * @return bool
+ */
+function techstore_texts_is_generic( $text, $sku ) {
+	$plain = trim( preg_replace( '/\s+/', ' ', strip_tags( (string) $text ) ) );
+	if ( '' === $plain ) {
+		return true;
+	}
+	return false !== strpos( $plain, 'Datele de mai jos sunt cele identificate pentru acest model' )
+		|| false !== strpos( $plain, 'Produs demonstrativ' )
+		|| ( '' !== $sku && 1 === preg_match( '/ Cod produs ' . preg_quote( $sku, '/' ) . '\.$/', $plain ) );
+}
+
+/**
+ * Ce se face cu descrierea scurtă și cu cea lungă ale unui produs existent.
+ *
+ * Valori: none (nimic în fișier), set (era goală), replace_generic (era textul generat de temă),
+ * overwrite (text scris de client, dar s-a cerut suprascrierea), keep (text scris de client, rămâne).
+ *
+ * @param array $item    Rând din fișier: short, long.
+ * @param array $current Descrierile curente: short, long, sku.
+ * @param array $opts    overwrite_texts (bool).
+ * @return array{short:string, long:string}
+ */
+function techstore_texts_plan( $item, $current, $opts = array() ) {
+	$out = array();
+	foreach ( array( 'short', 'long' ) as $field ) {
+		if ( '' === trim( (string) ( $item[ $field ] ?? '' ) ) ) {
+			$out[ $field ] = 'none';
+			continue;
+		}
+		$cur = (string) ( $current[ $field ] ?? '' );
+		if ( '' === trim( strip_tags( $cur ) ) ) {
+			$out[ $field ] = 'set';
+		} elseif ( techstore_texts_is_generic( $cur, (string) ( $current['sku'] ?? '' ) ) ) {
+			$out[ $field ] = 'replace_generic';
+		} else {
+			$out[ $field ] = ! empty( $opts['overwrite_texts'] ) ? 'overwrite' : 'keep';
+		}
+	}
+	return $out;
+}
+
+/**
+ * Atributele noi trec în față (în ordinea din fișier); cele vechi, care nu se repetă, rămân după ele.
+ *
+ * @param array<int, array{key:string, data:mixed}> $existing Atributele curente.
+ * @param array<int, array{key:string, data:mixed}> $incoming Atributele din fișier.
+ * @return array<int, array{key:string, data:mixed}>
+ */
+function techstore_texts_merge( $existing, $incoming ) {
+	$by = array();
+	foreach ( $incoming as $item ) {
+		$by[ $item['key'] ] = $item;
+	}
+	$out = array_values( $by );
+	foreach ( $existing as $item ) {
+		if ( ! isset( $by[ $item['key'] ] ) ) {
+			$out[] = $item;
+		}
+	}
+	return $out;
 }

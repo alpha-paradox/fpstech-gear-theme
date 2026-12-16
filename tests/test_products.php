@@ -130,5 +130,49 @@ check( 'SKU curățat de caractere periculoase', 'AB-12' === techstore_products_
 check( 'ZIP invalid → null', null === techstore_zip_read( 'nu e zip' ) );
 check( 'tip de fișier greșit', 'bad_type' === techstore_products_read_upload( 'x.exe', 'abc' )['error'] );
 
+/* --- descrieri și specificații din Excel (v3.6.0) --- */
+$fx  = __DIR__ . '/fixtures/texte-sample.xlsx';
+$txt = techstore_texts_read_xlsx( file_get_contents( $fx ) );
+check( 'texte: fișierul de probă se citește fără eroare', '' === $txt['error'], $txt['error'] );
+check( 'texte: 2 produse (rândul fără SKU se sare)', array( 'TEXT1', 'TEXT2' ) === array_keys( $txt['items'] ), json_encode( array_keys( $txt['items'] ) ) );
+$t1 = $txt['items']['TEXT1'];
+$t2 = $txt['items']['TEXT2'];
+check( 'texte: descrierea scurtă păstrează diacriticele', 'Ventilator de test, 120 mm, PWM.' === $t1['short'] && 'Pastă de test de 3,5 g.' === $t2['short'] );
+check( 'texte: se preferă coloana cu HTML', '<p>Intro <b>ok</b></p><h3>Caracteristici</h3><ul><li>Unu</li></ul>' === $t1['long'], $t1['long'] );
+check( 'texte: fără HTML, textul simplu devine paragrafe și listă', '<p>Primul paragraf.<br>A doua linie.</p><ul><li>A</li><li>B</li></ul>' === $t2['long'], $t2['long'] );
+check( 'texte: specificațiile în ordinea din fișier, cu semnul „global”', array( array( 'Producător', 'Montech', true ), array( 'Flux de aer maxim', '73,1 CFM', false ), array( 'Control turație', 'PWM', true ) ) === $t1['specs'], json_encode( $t1['specs'] ) );
+check( 'texte: se sar SKU necunoscut și valoarea goală', 2 === count( $t2['specs'] ) && 'Densitate' === $t2['specs'][1][0], json_encode( $t2['specs'] ) );
+$ns = techstore_texts_read_xlsx( file_get_contents( __DIR__ . '/fixtures/texte-fara-specificatii.xlsx' ) );
+check( 'texte: fără foaia „Specificații” merge, doar cu descrierea scurtă', '' === $ns['error'] && array() === $ns['items']['ONLY1']['specs'] && '' === $ns['items']['ONLY1']['long'] );
+if ( $real ) {
+	check( 'texte: lista cu prețuri nu e luată drept fișier de texte', 'no_text_columns' === techstore_texts_read_xlsx( file_get_contents( $xlsx ) )['error'] );
+}
+check( 'texte: fișier care nu e xlsx', 'bad_xlsx' === techstore_texts_read_xlsx( 'nu e zip' )['error'] );
+$real_texts = $argv[2] ?? '';
+if ( $real_texts && is_readable( $real_texts ) ) {
+	$rt = techstore_texts_read_xlsx( file_get_contents( $real_texts ) );
+	check( 'texte reale: 25 de produse, toate cu descriere scurtă, lungă și specificații', '' === $rt['error'] && 25 === count( $rt['items'] ) && ! array_filter( $rt['items'], function ( $i ) { return '' === $i['short'] || '' === $i['long'] || count( $i['specs'] ) < 5; } ), $rt['error'] . ' ' . count( $rt['items'] ) );
+	check( 'texte reale: nicio valoare cu virgulă escapată (\\,) rămasă în foaia Specificații', ! array_filter( $rt['items'], function ( $i ) { foreach ( $i['specs'] as $s ) { if ( false !== strpos( $s[1], '\\' ) ) { return true; } } return false; } ) );
+	check( 'texte reale: Cantitate pasta = „3,5 g” ca în atributele existente', in_array( array( 'Cantitate', '3,5 g', true ), $rt['items']['PTNTH1']['specs'], true ) );
+}
+
+$gen = techstore_products_texts( array( 'category' => 'Ventilatoare', 'name' => 'Montech Test', 'sku' => 'TST1', 'ean' => '4710000000001', 'source_url' => '' ) );
+check( 'generic: textul creat de import e recunoscut (scurt și lung)', techstore_texts_is_generic( $gen['short'], 'TST1' ) && techstore_texts_is_generic( $gen['long'], 'TST1' ) );
+check( 'generic: text scris de client nu e generic', ! techstore_texts_is_generic( '<p>Ventilator foarte bun, testat de noi.</p>', 'TST1' ) );
+check( 'generic: gol = generic', techstore_texts_is_generic( '', 'TST1' ) && techstore_texts_is_generic( '<p> </p>', 'TST1' ) );
+$item = array( 'short' => 'Nou scurt', 'long' => '<p>Nou lung</p>' );
+$plan = techstore_texts_plan( $item, array( 'short' => $gen['short'], 'long' => '<p>Scris de mine</p>', 'sku' => 'TST1' ) );
+check( 'plan: scurtă generică se înlocuiește, lungă a clientului rămâne', 'replace_generic' === $plan['short'] && 'keep' === $plan['long'], json_encode( $plan ) );
+$plan = techstore_texts_plan( $item, array( 'short' => 'Scrisă de mine', 'long' => '', 'sku' => 'TST1' ), array( 'overwrite_texts' => true ) );
+check( 'plan: cu suprascriere, textul clientului se înlocuiește; lungă goală = set', 'overwrite' === $plan['short'] && 'set' === $plan['long'], json_encode( $plan ) );
+$plan = techstore_texts_plan( array( 'short' => '', 'long' => '' ), array( 'short' => 'x', 'long' => 'y', 'sku' => 'S' ) );
+check( 'plan: fără text în fișier nu se schimbă nimic', 'none' === $plan['short'] && 'none' === $plan['long'] );
+$merged = techstore_texts_merge(
+	array( array( 'key' => 'pa_culoare', 'data' => 'vechi' ), array( 'key' => 'c:serie', 'data' => 'veche' ), array( 'key' => 'c:extra', 'data' => 'ramane' ) ),
+	array( array( 'key' => 'pa_producator', 'data' => 'nou' ), array( 'key' => 'c:serie', 'data' => 'noua' ), array( 'key' => 'pa_culoare', 'data' => 'noua' ) )
+);
+check( 'merge: noile în față, cele cu aceeași cheie înlocuite, restul rămân la coadă', array( 'nou', 'noua', 'noua', 'ramane' ) === array_column( $merged, 'data' ) && array( 'pa_producator', 'c:serie', 'pa_culoare', 'c:extra' ) === array_column( $merged, 'key' ), json_encode( $merged ) );
+check( 'plain→html: HTML escapat', '<p>a &lt;b&gt; &amp; c</p>' === techstore_texts_plain_to_html( "a <b> & c" ) );
+
 echo $failures ? "\n$failures EȘECURI\n" : "\nALL PASSED\n";
 exit( $failures ? 1 : 0 );

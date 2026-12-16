@@ -1,6 +1,16 @@
-# Tech Store – temă copil Blocksy (v3.5.0)
+# Tech Store – temă copil Blocksy (v3.6.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.6.0 – Descrieri și specificații din Excel
+
+- **Card nou în Tech Store → Produse: „Descrieri și specificații din Excel”** (`inc/admin/products-texts.php`). Încărcați un `.xlsx` cu foaia „Produse” (coloanele `SKU`, `Descriere scurtă`, `Descriere lungă`; dacă sunt două coloane de descriere lungă, se folosește cea cu „HTML”, altfel textul simplu devine paragrafe și liste) și, opțional, foaia „Specificații” (`SKU`, `Specificație`, `Valoare`, `Tip`). Previzualizarea arată pe fiecare produs ce se întâmplă, apoi „Aplică exact ce vedeți mai sus” scrie.
+- **Nu se ating** prețul, stocul, titlul, categoriile, costurile și SEO. Produsul trebuie să existe deja (după SKU); SKU-urile fără produs se sar.
+- **Descrieri protejate**: implicit se înlocuiesc doar descrierile goale sau cele generate de import (`techstore_texts_is_generic()`); ce a scris clientul rămâne. Opțiunea „Suprascriu toate” le înlocuiește pe toate. Textul trece prin `wp_kses_post`.
+- **Specificații = atribute, fără pierderi**: spre deosebire de importul WooCommerce, care înlocuiește toate atributele, aici atributele din fișier se **îmbină** cu cele existente (`techstore_texts_merge()`): cele din fișier trec în față, în ordinea lor; cele cu aceeași cheie se înlocuiesc; restul rămân. Un `Tip` care conține „global”/„filtru” înseamnă atribut-filtru (taxonomie `pa_*`; eticheta se potrivește mai întâi cu atributele existente, apoi cu cele ale temei, altfel se creează), altfel e specificație liberă (atribut personalizat, vizibil în „Specificații tehnice”).
+- Importul „Adaugă produse noi” refuză acum un fișier fără niciun preț sau cost (altfel un fișier de descrieri ar fi creat ciorne goale) și trimite la cardul nou.
+- `techstore_xlsx_read_sheet()` are parametrul `$strict` (foaia lipsă => `null`, nu prima foaie).
+- Teste: `tests/test_products.php` (citirea foilor, text simplu → HTML, text generic vs. al clientului, planul, îmbinarea atributelor; rulat și pe Excel-ul real cu 25 de produse, dat ca al doilea argument). Probe în `tests/fixtures/`. Scrierea în WooCommerce (`techstore_texts_apply_one()`) NU a fost rulată pe un WooCommerce real: de aceea începeți cu previzualizarea și cu un produs.
 
 ## v3.5.0 – SEO: titluri în română, descrieri noi, brandul produsului în schema, texte recomandate
 

@@ -406,7 +406,15 @@ function techstore_products_notice() {
 				$text .= ' ' . __( 'Erori:', 'techstore' ) . ' ' . implode( '; ', array_map( 'sanitize_text_field', $d['errors'] ) );
 			}
 			break;
-		case 'saved':
+		case 'texts':
+				/* translators: 1: produse actualizate, 2: SKU fără produs pe site */
+				$text = sprintf( __( 'Descrieri și specificații: %1$d produse actualizate, %2$d SKU fără produs pe site (sărite).', 'techstore' ), (int) $d['updated'], (int) $d['missing'] );
+				if ( ! empty( $d['errors'] ) ) {
+					$class = 'notice-warning';
+					$text .= ' ' . __( 'Erori:', 'techstore' ) . ' ' . implode( '; ', array_map( 'sanitize_text_field', $d['errors'] ) );
+				}
+				break;
+			case 'saved':
 			/* translators: %d: număr produse */
 			$text = sprintf( __( 'Salvat: %d produse modificate.', 'techstore' ), (int) $d['changed'] );
 			if ( ! empty( $d['errors'] ) ) {
@@ -446,6 +454,7 @@ function techstore_products_page() {
 		<?php else : ?>
 			<p class="ts-admin__intro"><?php esc_html_e( 'Aici gestionați toate produsele într-un singur loc: stocul, costurile, prețul și marja. Mai jos puteți importa produse noi dintr-o listă Excel sau CSV, cu atribute, descrieri și SEO completate. Tot ce apare aici se poate edita și din pagina fiecărui produs.', 'techstore' ); ?></p>
 			<?php techstore_products_render_import(); ?>
+			<?php techstore_products_render_texts(); ?>
 			<?php techstore_products_render_table(); ?>
 		<?php endif; ?>
 	</div>
@@ -584,6 +593,11 @@ function techstore_products_handle_import() {
 		techstore_products_redirect( 'error', array( 'text' => $errors[ $parsed['error'] ] ?? $parsed['error'] ) );
 	}
 	$rows = $parsed['rows'];
+
+	// Un fișier fără niciun preț sau cost (de ex. cel cu descrieri) ar crea ciorne goale: îl trimitem la cardul potrivit.
+	if ( ! array_filter( $rows, function ( $r ) { return null !== $r['buy'] || null !== $r['price']; } ) ) {
+		techstore_products_redirect( 'error', array( 'text' => __( 'Fișierul nu are prețuri sau costuri. Dacă are descrieri și specificații, folosiți cardul „Descrieri și specificații din Excel” de mai jos.', 'techstore' ) ) );
+	}
 
 	if ( isset( $_POST['ts_do'] ) && 'preview' === $_POST['ts_do'] ) {
 		set_transient( 'techstore_products_rows_' . get_current_user_id(), array( 'rows' => $rows, 'opts' => $opts ), 900 );

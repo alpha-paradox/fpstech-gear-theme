@@ -12,6 +12,15 @@ Ghid pentru proprietar. Totul se găsește acum și în meniul din stânga al Wo
 - A doua importare **nu vă stinge munca**: fără „suprascrie” se actualizează doar costurile și datele de furnizor, nu prețul, textele sau SEO.
 - Nu au fost încărcate poze și nu există specificații inventate. **Descrierile sunt generice** – merită completate cu text real și fotografii înainte de promovare.
 
+## 1b. Descrieri și specificații din Excel (v3.6.0)
+
+**Tech Store → Produse → „Descrieri și specificații din Excel”.** Pentru produsele deja create (după SKU) puteți încărca un `.xlsx` cu foaia „Produse” (SKU, Descriere scurtă, Descriere lungă) și foaia „Specificații” (SKU, Specificație, Valoare, Tip). Prețul, stocul, titlul, categoriile și SEO nu se schimbă.
+
+- Începeți cu **„Previzualizează”**: vedeți la fiecare produs dacă descrierile se adaugă, înlocuiesc textul generat de import sau rămân.
+- Implicit **ce ați scris dumneavoastră rămâne**; alegeți „Suprascriu toate” doar dacă vreți să le înlocuiți.
+- Specificațiile se **adaugă** la atributele produsului (cele cu același nume se înlocuiesc, restul rămân). „Tip” cu „global” = atribut-filtru (Producător, Culoare…), altfel specificație liberă.
+- Un fișier de acest fel nu merge în cardul „Adaugă produse noi” (nu are prețuri); aplicația vă trimite aici.
+
 ## 2. Gestionarea produselor (tabelul)
 
 **Tech Store → Produse** (tabelul de jos). Coloane, în ordine: ID, poză, titlu, descriere, descriere scurtă, tip produs, status, achiziție fără TVA, timbru, ambalaj, **cost cu TVA** (calculat), preț vânzare, preț redus, **marjă de câștig** (calculată), **cât se mai poate adăuga** (calculat), SKU, stare stoc (în stoc / stoc epuizat / precomandă), cantitate stoc, sursa stocului (propriu / furnizor) și reper piață.

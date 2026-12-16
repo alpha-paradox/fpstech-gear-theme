@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '3.5.0' );
+define( 'TECHSTORE_VERSION', '3.6.0' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
@@ -58,6 +58,7 @@ if ( is_admin() ) {
 	require_once TECHSTORE_DIR . '/inc/admin/seo-panel.php';
 	require_once TECHSTORE_DIR . '/inc/products-data.php';
 	require_once TECHSTORE_DIR . '/inc/admin/products.php';
+	require_once TECHSTORE_DIR . '/inc/admin/products-texts.php';
 	require_once TECHSTORE_DIR . '/inc/admin/price-calculator.php';
 	require_once TECHSTORE_DIR . '/inc/admin/inventory-connection.php';
 	if ( class_exists( 'WooCommerce' ) ) {
