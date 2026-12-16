@@ -713,7 +713,7 @@ function techstore_products_snapshot( $product ) {
 			array(
 				$product->get_name( 'edit' ), $product->get_description( 'edit' ), $product->get_short_description( 'edit' ), $product->get_status( 'edit' ), $product->get_sku( 'edit' ),
 				$product->get_regular_price( 'edit' ), $product->get_sale_price( 'edit' ), $product->get_manage_stock( 'edit' ), $product->get_stock_quantity( 'edit' ), $product->get_stock_status( 'edit' ), $product->get_backorders( 'edit' ),
-				$product->get_meta( '_ts_stock_source' ), techstore_product_price_inputs( $product ),
+				$product->get_meta( '_ts_stock_source' ), techstore_product_price_inputs( $product ), $product->get_featured( 'edit' ),
 			)
 		)
 	);
@@ -829,6 +829,8 @@ function techstore_products_render_table() {
 						<th><?php esc_html_e( 'Descriere scurtă', 'techstore' ); ?></th>
 						<th><?php esc_html_e( 'Tip produs', 'techstore' ); ?></th>
 						<th><?php esc_html_e( 'Status', 'techstore' ); ?></th>
+						<th title="<?php esc_attr_e( 'Da = apare în „Recomandate acum” pe prima pagină (dacă e în stoc)', 'techstore' ); ?>"><?php esc_html_e( 'Pe prima pagină', 'techstore' ); ?></th>
+						<th title="<?php esc_attr_e( 'Din comenzile plătite; cu ele se aleg cele mai populare produse', 'techstore' ); ?>"><?php esc_html_e( 'Vândute', 'techstore' ); ?></th>
 						<th><?php esc_html_e( 'Achiziție fără TVA', 'techstore' ); ?></th>
 						<th><?php esc_html_e( 'Timbru', 'techstore' ); ?></th>
 						<th><?php esc_html_e( 'Ambalaj', 'techstore' ); ?></th>
@@ -871,6 +873,13 @@ function techstore_products_render_table() {
 									<?php endforeach; ?>
 								</select>
 							</td>
+							<td>
+								<select name="<?php echo esc_attr( $name ); ?>[featured]">
+									<option value="0" <?php selected( ! $product->get_featured() ); ?>><?php esc_html_e( 'Nu', 'techstore' ); ?></option>
+									<option value="1" <?php selected( $product->get_featured() ); ?>><?php esc_html_e( 'Da', 'techstore' ); ?></option>
+								</select>
+							</td>
+							<td class="ts-c-sales"><?php echo (int) $product->get_total_sales(); ?></td>
 							<?php foreach ( array( 'buy' => '_ts_cost_net', 'stamp' => '_ts_stamp_net', 'packaging' => '_ts_packaging' ) as $k => $meta ) : ?>
 								<td><input type="text" inputmode="decimal" class="small-text" data-f="<?php echo esc_attr( $k ); ?>" name="<?php echo esc_attr( $name . '[' . $meta . ']' ); ?>" value="<?php echo esc_attr( '' === $inputs[ $k ] ? '' : (string) $inputs[ $k ] ); ?>"></td>
 							<?php endforeach; ?>
@@ -1053,6 +1062,9 @@ function techstore_products_handle_save() {
 				$value = techstore_product_cost_clean( $key, $row[ $key ] );
 				'' === $value ? $product->delete_meta_data( $key ) : $product->update_meta_data( $key, $value );
 			}
+		}
+		if ( isset( $row['featured'] ) ) {
+			$product->set_featured( '1' === (string) $row['featured'] );
 		}
 		if ( isset( $row['source'] ) ) {
 			$product->update_meta_data( '_ts_stock_source', 'own' === $row['source'] ? 'own' : 'supplier' );

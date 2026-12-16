@@ -1,6 +1,16 @@
-# Tech Store – temă copil Blocksy (v3.7.0)
+# Tech Store – temă copil Blocksy (v3.8.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.8.0 – „Recomandate acum” mereu cu 4 produse, alese de dumneavoastră sau după popularitate
+
+- **Prima pagină**: secțiunea „Recomandate acum” arăta doar produsele marcate ★ în WooCommerce (pe live, niciunul → secțiune goală). Acum folosește shortcode-ul `[techstore_featured]` (`inc/featured.php`) și arată mereu același număr de produse (4 implicit).
+- **Cum se aleg** (în ordine): produse în stoc; cele marcate de dumneavoastră (doar în modul „Cele marcate de mine, completate cu cele mai populare”); cele cu poză; cele mai vândute (`total_sales`); cele mai noi. Dacă sunt prea puține produse cu poză, se completează cu cele fără, ca să rămână mereu N.
+- **Alegerea dumneavoastră**: în Tech Store → Produse există coloanele „Pe prima pagină” (Nu/Da, se salvează cu restul tabelului; același lucru ca steluța ★ din WooCommerce → Produse) și „Vândute” (numărul care decide popularitatea).
+- **Setări noi** (Tech Store → Magazin): „Recomandate pe prima pagină” (manual + completare automată / doar automat) și „Câte produse recomandate” (2–12, implicit 4).
+- **Actualizare automată**: lista se recalculează când se salvează un produs, se schimbă stocul sau intră o comandă (și se golește pagina principală din LiteSpeed); altfel se păstrează o oră.
+- **Migrare 3.8.0**: înlocuiește `[products … visibility="featured" …]` din pagina principală cu `[techstore_featured columns="4"]`.
+- Test nou: `tests/test_featured.php` (alegerea produselor). Afișarea nu a putut fi verificată pe un WordPress local.
 
 ## v3.7.0 – Mai multe filtre în magazin, „Plată cu cardul sau ramburs”
 

@@ -18,6 +18,6 @@
 <!-- /wp:group -->
 
 <!-- wp:shortcode -->
-[products limit="8" columns="4" visibility="featured" orderby="date"]
+[techstore_featured columns="4"]
 <!-- /wp:shortcode --></div>
 <!-- /wp:group -->

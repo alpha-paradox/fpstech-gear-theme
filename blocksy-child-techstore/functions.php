@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '3.7.0' );
+define( 'TECHSTORE_VERSION', '3.8.0' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
@@ -46,6 +46,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once TECHSTORE_DIR . '/inc/woocommerce.php';
 	require_once TECHSTORE_DIR . '/inc/configurator.php';
 	require_once TECHSTORE_DIR . '/inc/filters.php';
+	require_once TECHSTORE_DIR . '/inc/featured.php';       // „Recomandate acum” pe prima pagină: cele mai populare, la alegerea clientului.
 	require_once TECHSTORE_DIR . '/inc/checkout-terms.php'; // Căsuța de termeni la finalizarea comenzii.
 }
 

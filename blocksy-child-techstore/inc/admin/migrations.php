@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TECHSTORE_MIGRATION_VERSION = '3.7.0';
+const TECHSTORE_MIGRATION_VERSION = '3.8.0';
 
 add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
 /**
@@ -32,6 +32,7 @@ add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
  *  - 3.4.0: linkurile ANPC din paginile legale (anpc.ro/ce-este-sal/ nu mai există: acum anpc.ro/sal/);
  *  - 3.4.1: retur, retragere și anulare afișează emailul pentru retururi (setarea withdraw_email);
  *  - 3.7.0: filtre noi în magazin (atribute lipsă, categorie, doar în stoc) și „Plată cu cardul sau ramburs”
+ *  - 3.8.0: „Recomandate acum” de pe prima pagină folosește [techstore_featured] (mereu 4 produse, cele mai populare)
  *    (fără „în rate”) în setări, pagina principală și paginile legale.
  */
 function techstore_maybe_migrate() {
@@ -73,6 +74,9 @@ function techstore_maybe_migrate() {
 	}
 	if ( '0' !== $done && version_compare( $done, '3.7.0', '<' ) ) {
 		$notices[] = techstore_migrate_filters_and_payment();
+	}
+	if ( '0' !== $done && version_compare( $done, '3.8.0', '<' ) ) {
+		$notices[] = techstore_migrate_featured_shortcode();
 	}
 	if ( $notices ) {
 		update_option( 'techstore_migration_notice', $notices, false );
@@ -128,6 +132,30 @@ function techstore_migrate_filters_and_payment() {
 	return array(
 		'type'    => 'success',
 		'message' => __( 'Versiunea 3.7.0: filtrele din magazin includ acum categoria, disponibilitatea (inclusiv „Doar produse în stoc”) și atributele culoare, iluminare, control turație, tip switch, cantitate, dimensiune; textul despre plată este „Plată cu cardul sau ramburs”.', 'techstore' ),
+	);
+}
+
+/**
+ * 3.8.0 – „Recomandate acum” de pe prima pagină.
+ *
+ * Înlocuiește [products … visibility="featured" …] din pagina principală cu [techstore_featured],
+ * care arată mereu același număr de produse (cele mai populare, cu poză, în stoc) și poate fi
+ * controlat din Tech Store → Produse.
+ *
+ * @return array{type:string,message:string}
+ */
+function techstore_migrate_featured_shortcode() {
+	$front = (int) get_option( 'page_on_front' );
+	$post  = $front ? get_post( $front ) : null;
+	if ( $post ) {
+		$new = preg_replace( '/\[products\b[^\]]*visibility="featured"[^\]]*\]/', '[techstore_featured columns="4"]', (string) $post->post_content, -1, $count );
+		if ( $count && null !== $new ) {
+			wp_update_post( wp_slash( array( 'ID' => $front, 'post_content' => $new ) ) );
+		}
+	}
+	return array(
+		'type'    => 'success',
+		'message' => __( 'Versiunea 3.8.0: „Recomandate acum” de pe prima pagină arată mereu 4 produse, alese dintre cele mai populare (în stoc, întâi cele cu poză). Le puteți alege dumneavoastră din coloana „Pe prima pagină” din Tech Store → Produse.', 'techstore' ),
 	);
 }
 
