@@ -5,7 +5,7 @@ Proiect: tema WordPress/WooCommerce a magazinului fpstech-gear.ro. Cod în `bloc
 ## Reguli de lucru
 
 - Fiecare versiune nouă: crești `Version:` din `style.css` **și** `TECHSTORE_VERSION` din `functions.php` (același număr), adaugi o secțiune în `blocksy-child-techstore/README.md`, apoi `python scripts/make_zip.py` (produce `dist/blocksy-child-techstore_v<versiune>.zip`).
-- Verificări înainte de livrare: `php -l` pe fiecare fișier PHP modificat, testele din `tests/` (`python tests/test_i18n_catalog.py`, `php tests/test_i18n.php`, `php tests/test_security.php`, `php tests/test_seo.php`, `php tests/test_pricing.php`, `php tests/test_products.php`), `node --check` și `node tests/test_pricing_js.js` pe JS, acolade echilibrate în CSS. Dacă nu ai PHP local, spune clar că sintaxa PHP nu a fost verificată.
+- Verificări înainte de livrare: `php -l` pe fiecare fișier PHP modificat, testele din `tests/` (`python tests/test_i18n_catalog.py`, `php tests/test_i18n.php`, `php tests/test_security.php`, `php tests/test_netopia_badge.php`, `php tests/test_seo.php`, `php tests/test_pricing.php`, `php tests/test_products.php`), `node --check` și `node tests/test_pricing_js.js` pe JS, acolade echilibrate în CSS. Dacă nu ai PHP local, spune clar că sintaxa PHP nu a fost verificată.
 - Un commit + etichetă `vX.Y.Z` per versiune livrată.
 - Nu pune în repo parole, chei, exporturi de setări sau date reale ale firmei.
 

@@ -1,6 +1,13 @@
-# Tech Store – temă copil Blocksy (v3.6.0)
+# Tech Store – temă copil Blocksy (v3.6.1)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.6.1 – Insigna oficială NETOPIA în footer
+
+- Câmp nou **Tech Store → NETOPIA și ANPC → „Insigna NETOPIA (codul din contul NETOPIA)”** (`netopia_badge`): se lipește codul `<iframe src="https://mny.ro/npId.html?…&secret=…">` primit de la NETOPIA (sau doar adresa ori numărul secret). Tema păstrează doar secretul și varianta (`techstore_netopia_badge_normalize`, apelată la salvare: altfel `sanitize_text_field` ar șterge codul) și afișează iframe-ul în footer, la „Plăți securizate”, cu prioritate față de imaginea `netopia_logo` și de sigla din plugin.
+- Culoarea trimisă către NETOPIA e fundalul footer-ului (`#05080d`), deci sigla iese albă (cu `color=#ffffff` din codul original ar ieși neagră, invizibilă pe footer). Iframe-ul are `color-scheme: light` (altfel, cu schema „dark” a site-ului, browserul pune un fundal alb opac în spatele lui), `sandbox` (scripturi + deschiderea netopia-payments.com în tab nou), `loading="lazy"`.
+- Instrumente și status: „Sigla NETOPIA în footer” e OK cu insigna sau cu imaginea.
+- Test nou: `php tests/test_netopia_badge.php` (10 verificări). Verificat pe WordPress local: salvarea codului prin formularul din setări și afișarea siglei albe NETOPIA + Mastercard + VISA în footer.
 
 ## v3.6.0 – Descrieri și specificații din Excel
 

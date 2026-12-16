@@ -210,7 +210,8 @@ function techstore_system_checks() {
 			$add( 'warn', __( 'Plata cu cardul NETOPIA', 'techstore' ), __( 'Pluginul oficial „NETOPIA Payments” nu este instalat. Până atunci, plata cu cardul nu e disponibilă prin NETOPIA.', 'techstore' ), admin_url( 'plugin-install.php?s=netopia+payments&tab=search' ), __( 'Instalează', 'techstore' ) );
 		}
 	}
-	$add( techstore_opt( 'netopia_logo' ) ? 'ok' : 'warn', __( 'Sigla NETOPIA în footer', 'techstore' ), techstore_opt( 'netopia_logo' ) ? __( 'Setată.', 'techstore' ) : __( 'Lipsește. NETOPIA o cere pe site (Identitate vizuală din contul NETOPIA).', 'techstore' ), $compliance_url, __( 'Setează', 'techstore' ) );
+	$netopia_set = techstore_opt( 'netopia_badge' ) || techstore_opt( 'netopia_logo' );
+	$add( $netopia_set ? 'ok' : 'warn', __( 'Sigla NETOPIA în footer', 'techstore' ), $netopia_set ? ( techstore_opt( 'netopia_badge' ) ? __( 'Insigna oficială NETOPIA (iframe) este setată.', 'techstore' ) : __( 'Setată (imagine).', 'techstore' ) ) : __( 'Lipsește insigna oficială. Lipiți codul <iframe> din contul NETOPIA în Tech Store → NETOPIA și ANPC.', 'techstore' ), $compliance_url, __( 'Setează', 'techstore' ) );
 	$add( techstore_opt( 'anpc_sal_img' ) ? 'ok' : 'warn', __( 'Pictograma ANPC SAL', 'techstore' ), techstore_opt( 'anpc_sal_img' ) ? __( 'Setată, cu link către reclamatiisal.anpc.ro.', 'techstore' ) : __( 'Se afișează insigna text. Pentru verificarea NETOPIA, puneți pictograma oficială de pe anpc.ro (250 × 50 px).', 'techstore' ), $compliance_url, __( 'Setează', 'techstore' ) );
 	$legal_missing = array();
 	foreach ( array( 'termeni-si-conditii', 'politica-de-confidentialitate', 'politica-gdpr', 'politica-de-retur', 'retragere-din-contract', 'politica-de-anulare', 'livrare-si-plata' ) as $slug ) {

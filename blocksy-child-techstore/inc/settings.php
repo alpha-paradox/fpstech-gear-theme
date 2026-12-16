@@ -206,6 +206,11 @@ function techstore_settings_sanitize( $input, $fill_defaults = false, $only_keys
 				break;
 
 			default:
+				if ( 'netopia_badge' === $key && function_exists( 'techstore_netopia_badge_normalize' ) ) {
+					// Codul <iframe> ar fi șters de sanitize_text_field: păstrăm doar secretul și varianta.
+					$clean[ $key ] = techstore_netopia_badge_normalize( (string) $raw );
+					break;
+				}
 				// Separatorii pot fi un singur spațiu: nu le aplicăm trim.
 				$clean[ $key ] = in_array( $key, array( 'thousand_sep', 'decimal_sep' ), true )
 					? wp_strip_all_tags( (string) $raw )

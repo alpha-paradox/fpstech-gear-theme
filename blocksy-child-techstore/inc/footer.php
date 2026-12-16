@@ -237,9 +237,18 @@ function techstore_footer_badges() {
 		</p>
 	</div>
 	<?php
-	$logo = (string) techstore_opt( 'netopia_logo' );
-	$logo = $logo ? $logo : techstore_netopia_plugin_logo();
-	if ( $logo ) :
+	$badge = techstore_netopia_badge_src();
+	$logo  = (string) techstore_opt( 'netopia_logo' );
+	$logo  = $logo ? $logo : techstore_netopia_plugin_logo();
+	if ( $badge ) :
+		$size = false !== strpos( $badge, 'version=horizontal' ) ? array( 250, 50 ) : array( 100, 80 );
+		?>
+		<p class="ts-footer__title ts-footer__title--sub"><?php esc_html_e( 'Plăți securizate', 'techstore' ); ?></p>
+		<div class="ts-footer__netopia ts-footer__netopia--badge">
+			<iframe src="<?php echo esc_url( $badge ); ?>" title="NETOPIA Payments" width="<?php echo (int) $size[0]; ?>" height="<?php echo (int) $size[1]; ?>" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>
+		</div>
+		<?php
+	elseif ( $logo ) :
 		$link = (string) techstore_opt( 'netopia_link' );
 		$img  = '<img src="' . esc_url( $logo ) . '" alt="' . esc_attr__( 'Plăți securizate prin NETOPIA Payments', 'techstore' ) . '" loading="lazy" decoding="async">';
 		?>
@@ -256,6 +265,52 @@ function techstore_footer_badges() {
 	<?php endif; ?>
 	<p class="ts-footer__pay"><?php echo techstore_icon( 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Card, ramburs, transfer bancar', 'techstore' ); ?></p>
 	<?php
+}
+
+/**
+ * Normalizează insigna NETOPIA introdusă în setări: codul <iframe> de la NETOPIA, adresa lui sau doar
+ * numărul secret. Rezultat: „secret=…&version=vertical|horizontal” sau șir gol.
+ *
+ * @param string $raw Ce a lipit proprietarul.
+ * @return string
+ */
+function techstore_netopia_badge_normalize( $raw ) {
+	$raw = html_entity_decode( trim( (string) $raw ), ENT_QUOTES, 'UTF-8' );
+	if ( '' === $raw ) {
+		return '';
+	}
+	$secret = '';
+	if ( preg_match( '/(?:^|[?&;])secret=([A-Za-z0-9_-]{1,64})/', $raw, $m ) ) {
+		$secret = $m[1];
+	} elseif ( preg_match( '/^[A-Za-z0-9_-]{1,64}$/', $raw ) ) {
+		$secret = $raw;
+	}
+	if ( '' === $secret ) {
+		return '';
+	}
+	$version = preg_match( '/(?:^|[?&;])version=horizontal/', $raw ) ? 'horizontal' : 'vertical';
+	return 'secret=' . $secret . '&version=' . $version;
+}
+
+/**
+ * Adresa insignei NETOPIA (iframe mny.ro/npId.html) sau șir gol dacă nu e setată.
+ * Culoarea trimisă este fundalul footer-ului (mereu închis), deci NETOPIA desenează sigla albă.
+ *
+ * @return string
+ */
+function techstore_netopia_badge_src() {
+	$value = techstore_netopia_badge_normalize( (string) techstore_opt( 'netopia_badge' ) );
+	if ( '' === $value ) {
+		return '';
+	}
+	parse_str( $value, $args );
+	return 'https://mny.ro/npId.html?' . http_build_query(
+		array(
+			'color'   => '#05080d', // = --ts-deep, fundalul footer-ului.
+			'version' => $args['version'],
+			'secret'  => $args['secret'],
+		)
+	);
 }
 
 /**

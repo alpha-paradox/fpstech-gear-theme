@@ -869,6 +869,16 @@ h1, h2, h3, h4, h5, h6 {
 	background: #fff; /* siglele de plată sunt făcute pentru fundal deschis */
 }
 
+.ts-footer__netopia--badge iframe {
+	display: block;
+	max-width: 100%;
+	border: 0;
+	background: transparent;
+	/* Pagina NETOPIA nu declară o schemă de culori (= light). Dacă iframe-ul ar moșteni „dark” de la site,
+	   browserul ar picta un fundal opac (alb) în spatele lui; cu aceeași schemă rămâne transparent. */
+	color-scheme: light;
+}
+
 .ts-footer__netopia img {
 	display: block;
 	max-width: 200px;

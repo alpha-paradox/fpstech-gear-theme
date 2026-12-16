@@ -17,7 +17,8 @@ NETOPIA verifică site-ul înainte să activeze plata cu cardul. Lista lor are d
 
 Tech Store → **NETOPIA și ANPC**:
 
-- **Sigla NETOPIA**: în contul NETOPIA, secțiunea **Identitate vizuală**, descărcați sigla. În WordPress: Media → Adaugă, încărcați-o, copiați „Adresa fișierului” și lipiți-o în câmpul „Sigla NETOPIA”. Apare în footer, la „Plăți securizate”, cu link către netopia-payments.com. Până o puneți, footer-ul folosește sigla mică din pluginul NETOPIA Payments.
+- **Sigla NETOPIA (recomandat, din v3.6.1)**: în contul NETOPIA, la **Identitate vizuală**, copiați codul `<iframe …>` și lipiți-l în Tech Store → NETOPIA și ANPC → „Insigna NETOPIA”. Tema potrivește singură culoarea, ca sigla să iasă albă pe footer.
+- **Variantă cu imagine**: în contul NETOPIA, secțiunea **Identitate vizuală**, descărcați sigla. În WordPress: Media → Adaugă, încărcați-o, copiați „Adresa fișierului” și lipiți-o în câmpul „Sigla NETOPIA”. Apare în footer, la „Plăți securizate”, cu link către netopia-payments.com. Până o puneți, footer-ul folosește sigla mică din pluginul NETOPIA Payments.
 - **Pictograma ANPC SAL**: de la v3.4.0 e inclusă în temă (fișierul oficial de pe anpc.ro/sal) și duce la https://reclamatiisal.anpc.ro. Nu trebuie făcut nimic. Pictograma SOL nu mai e necesară (Ordinul ANPC 270/2026).
 
 ## Pasul 3 – Citiți textele
