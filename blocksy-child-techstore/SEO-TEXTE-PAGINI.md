@@ -41,7 +41,7 @@ Acum pagina are 3 probleme de text:
 
 - **Titlul H1** („Piese de calculator alese corect. Livrate rapid.”) nu conține „componente PC”, ce caută oamenii.
 - **Categoriile** din pagină (Procesoare, Plăci video, Plăci de bază, Memorii RAM, SSD, Surse, Carcase, Monitoare) **nu au produse în magazin**. Cine intră pe ele vede liste goale, iar Google le consideră pagini slabe. Arătați doar categoriile care au produse și adăugați altele când le aveți în stoc.
-- **„Livrare rapidă 24–48h din stoc propriu”**: majoritatea produselor sunt „Stoc furnizor” (2–5 zile lucrătoare, cum scrie în „Livrare și plată”). Textul trebuie să spună ambele termene. Similar, „Plată în rate” apare doar dacă opțiunea chiar e activă la finalizarea comenzii.
+- **„Livrare rapidă 24–48h din stoc propriu”**: majoritatea produselor sunt „Stoc furnizor” (2–5 zile lucrătoare, cum scrie în „Livrare și plată”). Textul trebuie să spună ambele termene. „Plată în rate” a fost scoasă în v3.7.0: textul e acum „Plată cu cardul sau ramburs”.
 
 ### Propunere de text
 
@@ -88,7 +88,7 @@ Acum pagina are 3 probleme de text:
 **Întrebări frecvente** (H2: `Întrebări frecvente`). Se pun ca blocul „FAQ” din Rank Math, ca să apară și în datele pentru Google. Răspunsurile sunt cele din paginile legale; verificați-le înainte:
 
 1. **În cât timp ajunge comanda?** Produsele „În stoc” pleacă în 24–48 de ore lucrătoare, cele „Stoc furnizor” în 2–5 zile lucrătoare. Termenul exact e pe pagina fiecărui produs.
-2. **Cum pot plăti?** Cu cardul online (NETOPIA), ramburs la curier sau prin transfer bancar, pe baza facturii proforma. Plata în rate, dacă e afișată la finalizarea comenzii.
+2. **Cum pot plăti?** Cu cardul online (NETOPIA), ramburs la curier sau prin transfer bancar, pe baza facturii proforma.
 3. **Pot returna un produs?** Da, te poți retra din contract în 14 zile de la primirea produsului. Formularul e online, în pagina „Retragere din contract”.
 4. **Ce garanție au produsele?** Toate sunt noi, cu factură. Persoanele fizice au garanția legală de conformitate de 2 ani.
 5. **Verificați compatibilitatea pieselor?** Da, gratuit, înainte de livrare. Ne poți scrie pe WhatsApp sau poți folosi Configuratorul PC.

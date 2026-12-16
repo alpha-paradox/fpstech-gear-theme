@@ -39,7 +39,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Plată cu cardul, ramburs sau în rate</li>
+<li>Plată cu cardul sau ramburs</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->

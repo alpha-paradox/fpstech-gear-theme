@@ -8,6 +8,7 @@
  * plus doi parametri ai temei:
  *   ts_stock=own|supplier                                   (sursa stocului, meta _ts_stock_source)
  *   ts_sale=1                                               (doar produse la reducere)
+ *   ts_instock=1                                            (doar produse în stoc, fără cele epuizate)
  *
  * Numărul de produse pentru fiecare valoare e calculat cu același motor ca
  * widget-ul WooCommerce „Filter by attribute”, deci ține cont de filtrele deja alese.
@@ -108,6 +109,63 @@ function techstore_filter_price_range() {
 	return array( floor( (float) $row->lo ), ceil( (float) $row->hi ) );
 }
 
+/**
+ * Categoriile pentru filtrul „Categorie”: pe magazin toate (cu subcategoriile indentate), pe o
+ * categorie cu subcategorii acestea, pe o categorie fără subcategorii cele „surori”.
+ *
+ * @return array<int, array{label:string, url:string, on:bool, count:?int, follow:bool}>
+ */
+function techstore_filter_category_options() {
+	if ( ! taxonomy_exists( 'product_cat' ) ) {
+		return array();
+	}
+	$args    = array(
+		'taxonomy'   => 'product_cat',
+		'hide_empty' => true,
+		'orderby'    => 'name',
+		'exclude'    => array_filter( array( (int) get_option( 'default_product_cat' ) ) ),
+	);
+	$current = is_product_category() ? get_queried_object() : null;
+	$rows    = array(); // Perechi [termen, adâncime].
+
+	if ( $current instanceof WP_Term ) {
+		$terms = get_terms( array_merge( $args, array( 'parent' => $current->term_id ) ) );
+		if ( is_wp_error( $terms ) || ! $terms ) {
+			$terms = get_terms( array_merge( $args, array( 'parent' => (int) $current->parent ) ) );
+		}
+		foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
+			$rows[] = array( $term, 0 );
+		}
+	} else {
+		$top = get_terms( array_merge( $args, array( 'parent' => 0 ) ) );
+		foreach ( is_wp_error( $top ) ? array() : $top as $term ) {
+			$rows[] = array( $term, 0 );
+			$kids   = get_terms( array_merge( $args, array( 'parent' => $term->term_id ) ) );
+			foreach ( is_wp_error( $kids ) ? array() : $kids as $kid ) {
+				$rows[] = array( $kid, 1 );
+			}
+		}
+	}
+
+	$options = array();
+	foreach ( array_slice( $rows, 0, 40 ) as $row ) {
+		list( $term, $depth ) = $row;
+		$link = get_term_link( $term );
+		if ( is_wp_error( $link ) ) {
+			continue;
+		}
+		$count     = get_term_meta( $term->term_id, 'product_count_product_cat', true );
+		$options[] = array(
+			'label'  => ( $depth ? '– ' : '' ) . techstore_t( $term->name ),
+			'url'    => (string) $link,
+			'on'     => $current instanceof WP_Term && (int) $current->term_id === (int) $term->term_id,
+			'count'  => '' === $count || null === $count ? (int) $term->count : (int) $count,
+			'follow' => true,
+		);
+	}
+	return $options;
+}
+
 /* -------------------------------------------------------------------------
  * Interogarea: disponibilitate și reduceri
  * ---------------------------------------------------------------------- */
@@ -136,6 +194,11 @@ function techstore_filters_query( $query ) {
 		} else {
 			$meta[] = array( 'key' => '_ts_stock_source', 'value' => 'supplier' );
 		}
+		$query->set( 'meta_query', $meta );
+	}
+	if ( ! empty( $_GET['ts_instock'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+		$meta   = array_filter( (array) $query->get( 'meta_query' ) );
+		$meta[] = array( 'key' => '_stock_status', 'value' => 'instock' );
 		$query->set( 'meta_query', $meta );
 	}
 	if ( ! empty( $_GET['ts_sale'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -243,7 +306,14 @@ function techstore_render_filters() {
 				++$n_total;
 			}
 		}
-		$other_groups[] = array( 'label' => __( 'Disponibilitate', 'techstore' ), 'options' => $options, 'active' => $stock ? 1 : 0 );
+		$in_on     = ! empty( $_GET['ts_instock'] ); // phpcs:ignore WordPress.Security.NonceVerification
+		$in_url    = $in_on ? remove_query_arg( 'ts_instock', $base ) : add_query_arg( 'ts_instock', '1', $base );
+		$options[] = array( 'label' => __( 'Doar produse în stoc', 'techstore' ), 'url' => $in_url, 'on' => $in_on, 'count' => null );
+		if ( $in_on ) {
+			$chips[] = array( 'label' => __( 'Doar produse în stoc', 'techstore' ), 'url' => $in_url );
+			++$n_total;
+		}
+		$other_groups[] = array( 'label' => __( 'Disponibilitate', 'techstore' ), 'options' => $options, 'active' => ( $stock ? 1 : 0 ) + ( $in_on ? 1 : 0 ) );
 	}
 
 	// Reduceri.
@@ -284,14 +354,20 @@ function techstore_render_filters() {
 		}
 	}
 
-	// Ordinea: preț, disponibilitate, reduceri, apoi atributele din setări.
+	// Categoria: mai întâi, ca să se poată trece ușor de la o categorie la alta.
+	$category_options = techstore_opt( 'filter_category' ) ? techstore_filter_category_options() : array();
+	if ( count( $category_options ) > 1 ) {
+		array_unshift( $other_groups, array( 'label' => __( 'Categorie', 'techstore' ), 'options' => $category_options, 'active' => 0 ) );
+	}
+
+	// Ordinea: categorie, disponibilitate, reduceri, apoi atributele din setări.
 	$groups = array_merge( $other_groups, $attr_groups );
 
 	if ( ! $groups && ! $price_html ) {
 		return;
 	}
 
-	$clear_keys = array( 'min_price', 'max_price', 'ts_stock', 'ts_sale' );
+	$clear_keys = array( 'min_price', 'max_price', 'ts_stock', 'ts_sale', 'ts_instock' );
 	foreach ( techstore_filter_attributes() as $attr ) {
 		$clear_keys[] = 'filter_' . $attr['slug'];
 		$clear_keys[] = 'query_type_' . $attr['slug'];
@@ -327,7 +403,7 @@ function techstore_render_filters() {
 							<ul class="ts-fopts">
 								<?php foreach ( $group['options'] as $opt ) : ?>
 									<li>
-										<a class="ts-fopt<?php echo $opt['on'] ? ' is-on' : ''; ?><?php echo ! empty( $opt['radio'] ) ? ' is-radio' : ''; ?>" href="<?php echo esc_url( $opt['url'] ); ?>" rel="nofollow">
+										<a class="ts-fopt<?php echo $opt['on'] ? ' is-on' : ''; ?><?php echo ! empty( $opt['radio'] ) ? ' is-radio' : ''; ?>" href="<?php echo esc_url( $opt['url'] ); ?>"<?php echo empty( $opt['follow'] ) ? ' rel="nofollow"' : ''; ?>>
 											<span class="ts-fopt__box" aria-hidden="true"></span>
 											<span class="ts-fopt__label"><?php echo esc_html( $opt['label'] ); ?></span>
 											<?php if ( null !== $opt['count'] ) : ?><span class="ts-fopt__count"><?php echo (int) $opt['count']; ?></span><?php endif; ?>

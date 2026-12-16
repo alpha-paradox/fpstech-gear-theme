@@ -1,6 +1,13 @@
-# Tech Store – temă copil Blocksy (v3.6.1)
+# Tech Store – temă copil Blocksy (v3.7.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.7.0 – Mai multe filtre în magazin, „Plată cu cardul sau ramburs”
+
+- **Filtre**: pe live, magazinul și categoriile arătau doar „Preț” și „Producător”. Cauze: lista „Atribute folosite ca filtre” conținea doar atribute pe care produsele nu le au (socket, chipset…), fără „Culoare”, „Iluminare”, „Control turație”, „Tip switch”, „Cantitate”, „Dimensiune” (cele create de import), iar „Filtru de disponibilitate” era oprit în setările salvate. Acum: lista implicită le include; migrarea 3.7.0 o actualizează doar dacă e încă cea veche (nu atinge o listă schimbată de client) și pornește „Filtru de disponibilitate” dacă era oprit.
+- **Filtre noi**: „Categorie” (pe magazin: toate categoriile cu număr de produse, subcategoriile indentate; pe o categorie: subcategoriile ei sau categoriile surori; linkurile se pot urma, fără `nofollow`; setarea `filter_category`) și „Doar produse în stoc” în grupul „Disponibilitate” (`ts_instock=1`, condiție pe `_stock_status`, noindex + robots.txt ca la celelalte filtre).
+- **Plată**: „Plată cu cardul, ramburs sau în rate” → „Plată cu cardul sau ramburs” (setarea `payment_text` – bara de pe pagina produsului –, pagina principală, pattern-ul hero) și rândul „Plata în rate…” a dispărut din „Livrare și plată” (RO/EN/HU). Migrarea înlocuiește textul în setări doar dacă e cel vechi, în pagina principală și regenerează paginile legale încă generate de temă.
+- Teste noi: `tests/test_filters.php` (lista de categorii, „în stoc”). Pagina de filtre nu a putut fi randată pe WordPress local (instalarea locală nu mai are fișierele de bază), deci afișarea a fost verificată doar prin teste și `php -l`.
 
 ## v3.6.1 – Insigna oficială NETOPIA în footer
 

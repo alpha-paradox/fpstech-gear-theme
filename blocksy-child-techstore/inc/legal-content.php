@@ -359,7 +359,6 @@ Verificați coletul în prezența curierului. Dacă ambalajul este deteriorat, c
 - Card bancar online (Visa, Mastercard), prin [techstore_procesator], cu autentificare 3-D Secure. Nu vedem și nu stocăm datele cardului.
 - Ramburs, la curier (numerar sau card, dacă oferă curierul).
 - Ordin de plată (transfer bancar), pe baza facturii proforma, util pentru firme.
-- Plata în rate, dacă opțiunea este afișată la finalizarea comenzii.
 
 ## Factura
 

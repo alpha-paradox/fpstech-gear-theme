@@ -29,7 +29,7 @@ De verificat în mod special:
 
 - **Politica de anulare**: anularea gratuită până la predarea la curier și regula pentru sistemele asamblate la cerere („gratuit până la începerea asamblării”) sunt propuneri; schimbați-le dacă lucrați altfel.
 - **Politica de retur**: cine plătește transportul la retur (acum: clientul) și dacă oferiți „Retur gratuit în 14 zile” (textul din caseta de pe pagina produsului, Tech Store → Magazin, trebuie să spună același lucru).
-- **Livrare și plată**: plata în rate apare doar „dacă opțiunea este afișată la finalizarea comenzii”; pragul de livrare gratuită trebuie să fie cel din WooCommerce → Livrare.
+- **Livrare și plată**: metodele de plată listate sunt cardul (NETOPIA), rambursul și transferul bancar (v3.7.0 a scos rândul despre plata în rate); pragul de livrare gratuită trebuie să fie cel din WooCommerce → Livrare.
 
 ## Pasul 4 – Pluginul de plată
 

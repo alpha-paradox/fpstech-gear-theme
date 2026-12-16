@@ -329,7 +329,6 @@ Ellenőrizze a csomagot a futár jelenlétében. Ha a csomagolás sérült, kér
 - Online bankkártya (Visa, Mastercard), a(z) [techstore_procesator] rendszerén keresztül, 3-D Secure hitelesítéssel. Nem látjuk és nem tároljuk a kártya adatait.
 - Utánvét, a futárnál (készpénzzel vagy kártyával, ha a futár kínálja).
 - Átutalás (banki utalás) a proforma számla alapján, cégeknek hasznos.
-- Részletfizetés, ha a lehetőség megjelenik a rendelés véglegesítésekor.
 
 ## Számla
 

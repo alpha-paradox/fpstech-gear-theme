@@ -304,7 +304,7 @@ function techstore_seo_fallback_description( $description ) {
  * @return string[] Nume exacte; cele care încep cu „filter_” / „query_type_” se tratează separat.
  */
 function techstore_seo_faceted_params() {
-	return array( 'orderby', 'min_price', 'max_price', 'ts_stock', 'ts_sale', 'rating_filter', 'product_count' );
+	return array( 'orderby', 'min_price', 'max_price', 'ts_stock', 'ts_sale', 'ts_instock', 'rating_filter', 'product_count' );
 }
 
 /**
@@ -350,7 +350,7 @@ function techstore_seo_robots( $robots ) {
  */
 function techstore_seo_robots_lines() {
 	$lines = array();
-	foreach ( array( 'orderby', 'min_price', 'max_price', 'ts_stock', 'ts_sale', 'rating_filter' ) as $param ) {
+	foreach ( array( 'orderby', 'min_price', 'max_price', 'ts_stock', 'ts_sale', 'ts_instock', 'rating_filter' ) as $param ) {
 		$lines[] = 'Disallow: /*?' . $param . '=';
 		$lines[] = 'Disallow: /*&' . $param . '=';
 	}

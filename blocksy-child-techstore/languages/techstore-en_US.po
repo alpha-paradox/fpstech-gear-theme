@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 3.5.0\n"
+"Project-Id-Version: Tech Store 3.7.0\n"
 "Language: en_US\n"
 "Language-Team: English\n"
 "MIME-Version: 1.0\n"
@@ -1150,4 +1150,14 @@ msgstr "Product warranty"
 
 msgid "Retragere din contract: formular online"
 msgstr "Withdrawal from the contract: online form"
+
+#. v3.7.0 – filtre și text plată
+msgid "Plată cu cardul sau ramburs"
+msgstr "Pay by card or cash on delivery"
+
+msgid "Doar produse în stoc"
+msgstr "In-stock products only"
+
+msgid "Categorie"
+msgstr "Category"
 

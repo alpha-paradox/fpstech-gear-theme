@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TECHSTORE_MIGRATION_VERSION = '3.4.1';
+const TECHSTORE_MIGRATION_VERSION = '3.7.0';
 
 add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
 /**
@@ -30,7 +30,9 @@ add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
  *    textele legale actualizate (doar paginile încă generate de temă) și linkurile noi în meniul din footer;
  *  - 3.3.0: pagina „Politica GDPR”, linkurile către ea din Termeni și Confidențialitate, linkul ANPC reparat;
  *  - 3.4.0: linkurile ANPC din paginile legale (anpc.ro/ce-este-sal/ nu mai există: acum anpc.ro/sal/);
- *  - 3.4.1: retur, retragere și anulare afișează emailul pentru retururi (setarea withdraw_email).
+ *  - 3.4.1: retur, retragere și anulare afișează emailul pentru retururi (setarea withdraw_email);
+ *  - 3.7.0: filtre noi în magazin (atribute lipsă, categorie, doar în stoc) și „Plată cu cardul sau ramburs”
+ *    (fără „în rate”) în setări, pagina principală și paginile legale.
  */
 function techstore_maybe_migrate() {
 	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
@@ -69,9 +71,64 @@ function techstore_maybe_migrate() {
 			'message' => __( 'Versiunea 3.4.0: footer-ul are acum coloanele „Informații” (Contact, Despre noi, Garanție, Livrare și plată) și „Legal”, pictograma oficială ANPC SAL cu link către reclamatiisal.anpc.ro și sigla NETOPIA; linkurile ANPC din paginile legale au fost actualizate.', 'techstore' ),
 		);
 	}
+	if ( '0' !== $done && version_compare( $done, '3.7.0', '<' ) ) {
+		$notices[] = techstore_migrate_filters_and_payment();
+	}
 	if ( $notices ) {
 		update_option( 'techstore_migration_notice', $notices, false );
 	}
+}
+
+/**
+ * 3.7.0 – filtrele din magazin și textul despre plată.
+ *
+ *  - lista „Atribute folosite ca filtre”, dacă e încă cea veche (nemodificată de client), primește și
+ *    culoarea, iluminarea, controlul turației, tipul de switch, cantitatea și dimensiunea;
+ *  - „Filtru de disponibilitate” se pornește dacă era oprit (fără el lipsea „Disponibilitate” din filtre);
+ *  - „Text plată” vechi („… ramburs sau în rate”) devine „Plată cu cardul sau ramburs”;
+ *  - același text din pagina principală; paginile legale generate de temă se regenerează (fără rândul „în rate”).
+ *
+ * @return array{type:string, message:string}
+ */
+function techstore_migrate_filters_and_payment() {
+	$old_text  = 'Plată cu cardul, ramburs sau în rate';
+	$new_text  = 'Plată cu cardul sau ramburs';
+	$old_attrs = 'producator,socket,chipset,tip-memorie,capacitate,frecventa,memorie-video,nuclee,putere,certificare,format,diagonala,rata-refresh,interfata';
+	$defaults  = techstore_settings_defaults();
+	$saved     = get_option( TECHSTORE_OPTION, null );
+	if ( is_array( $saved ) ) {
+		$changed = false;
+		if ( isset( $saved['filter_attributes'] ) && $old_attrs === trim( (string) $saved['filter_attributes'] ) ) {
+			$saved['filter_attributes'] = $defaults['filter_attributes'];
+			$changed                    = true;
+		}
+		if ( isset( $saved['payment_text'] ) && $old_text === trim( (string) $saved['payment_text'] ) ) {
+			$saved['payment_text'] = $new_text;
+			$changed               = true;
+		}
+		if ( array_key_exists( 'filter_stock', $saved ) && empty( $saved['filter_stock'] ) ) {
+			$saved['filter_stock'] = true;
+			$changed               = true;
+		}
+		if ( $changed ) {
+			update_option( TECHSTORE_OPTION, $saved, false );
+			techstore_settings( true );
+		}
+	}
+
+	$front = (int) get_option( 'page_on_front' );
+	$post  = $front ? get_post( $front ) : null;
+	if ( $post && false !== strpos( (string) $post->post_content, $old_text ) ) {
+		wp_update_post( wp_slash( array( 'ID' => $front, 'post_content' => str_replace( $old_text, $new_text, (string) $post->post_content ) ) ) );
+	}
+	if ( function_exists( 'techstore_setup_legal' ) ) {
+		techstore_setup_legal();
+	}
+
+	return array(
+		'type'    => 'success',
+		'message' => __( 'Versiunea 3.7.0: filtrele din magazin includ acum categoria, disponibilitatea (inclusiv „Doar produse în stoc”) și atributele culoare, iluminare, control turație, tip switch, cantitate, dimensiune; textul despre plată este „Plată cu cardul sau ramburs”.', 'techstore' ),
+	);
 }
 
 add_action( 'admin_notices', 'techstore_migration_notice' );

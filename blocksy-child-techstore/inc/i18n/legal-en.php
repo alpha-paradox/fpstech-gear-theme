@@ -329,7 +329,6 @@ Check the parcel in the courier's presence. If the packaging is damaged, ask for
 - Online bank card (Visa, Mastercard), through [techstore_procesator], with 3-D Secure authentication. We do not see or store your card details.
 - Cash on delivery, to the courier (cash or card, if the courier offers it).
 - Payment order (bank transfer), based on the proforma invoice, useful for companies.
-- Instalment payment, if the option is shown at checkout.
 
 ## Invoice
 

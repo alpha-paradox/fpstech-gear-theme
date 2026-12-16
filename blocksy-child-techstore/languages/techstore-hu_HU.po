@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Tech Store 3.5.0\n"
+"Project-Id-Version: Tech Store 3.7.0\n"
 "Language: hu_HU\n"
 "Language-Team: Magyar\n"
 "MIME-Version: 1.0\n"
@@ -1150,4 +1150,14 @@ msgstr "Termékgarancia"
 
 msgid "Retragere din contract: formular online"
 msgstr "Elállás a szerződéstől: online űrlap"
+
+#. v3.7.0 – filtre și text plată
+msgid "Plată cu cardul sau ramburs"
+msgstr "Fizetés kártyával vagy utánvéttel"
+
+msgid "Doar produse în stoc"
+msgstr "Csak készleten lévő termékek"
+
+msgid "Categorie"
+msgstr "Kategória"
 
