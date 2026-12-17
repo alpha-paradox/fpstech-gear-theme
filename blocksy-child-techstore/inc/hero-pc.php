@@ -183,3 +183,34 @@ function techstore_hero_pc_preload() {
 		printf( '<link rel="preload" as="image" href="%s" fetchpriority="high">' . "\n", esc_url( $img['src'] ) );
 	}
 }
+
+/**
+ * Adaugă un reper la lista „ts-hero__points” din conținutul paginii (funcție pură, pentru migrarea 3.10.0).
+ *
+ * Noul element se pune după „Plată cu cardul…” (dacă există), altfel la finalul listei. Dacă textul e
+ * deja în listă sau lista lipsește, conținutul rămâne neschimbat.
+ *
+ * @param string $content Conținutul paginii (blocuri Gutenberg).
+ * @param string $text    Textul reperului.
+ * @return string
+ */
+function techstore_hero_points_add( $content, $text ) {
+	if ( ! is_string( $content ) || '' === $text ) {
+		return $content;
+	}
+	if ( ! preg_match( '/<ul\b[^>]*\bts-hero__points\b[^>]*>.*?<\/ul>/s', $content, $list, PREG_OFFSET_CAPTURE ) ) {
+		return $content;
+	}
+	$ul = $list[0][0];
+	if ( false !== strpos( $ul, '<li>' . $text . '</li>' ) ) {
+		return $content;
+	}
+	$item = "\n\n<!-- wp:list-item -->\n<li>" . $text . "</li>\n<!-- /wp:list-item -->";
+	if ( preg_match( '/<li>Plată cu cardul[^<]*<\/li>\s*<!-- \/wp:list-item -->/u', $ul, $after, PREG_OFFSET_CAPTURE ) ) {
+		$pos = $after[0][1] + strlen( $after[0][0] );
+	} else {
+		$pos = strrpos( $ul, '</ul>' );
+	}
+	$new_ul = substr( $ul, 0, $pos ) . $item . substr( $ul, $pos );
+	return substr( $content, 0, $list[0][1] ) . $new_ul . substr( $content, $list[0][1] + strlen( $ul ) );
+}

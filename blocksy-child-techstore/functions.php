@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TECHSTORE_VERSION', '3.9.0' );
+define( 'TECHSTORE_VERSION', '3.10.0' );
 define( 'TECHSTORE_DIR', get_stylesheet_directory() );
 define( 'TECHSTORE_URI', get_stylesheet_directory_uri() );
 
@@ -32,6 +32,7 @@ require_once TECHSTORE_DIR . '/inc/setup.php';
 require_once TECHSTORE_DIR . '/inc/header.php';
 require_once TECHSTORE_DIR . '/inc/patterns.php';
 require_once TECHSTORE_DIR . '/inc/hero-pc.php';      // Prima secțiune a paginii principale: calculator + lumini LED.
+require_once TECHSTORE_DIR . '/inc/performance.php';   // Viteză: font neblocant, fără cererea pentru coș când coșul e gol.
 require_once TECHSTORE_DIR . '/inc/currency.php'; // Filtrele se aplică doar când WooCommerce le apelează.
 require_once TECHSTORE_DIR . '/inc/localization.php';
 require_once TECHSTORE_DIR . '/inc/legal-content.php';

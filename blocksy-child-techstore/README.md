@@ -1,6 +1,27 @@
-# Tech Store – temă copil Blocksy (v3.9.0)
+# Tech Store – temă copil Blocksy (v3.10.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.10.0 – Banda din Magazin cu lumini, al patrulea reper, site mai rapid
+
+- **Magazin și categorii**: banda de sus cu titlul („Magazin”, „Componente PC” …) are fundal albastru închis cu lumini, ca prima secțiune: strălucire în spatele titlului, grilă discretă, două benzi LED cu o lumină care aleargă și trecere lină spre partea deschisă. Titlul e alb. Doar CSS pe marcajul Blocksy (clasa `ts-shop-led` pe `<body>`, din `inc/design.php`). Setare nouă în Design: „Banda de sus din Magazin cu lumini LED” (`shop_banner_led`, pornită); luminile stau pe loc dacă „Luminile se mișcă” e debifat.
+- **Prima pagină**: al patrulea reper sub butoane, „Livrare în toată țara prin curier” (tradus EN/HU prin catalog). Reperele stau acum câte două pe rând. Pagina e în baza de date, deci reperul îl adaugă **migrarea 3.10.0** (la prima vizită în administrare după actualizare, doar dacă lista există și reperul lipsește). Pattern-ul „Hero magazin” îl are și el.
+- **Viteză**:
+  - animațiile din prima secțiune folosesc doar `transform` și `opacity` (rulează pe placa video): grila de podea și luminile de pe benzile LED nu mai redesenează pagina la fiecare cadru; fără `filter: blur` pe strălucirile mari;
+  - animațiile se opresc când secțiunea nu e pe ecran (`assets/js/main.js`, clasa `ts-fx-paused`);
+  - fontul Inter de la Google nu mai blochează afișarea paginii (`perf_font_async`, `inc/performance.php`);
+  - scriptul WooCommerce „cart-fragments” (cererea `/?wc-ajax=get_refreshed_fragments`, aproximativ 0,7–1,5 s pe server la fiecare pagină, ocolește cache-ul) se încarcă doar când vizitatorul are produse în coș și pe Coș / Finalizare comandă (`perf_cart_fragments`). Cu produse în coș, LiteSpeed nu mai servește pagina din cache (cookie-ul `_lscache_vary`), deci headerul arată coșul corect.
+  - ambele setări de viteză sunt în Tech Store → Module și depanare și se pot opri dacă apare o problemă.
+- Teste: `tests/test_hero_pc.php` (reperul nou, fără dublare) și `tests/test_performance.php` (nou). Verificat în browser pe copii ale paginilor live (Magazin și prima pagină) la 1366 px și 375 px: fără derulare orizontală, titlul alb. Acolade CSS echilibrate (360/360). Sintaxa PHP și testele PHP/Python nu au rulat (fără PHP și Python local).
+- După încărcarea temei: intrați o dată în administrare (rulează migrarea), apoi goliți cache-ul LiteSpeed.
+
+## v3.9.1 – Buton alb, trecere lină spre partea deschisă a paginii
+
+- **„Configurează-ți PC-ul”** din prima secțiune e alb (text și contur); la trecerea cu mouse-ul se umple cu alb, cu text închis.
+- **Trecerea de la închis la deschis**: partea de jos a secțiunii se topește treptat (gradient în 15 trepte, fără dungi vizibile) în culoarea paginii, cu o ceață albastră discretă la mijloc. Înălțimea trecerii se adaptează ecranului (140–240 px). În schema închisă se termină tot în închis. Pe telefon trecerea începe sub text, ca textul să rămână pe fond închis.
+- **Banda „Livrare rapidă … Consultanță tehnică”** e mai jos, în zona deschisă de sub trecere (nu mai e lipită de secțiunea închisă).
+- Doar CSS (`assets/css/main.css`, secțiunea „Prima secțiune cu calculatorul…”). Verificat în browser pe o copie a paginii principale live la 1366 px și 375 px, fără derulare orizontală. Acolade CSS echilibrate (342/342). Sintaxa PHP și testele PHP/Python nu au rulat (fără PHP și Python local).
+- După încărcarea temei: goliți cache-ul LiteSpeed.
 
 ## v3.9.0 – Prima secțiune cu calculatorul și lumini LED
 

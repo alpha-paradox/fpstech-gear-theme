@@ -117,9 +117,27 @@
 		}
 	}
 
+	/**
+	 * Luminile animate (prima secțiune, banda din Magazin) se opresc când nu sunt pe ecran:
+	 * placa video nu mai desenează cadre pentru ce nu se vede. Clasa ts-fx-paused e în main.css.
+	 */
+	function initPauseOffscreen() {
+		var items = document.querySelectorAll('.ts-hero--pc, .ts-shop-led .hero-section');
+		if (!items.length || !('IntersectionObserver' in window)) {
+			return;
+		}
+		var observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				entry.target.classList.toggle('ts-fx-paused', !entry.isIntersecting);
+			});
+		});
+		Array.prototype.forEach.call(items, function (el) { observer.observe(el); });
+	}
+
 	function init() {
 		initStickyAddToCart();
 		initFilters();
+		initPauseOffscreen();
 	}
 
 	if (document.readyState === 'loading') {

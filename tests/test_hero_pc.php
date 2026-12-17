@@ -65,5 +65,16 @@ has( 'img: prioritate mare', $tag, 'fetchpriority="high"' );
 $tag = techstore_hero_pc_img_tag( array( 'src' => 'https://a.ro/c.png', 'srcset' => '', 'sizes' => '', 'width' => 0, 'height' => 0, 'alt' => '' ) );
 same( 'img proprie fără dimensiuni și srcset', false === strpos( $tag, 'width=' ) && false === strpos( $tag, 'srcset=' ), true );
 
+// Al patrulea reper (migrarea 3.10.0).
+$page = "<!-- wp:list {\"className\":\"ts-hero__points\"} -->\n<ul class=\"wp-block-list ts-hero__points\"><!-- wp:list-item -->\n<li>Garanție</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Plată cu cardul sau ramburs</li>\n<!-- /wp:list-item --></ul>\n<!-- /wp:list -->\n<p>Altceva</p>";
+$new  = techstore_hero_points_add( $page, 'Livrare în toată țara prin curier' );
+has( 'reper: adăugat după plată', $new, "<li>Plată cu cardul sau ramburs</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li>Livrare în toată țara prin curier</li>\n<!-- /wp:list-item --></ul>" );
+same( 'reper: 3 elemente în listă', substr_count( $new, '<!-- wp:list-item -->' ), 3 );
+same( 'reper: restul paginii rămâne', substr( $new, -14 ), '<p>Altceva</p>' );
+same( 'reper: a doua oară nu se dublează', techstore_hero_points_add( $new, 'Livrare în toată țara prin curier' ), $new );
+$noplata = str_replace( 'Plată cu cardul sau ramburs', 'Altă plată', $page );
+has( 'reper: fără plată, la final', techstore_hero_points_add( $noplata, 'X' ), "<li>X</li>\n<!-- /wp:list-item --></ul>" );
+same( 'reper: fără listă, neschimbat', techstore_hero_points_add( '<p>a</p>', 'X' ), '<p>a</p>' );
+
 echo $fail ? "\n$fail teste au eșuat\n" : "\nToate testele au trecut\n";
 exit( $fail ? 1 : 0 );

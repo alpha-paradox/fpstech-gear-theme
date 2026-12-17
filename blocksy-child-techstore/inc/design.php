@@ -192,5 +192,13 @@ function techstore_body_classes( $classes ) {
 	if ( ! techstore_opt( 'glow' ) ) {
 		$classes[] = 'ts-no-glow';
 	}
+	// Banda de sus din Magazin și din categorii, pe fundal închis cu lumini (3.10.0).
+	if ( techstore_module_on( 'shop_banner_led' ) && techstore_module_on( 'load_css' )
+		&& function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		$classes[] = 'ts-shop-led';
+		if ( ! techstore_opt( 'hero_pc_motion' ) ) {
+			$classes[] = 'ts-shop-led--still';
+		}
+	}
 	return $classes;
 }

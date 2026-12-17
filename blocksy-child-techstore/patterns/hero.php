@@ -40,6 +40,10 @@
 
 <!-- wp:list-item -->
 <li>Plată cu cardul sau ramburs</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Livrare în toată țara prin curier</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->

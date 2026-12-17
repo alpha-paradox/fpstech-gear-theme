@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TECHSTORE_MIGRATION_VERSION = '3.8.0';
+const TECHSTORE_MIGRATION_VERSION = '3.10.0';
 
 add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
 /**
@@ -32,8 +32,9 @@ add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
  *  - 3.4.0: linkurile ANPC din paginile legale (anpc.ro/ce-este-sal/ nu mai există: acum anpc.ro/sal/);
  *  - 3.4.1: retur, retragere și anulare afișează emailul pentru retururi (setarea withdraw_email);
  *  - 3.7.0: filtre noi în magazin (atribute lipsă, categorie, doar în stoc) și „Plată cu cardul sau ramburs”
- *  - 3.8.0: „Recomandate acum” de pe prima pagină folosește [techstore_featured] (mereu 4 produse, cele mai populare)
- *    (fără „în rate”) în setări, pagina principală și paginile legale.
+ *    (fără „în rate”) în setări, pagina principală și paginile legale;
+ *  - 3.8.0: „Recomandate acum” de pe prima pagină folosește [techstore_featured] (mereu 4 produse, cele mai populare);
+ *  - 3.10.0: al patrulea reper în prima secțiune, „Livrare în toată țara prin curier”.
  */
 function techstore_maybe_migrate() {
 	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
@@ -77,6 +78,9 @@ function techstore_maybe_migrate() {
 	}
 	if ( '0' !== $done && version_compare( $done, '3.8.0', '<' ) ) {
 		$notices[] = techstore_migrate_featured_shortcode();
+	}
+	if ( '0' !== $done && version_compare( $done, '3.10.0', '<' ) ) {
+		$notices[] = techstore_migrate_hero_points();
 	}
 	if ( $notices ) {
 		update_option( 'techstore_migration_notice', $notices, false );
@@ -156,6 +160,31 @@ function techstore_migrate_featured_shortcode() {
 	return array(
 		'type'    => 'success',
 		'message' => __( 'Versiunea 3.8.0: „Recomandate acum” de pe prima pagină arată mereu 4 produse, alese dintre cele mai populare (în stoc, întâi cele cu poză). Le puteți alege dumneavoastră din coloana „Pe prima pagină” din Tech Store → Produse.', 'techstore' ),
+	);
+}
+
+/**
+ * 3.10.0 – al patrulea reper în prima secțiune a paginii principale.
+ *
+ * Sub butoane erau trei repere (al treilea, „Plată cu cardul sau ramburs”, rămânea singur pe rând).
+ * Se adaugă „Livrare în toată țara prin curier” (tradus EN/HU prin catalog, ca restul paginii).
+ * Dacă reperul există deja sau lista a fost ștearsă, pagina rămâne neatinsă.
+ *
+ * @return array{type:string,message:string}
+ */
+function techstore_migrate_hero_points() {
+	$front = (int) get_option( 'page_on_front' );
+	$post  = $front ? get_post( $front ) : null;
+	if ( $post && function_exists( 'techstore_hero_points_add' ) ) {
+		$old = (string) $post->post_content;
+		$new = techstore_hero_points_add( $old, 'Livrare în toată țara prin curier' );
+		if ( $new !== $old ) {
+			wp_update_post( wp_slash( array( 'ID' => $front, 'post_content' => $new ) ) );
+		}
+	}
+	return array(
+		'type'    => 'success',
+		'message' => __( 'Versiunea 3.10.0: prima secțiune are un reper nou, „Livrare în toată țara prin curier”; banda de sus din Magazin și din categorii are fundal albastru închis cu lumini; site-ul încarcă mai puține scripturi și animațiile se opresc când nu sunt pe ecran.', 'techstore' ),
 	);
 }
 
