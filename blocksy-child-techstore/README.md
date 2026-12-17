@@ -1,6 +1,15 @@
-# Tech Store – temă copil Blocksy (v3.8.0)
+# Tech Store – temă copil Blocksy (v3.9.0)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.9.0 – Prima secțiune cu calculatorul și lumini LED
+
+- **Prima pagină**: secțiunea de sus („Piese de calculator alese corect. Livrate rapid.”) are acum fundal închis pe toată lățimea, cu lumini LED (strălucire în spatele calculatorului, benzi LED pe care aleargă o lumină, grilă de podea, puncte de lumină) și în dreapta poza unui calculator decupată pe fundal transparent, pe o platformă luminoasă. Pe telefon și tabletă (sub 900 px) calculatorul stă deasupra textului. Secțiunea rămâne închisă și în schema deschisă.
+- **Fără schimbări în pagină**: pagina principală din baza de date nu se modifică și nu e nevoie de migrare. La afișare, grupul cu clasa `ts-hero` (pattern-ul „Hero magazin”) primește luminile și poza (`inc/hero-pc.php`, filtrul `render_block`). Textul, butoanele, reperele și traducerile lor rămân cele din pagină.
+- **Poza din temă**: `assets/img/hero-pc.webp` (1000 × 1054, 101 KB) și `hero-pc-640.webp` (640 × 675, 55 KB, pentru telefon), cu `srcset`, dimensiuni fixe (fără salturi la încărcare), `fetchpriority="high"` și preîncărcare pe pagina principală.
+- **Setări noi** (Tech Store → Design): „Calculator cu lumini LED în prima secțiune” (`hero_pc`, pornit), „Poza calculatorului (adresa imaginii)” (`hero_pc_image`, gol = poza din temă), „Poza calculatorului – descriere” (`hero_pc_alt`, text alternativ, tradus EN/HU) și „Luminile se mișcă” (`hero_pc_motion`, pornit). Vizitatorii care au cerut „mai puțină mișcare” din sistem văd luminile fără animație.
+- Test nou: `php tests/test_hero_pc.php` (transformarea grupului, etichetele echilibrate, a doua trecere, clase asemănătoare, eticheta `<img>`). Verificat în browser pe o copie a paginii principale live (stilurile reale ale site-ului, schema deschisă) la 1366 px și 375 px: fără derulare orizontală, pe telefon se încarcă poza de 640 px. Sintaxa PHP și testele PHP/Python nu au rulat (fără PHP și Python local); fișierele `.mo` au fost compilate cu un script echivalent, verificat că produce aceiași octeți ca `scripts/build_mo.py` pe catalogul anterior.
+- După încărcarea temei: goliți cache-ul LiteSpeed.
 
 ## v3.8.0 – „Recomandate acum” mereu cu 4 produse, alese de dumneavoastră sau după popularitate
 

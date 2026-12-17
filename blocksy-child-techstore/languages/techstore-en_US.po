@@ -1161,3 +1161,6 @@ msgstr "In-stock products only"
 msgid "Categorie"
 msgstr "Category"
 
+
+msgid "Calculator gaming asamblat, cu iluminare albastră"
+msgstr "Assembled gaming PC with blue lighting"

@@ -1570,3 +1570,344 @@ a.ts-contact__card:hover .ts-contact__cta .ts-icon {
 	.ts-cf { padding: 18px; }
 	.ts-cf__grid { grid-template-columns: 1fr; }
 }
+
+/* ---- Prima secțiune cu calculatorul și lumini LED (inc/hero-pc.php) ------ */
+/*
+ * Grupul „ts-hero” primește clasa ts-hero--pc: fundal închis pe toată lățimea, textul în stânga,
+ * calculatorul în dreapta (pe telefon, deasupra). Culorile sunt fixate local, ca secțiunea să rămână
+ * închisă și în schema deschisă.
+ */
+.ts-hero--pc {
+	--ts-surface: #0d1420;
+	--ts-strong: #ffffff;
+	--ts-text: #f4f8ff;
+	--ts-text-2: #c9d5e5;
+	--ts-muted: #a9b8cc;
+	--ts-accent-bright: color-mix(in srgb, var(--ts-accent) 55%, #ffffff);
+	--ts-accent-soft: color-mix(in srgb, var(--ts-accent) 18%, transparent);
+	--ts-led: color-mix(in srgb, var(--ts-accent) 45%, #ffffff);
+	position: relative;
+	overflow: hidden;
+	isolation: isolate;
+	color-scheme: dark;
+	background: #070b12;
+	color: var(--ts-text);
+}
+
+.ts-landing > .ts-hero--pc {
+	width: 100%;
+	padding-block: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 56px);
+}
+
+.ts-landing .ts-hero--pc > .ts-hero__grid {
+	position: relative;
+	z-index: 2;
+	display: grid;
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	align-items: center;
+	gap: clamp(24px, 4vw, 64px);
+	width: min(calc(100% - 32px), var(--ts-shell));
+	max-width: none;
+	margin-left: auto !important;
+	margin-right: auto !important;
+}
+
+.ts-landing .ts-hero--pc > .ts-hero__fx {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	margin: 0 !important;
+	pointer-events: none;
+}
+
+/* Textul */
+.ts-landing .ts-hero--pc .ts-hero__text > * {
+	margin-left: 0;
+	margin-right: 0;
+}
+
+.ts-landing .ts-hero--pc .ts-hero__title {
+	max-width: none;
+	color: #ffffff;
+	font-size: clamp(38px, 4.8vw, 68px);
+}
+
+.ts-hero--pc .ts-hero__title .ts-muted {
+	color: var(--ts-accent-bright);
+	text-shadow: 0 0 24px color-mix(in srgb, var(--ts-accent) 55%, transparent), 0 0 2px color-mix(in srgb, var(--ts-accent-bright) 80%, transparent);
+}
+
+.ts-hero--pc .ts-hero__lead {
+	color: var(--ts-text-2);
+}
+
+.ts-hero--pc .ts-eyebrow::before {
+	height: 2px;
+	box-shadow: 0 0 10px currentColor;
+}
+
+.ts-hero--pc .ts-btn-primary .wp-block-button__link {
+	box-shadow: 0 10px 30px color-mix(in srgb, var(--ts-accent) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.ts-hero--pc .ts-btn-ghost .wp-block-button__link {
+	background: color-mix(in srgb, var(--ts-accent) 8%, transparent);
+	color: #ffffff;
+}
+
+.ts-hero--pc .ts-btn-ghost .wp-block-button__link:hover {
+	box-shadow: 0 0 24px color-mix(in srgb, var(--ts-accent) 35%, transparent);
+}
+
+/* Luminile din fundal */
+.ts-hero__glow {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(60px);
+}
+
+.ts-hero__glow--main {
+	right: -8%;
+	top: 50%;
+	width: min(62vw, 900px);
+	aspect-ratio: 1;
+	transform: translateY(-50%);
+	background: radial-gradient(circle, color-mix(in srgb, var(--ts-accent) 55%, transparent) 0%, color-mix(in srgb, var(--ts-accent) 18%, transparent) 40%, transparent 68%);
+	animation: ts-hero-breathe 6s ease-in-out infinite;
+}
+
+.ts-hero__glow--violet {
+	right: 30%;
+	bottom: -25%;
+	width: 38vw;
+	aspect-ratio: 1;
+	background: radial-gradient(circle, rgba(107, 92, 255, 0.32), transparent 65%);
+	animation: ts-hero-breathe 8s ease-in-out infinite reverse;
+}
+
+.ts-hero__glow--cyan {
+	right: -6%;
+	top: -18%;
+	width: 26vw;
+	aspect-ratio: 1;
+	background: radial-gradient(circle, color-mix(in srgb, var(--ts-led) 40%, transparent), transparent 65%);
+	animation: ts-hero-breathe 7s ease-in-out 1s infinite;
+}
+
+/* Grila de podea, în perspectivă */
+.ts-hero__floor {
+	position: absolute;
+	left: -20%;
+	right: -20%;
+	bottom: -10%;
+	height: 55%;
+	background:
+		linear-gradient(color-mix(in srgb, var(--ts-led) 24%, transparent) 1px, transparent 1px) 0 0 / 100% 46px,
+		linear-gradient(90deg, color-mix(in srgb, var(--ts-led) 24%, transparent) 1px, transparent 1px) 0 0 / 64px 100%;
+	transform: perspective(520px) rotateX(64deg);
+	transform-origin: bottom;
+	-webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+	mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+	animation: ts-hero-floor 3.2s linear infinite;
+}
+
+/* Benzile LED: o linie subțire pe care aleargă o lumină */
+.ts-hero__led {
+	position: absolute;
+	height: 2px;
+	border-radius: 2px;
+	overflow: hidden;
+	background: color-mix(in srgb, var(--ts-accent) 30%, transparent);
+	box-shadow: 0 0 12px color-mix(in srgb, var(--ts-accent) 50%, transparent);
+}
+
+.ts-hero__led::after {
+	content: "";
+	position: absolute;
+	top: -1px;
+	bottom: -1px;
+	left: -35%;
+	width: 35%;
+	background: linear-gradient(90deg, transparent, var(--ts-led), #ffffff, var(--ts-led), transparent);
+	box-shadow: 0 0 16px 3px color-mix(in srgb, var(--ts-led) 90%, transparent);
+	animation: ts-hero-run 3.6s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+}
+
+.ts-hero__led--1 { top: 16%; right: 0; width: 44%; transform: rotate(-8deg); transform-origin: right; }
+.ts-hero__led--2 { top: 23%; right: 0; width: 30%; transform: rotate(-8deg); transform-origin: right; opacity: 0.7; }
+.ts-hero__led--2::after { animation-delay: 1.2s; animation-duration: 4.4s; }
+.ts-hero__led--3 { bottom: 26%; left: 0; width: 34%; transform: rotate(6deg); transform-origin: left; opacity: 0.55; }
+.ts-hero__led--3::after { animation-delay: 0.6s; animation-duration: 5s; }
+.ts-hero__led--4 { bottom: 12%; right: 0; width: 58%; height: 3px; }
+.ts-hero__led--4::after { animation-delay: 2s; animation-duration: 4s; }
+
+.ts-hero__led--v {
+	top: 8%;
+	right: 6%;
+	width: 2px;
+	height: 46%;
+}
+
+.ts-hero__led--v::after {
+	top: -35%;
+	left: -1px;
+	right: -1px;
+	width: auto;
+	height: 35%;
+	background: linear-gradient(180deg, transparent, var(--ts-led), #ffffff, var(--ts-led), transparent);
+	animation-name: ts-hero-run-v;
+	animation-delay: 1.6s;
+}
+
+/* Puncte de lumină care urcă */
+.ts-hero__dots i {
+	position: absolute;
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--ts-led);
+	box-shadow: 0 0 10px 2px color-mix(in srgb, var(--ts-led) 80%, transparent);
+	opacity: 0;
+	animation: ts-hero-float 9s linear infinite;
+}
+
+.ts-hero__dots i:nth-child(1) { left: 58%; bottom: 18%; }
+.ts-hero__dots i:nth-child(2) { left: 66%; bottom: 10%; animation-delay: 2.1s; }
+.ts-hero__dots i:nth-child(3) { left: 74%; bottom: 24%; animation-delay: 4.3s; }
+.ts-hero__dots i:nth-child(4) { left: 83%; bottom: 14%; animation-delay: 1.2s; }
+.ts-hero__dots i:nth-child(5) { left: 91%; bottom: 30%; animation-delay: 5.6s; }
+.ts-hero__dots i:nth-child(6) { left: 52%; bottom: 34%; animation-delay: 3.4s; }
+.ts-hero__dots i:nth-child(7) { left: 12%; bottom: 8%; animation-delay: 6.5s; }
+.ts-hero__dots i:nth-child(8) { left: 30%; bottom: 16%; animation-delay: 7.4s; }
+
+/* Calculatorul */
+.ts-hero__pc {
+	position: relative;
+	display: grid;
+	place-items: end center;
+	min-height: 420px;
+	padding-bottom: 48px;
+}
+
+.ts-hero__pc-wrap {
+	position: relative;
+	width: min(100%, 520px);
+	animation: ts-hero-hover 7s ease-in-out infinite;
+}
+
+.ts-hero__pc-wrap::before {
+	content: "";
+	position: absolute;
+	z-index: 1;
+	inset: 8% 4% 6% 4%;
+	border-radius: 18px;
+	background: radial-gradient(closest-side, color-mix(in srgb, var(--ts-accent) 65%, transparent), transparent);
+	filter: blur(30px);
+	animation: ts-hero-breathe 4.5s ease-in-out infinite;
+}
+
+.ts-hero__pc-img {
+	position: relative;
+	z-index: 2;
+	display: block;
+	width: 100%;
+	height: auto;
+	filter: drop-shadow(0 0 28px color-mix(in srgb, var(--ts-accent) 45%, transparent)) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.7));
+}
+
+/* Platforma luminoasă de sub carcasă */
+.ts-hero__podium {
+	position: absolute;
+	z-index: 1;
+	left: 50%;
+	bottom: -6%;
+	width: 112%;
+	aspect-ratio: 5 / 1;
+	transform: translateX(-50%);
+}
+
+.ts-hero__podium::before,
+.ts-hero__podium::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+}
+
+.ts-hero__podium::before {
+	border: 2px solid color-mix(in srgb, var(--ts-led) 90%, transparent);
+	background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ts-accent) 55%, transparent), color-mix(in srgb, var(--ts-accent) 8%, transparent) 60%, transparent 72%);
+	box-shadow: 0 0 18px color-mix(in srgb, var(--ts-led) 90%, transparent), 0 0 60px color-mix(in srgb, var(--ts-accent) 70%, transparent), inset 0 0 30px color-mix(in srgb, var(--ts-accent) 60%, transparent);
+	animation: ts-hero-breathe 3.5s ease-in-out infinite;
+}
+
+.ts-hero__podium::after {
+	inset: 14% 10%;
+	border: 1px solid color-mix(in srgb, var(--ts-led) 45%, transparent);
+	background: conic-gradient(from 0deg, transparent 0 70%, color-mix(in srgb, var(--ts-led) 90%, transparent) 80%, transparent 90%);
+	-webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+	mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+	animation: ts-hero-spin 6s linear infinite;
+}
+
+@keyframes ts-hero-breathe { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+@keyframes ts-hero-floor { to { background-position: 0 46px, 0 0; } }
+@keyframes ts-hero-run { 0% { left: -35%; } 70%, 100% { left: 110%; } }
+@keyframes ts-hero-run-v { 0% { top: -35%; } 70%, 100% { top: 110%; } }
+@keyframes ts-hero-float { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.6; } 100% { transform: translateY(-260px); opacity: 0; } }
+@keyframes ts-hero-hover { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ts-hero-spin { to { transform: rotate(360deg); } }
+
+/* Fără mișcare: din setări („Luminile se mișcă” debifat) sau la cererea vizitatorului */
+.ts-hero--still,
+.ts-hero--still *,
+.ts-hero--still *::before,
+.ts-hero--still *::after {
+	animation: none !important;
+}
+
+.ts-hero--still .ts-hero__led::after,
+.ts-hero--still .ts-hero__dots {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ts-hero--pc,
+	.ts-hero--pc *,
+	.ts-hero--pc *::before,
+	.ts-hero--pc *::after {
+		animation: none !important;
+	}
+
+	.ts-hero--pc .ts-hero__led::after,
+	.ts-hero--pc .ts-hero__dots {
+		display: none;
+	}
+}
+
+/* Telefon și tabletă: calculatorul deasupra textului */
+@media (max-width: 900px) {
+	.ts-landing .ts-hero--pc > .ts-hero__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 8px;
+	}
+
+	.ts-hero--pc .ts-hero__pc {
+		order: -1;
+		min-height: 0;
+		padding-bottom: 40px;
+	}
+
+	.ts-hero--pc .ts-hero__pc-wrap {
+		width: min(78%, 380px);
+	}
+
+	.ts-hero__glow--main {
+		right: -10%;
+		top: 22%;
+		width: 120vw;
+	}
+
+	.ts-hero__led--1 { width: 70%; }
+	.ts-hero__led--4 { width: 90%; }
+}

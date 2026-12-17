@@ -1161,3 +1161,6 @@ msgstr "Csak készleten lévő termékek"
 msgid "Categorie"
 msgstr "Kategória"
 
+
+msgid "Calculator gaming asamblat, cu iluminare albastră"
+msgstr "Összeszerelt gamer számítógép kék világítással"

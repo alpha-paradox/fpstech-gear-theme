@@ -1156,3 +1156,7 @@ msgstr ""
 msgid "Categorie"
 msgstr ""
 
+
+#. v3.9.0 – prima secțiune cu calculatorul (text alternativ implicit)
+msgid "Calculator gaming asamblat, cu iluminare albastră"
+msgstr ""
