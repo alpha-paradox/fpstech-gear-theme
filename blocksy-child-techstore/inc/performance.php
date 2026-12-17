@@ -75,8 +75,9 @@ function techstore_perf_needs_fragments( $cart_page, $cookies ) {
 add_action( 'wp_enqueue_scripts', 'techstore_perf_cart_fragments', 99 );
 /**
  * Coșul gol: fără scriptul care reîncarcă coșul la fiecare pagină.
- * Coșul din header e corect oricum: pagina vine din cache cu coșul gol, iar la „Adaugă în coș”
- * WooCommerce actualizează headerul din răspunsul aceleiași cereri (add-to-cart.js).
+ * La „Adaugă în coș” WooCommerce actualizează headerul din răspunsul aceleiași cereri (add-to-cart.js).
+ * LiteSpeed poate servi însă paginile următoare din cache, cu headerul gol: pentru ele assets/js/main.js
+ * (initCartRefresh) cere coșul o dată, doar dacă vizitatorul are produse (cookie-ul woocommerce_items_in_cart).
  */
 function techstore_perf_cart_fragments() {
 	if ( ! techstore_module_on( 'perf_cart_fragments' ) || ! function_exists( 'is_cart' ) ) {

@@ -134,10 +134,45 @@
 		Array.prototype.forEach.call(items, function (el) { observer.observe(el); });
 	}
 
+	/**
+	 * Coșul din header pe paginile din cache (din 3.10.1).
+	 * Fără produse în coș, tema nu mai încarcă „cart-fragments” (inc/performance.php). LiteSpeed
+	 * poate servi însă aceeași pagină din cache și după „Adaugă în coș”, cu headerul gol. Dacă
+	 * vizitatorul are produse (cookie-ul WooCommerce) și scriptul lipsește, cerem o dată coșul și
+	 * înlocuim bucățile din pagină, exact cum face WooCommerce.
+	 */
+	function initCartRefresh() {
+		if (window.wc_cart_fragments_params || !window.fetch || !/(?:^|; )woocommerce_items_in_cart=/.test(document.cookie)) {
+			return;
+		}
+		var base = (window.woocommerce_params && window.woocommerce_params.wc_ajax_url) || '/?wc-ajax=%%endpoint%%';
+		fetch(base.replace('%%endpoint%%', 'get_refreshed_fragments'), {
+			method: 'POST',
+			credentials: 'same-origin',
+			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+			body: 'time=' + Date.now()
+		}).then(function (response) {
+			return response.ok ? response.json() : null;
+		}).then(function (data) {
+			if (!data || !data.fragments) {
+				return;
+			}
+			Object.keys(data.fragments).forEach(function (selector) {
+				var nodes;
+				try { nodes = document.querySelectorAll(selector); } catch (e) { return; }
+				Array.prototype.forEach.call(nodes, function (node) { node.outerHTML = data.fragments[selector]; });
+			});
+			if (window.jQuery) {
+				window.jQuery(document.body).trigger('wc_fragments_refreshed');
+			}
+		}).catch(function () {});
+	}
+
 	function init() {
 		initStickyAddToCart();
 		initFilters();
 		initPauseOffscreen();
+		initCartRefresh();
 	}
 
 	if (document.readyState === 'loading') {

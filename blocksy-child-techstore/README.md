@@ -1,6 +1,12 @@
-# Tech Store – temă copil Blocksy (v3.10.0)
+# Tech Store – temă copil Blocksy (v3.10.1)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.10.1 – Coșul din header corect și pe paginile din cache
+
+- **Reparat**: după „Adaugă în coș”, paginile servite din cache-ul LiteSpeed arătau în header coșul gol (0,00 lei). În 3.10.0 scriptul WooCommerce „cart-fragments” nu se mai încarcă pentru coșul gol, iar LiteSpeed nu schimbă pagina din cache după adăugarea în coș (verificat pe site: nu pune cookie-ul `_lscache_vary`, contrar celor scrise la 3.10.0). Acum `assets/js/main.js` (`initCartRefresh`) cere coșul o dată și actualizează headerul, doar când vizitatorul are produse în coș (cookie-ul `woocommerce_items_in_cart`) și scriptul WooCommerce lipsește. Fără produse în coș nu se face nicio cerere, ca în 3.10.0.
+- Verificat pe site: după adăugarea unui produs, pe prima pagină din cache headerul trecea de la „0,00 lei” la „170,90 lei · 1” (funcția rulată în pagina live). Acolade și paranteze echilibrate în `main.js`. Sintaxa PHP și testele PHP/Python/Node nu au rulat (fără PHP, Python și Node local).
+- După încărcarea temei: goliți cache-ul LiteSpeed (Purge All).
 
 ## v3.10.0 – Banda din Magazin cu lumini, al patrulea reper, site mai rapid
 
