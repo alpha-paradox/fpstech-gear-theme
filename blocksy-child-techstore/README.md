@@ -1,6 +1,13 @@
-# Tech Store – temă copil Blocksy (v3.10.1)
+# Tech Store – temă copil Blocksy (v3.10.2)
 
 Temă copil pentru un magazin WooCommerce de componente PC, cu panou propriu de setări, resetare, backup și instrumente de depanare.
+
+## v3.10.2 – Fontul Inter de pe site (fără Google) și „Recomandate acum” sub prima secțiune
+
+- **Font local**: Inter (fontul variabil, greutăți 100–900, licență SIL OFL) vine acum din `assets/fonts/` – două fișiere `woff2` (latin și latin-ext, unde sunt ă, â, î, ș, ț, ő, ű), 133 KB în total, cu licența `Inter-OFL.txt`. Nicio cerere către `fonts.googleapis.com`/`fonts.gstatic.com`, deci nicio adresă IP de vizitator nu ajunge la Google (GDPR). Modulul: `inc/local-font.php`; setarea nouă **„Fontul Inter de pe site (fără Google)”** (`font_local`, implicit bifată) în Design – debifată, fontul revine la Google Fonts ca înainte.
+- **Fără „săritura” textului**: fișierele se încarcă din timp (`preload`), iar un font de rezervă cu dimensiunile lui Inter („Inter Fallback”, `size-adjust`) e pus în `--ts-font`, ca titlul din prima secțiune să nu se mute când apare fontul (în 3.10.1 aceasta dădea CLS 0,23 pe prima pagină).
+- **Ordinea paginii principale**: „Recomandate acum” e acum prima secțiune de sub hero, înaintea benzii de încredere și a categoriilor. Migrarea 3.10.2 mută secțiunea în pagina din baza de date (`techstore_featured_move_after_hero()`, pură) doar dacă aceasta mai are ordinea veche; dacă ați mutat-o deja în editor, nu se atinge nimic. Pattern-ul `techstore/homepage` și asistentul de configurare au aceeași ordine.
+- Teste noi: `tests/test_local_font.php`; `tests/test_featured.php` extins cu mutarea secțiunii. Randarea nu a putut fi verificată pe un WordPress local, doar pe live după încărcare.
 
 ## v3.10.1 – Coșul din header corect și pe paginile din cache
 

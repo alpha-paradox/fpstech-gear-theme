@@ -53,6 +53,36 @@ same( 'mod automat ignoră marcajele', techstore_featured_rank( $rows, 'auto', 4
 $rows = array( row( 1, array( 'manual' => true, 'instock' => false ) ), row( 2, array( 'sales' => 4 ) ), row( 3, array( 'sales' => 2 ) ) );
 same( 'marcat dar epuizat nu trece înaintea celor în stoc', techstore_featured_rank( $rows, 'manual', 2 ), array( 2, 3 ) );
 
+// Mutarea „Recomandate acum” sub hero.
+function blk( $name, $class = '', $html = '', $inner = array() ) {
+	return array( 'blockName' => $name, 'attrs' => $class ? array( 'className' => $class ) : array(), 'innerBlocks' => $inner, 'innerHTML' => $html, 'innerContent' => array( $html ) );
+}
+function gap() { return blk( null, '', "\n\n" ); }
+function names( $blocks ) {
+	return array_values( array_filter( array_map( static function ( $b ) {
+		if ( empty( $b['blockName'] ) ) {
+			return null;
+		}
+		return $b['attrs']['className'] ?? $b['blockName'];
+	}, $blocks ) ) );
+}
+$feat  = blk( 'core/group', 'ts-section', '<div></div>', array( blk( 'core/group', 'ts-section__head' ), blk( 'core/shortcode', '', "\n[techstore_featured columns=\"4\"]\n" ) ) );
+$page  = array( blk( 'core/group', 'ts-hero' ), gap(), blk( 'core/group', 'ts-trust-strip' ), gap(), blk( 'core/group', 'ts-cat' ), gap(), $feat, gap(), blk( 'core/group', 'ts-banner' ) );
+list( $moved, $changed ) = techstore_featured_move_after_hero( $page );
+same( 'recomandate se mută imediat sub hero', names( $moved ), array( 'ts-hero', 'ts-section', 'ts-trust-strip', 'ts-cat', 'ts-banner' ) );
+same( 'mutarea se raportează', $changed, true );
+same( 'între secțiuni rămân spații (conținut valid)', array_slice( array_map( static function ( $b ) { return $b['blockName']; }, $moved ), 0, 4 ), array( 'core/group', null, 'core/group', null ) );
+list( $again, $changed2 ) = techstore_featured_move_after_hero( $moved );
+same( 'a doua rulare nu mai schimbă nimic', array( $changed2, names( $again ) ), array( false, names( $moved ) ) );
+list( , $c3 ) = techstore_featured_move_after_hero( array( blk( 'core/group', 'ts-trust-strip' ), $feat ) );
+same( 'fără hero: neschimbat', $c3, false );
+list( , $c4 ) = techstore_featured_move_after_hero( array( blk( 'core/group', 'ts-hero' ), blk( 'core/group', 'ts-cat' ) ) );
+same( 'fără recomandate: neschimbat', $c4, false );
+list( $before, $c5 ) = techstore_featured_move_after_hero( array( $feat, gap(), blk( 'core/group', 'ts-hero' ) ) );
+same( 'recomandate deja înaintea hero-ului (alegerea clientului): neschimbat', array( $c5, names( $before ) ), array( false, array( 'ts-section', 'ts-hero' ) ) );
+list( , $c6 ) = techstore_featured_move_after_hero( array( blk( 'core/group', 'ts-hero ts-hero--x' ), gap(), $feat ) );
+same( 'recomandate deja a doua (cu spații între): neschimbat', $c6, false );
+
 same( 'N minim 1', count( techstore_featured_rank( array( row( 1 ), row( 2 ) ), 'auto', 0 ) ), 1 );
 same( 'listă goală', techstore_featured_rank( array(), 'auto', 4 ), array() );
 same( 'shortcode înregistrat', isset( $GLOBALS['hooks']['shortcode:techstore_featured'] ), true );

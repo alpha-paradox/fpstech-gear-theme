@@ -35,7 +35,11 @@ function techstore_enqueue_assets() {
 	$ver = TECHSTORE_VERSION;
 	$css = TECHSTORE_URI . '/assets/css/';
 
-	if ( techstore_opt( 'google_font' ) ) {
+	if ( techstore_local_font_active() ) {
+		wp_register_style( 'techstore-font', false, array(), null );
+		wp_enqueue_style( 'techstore-font' );
+		wp_add_inline_style( 'techstore-font', techstore_local_font_css( TECHSTORE_URI . '/assets/fonts' ) );
+	} elseif ( techstore_opt( 'google_font' ) ) {
 		wp_enqueue_style( 'techstore-font', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', array(), null );
 	}
 
@@ -69,7 +73,7 @@ add_filter( 'wp_resource_hints', 'techstore_resource_hints', 10, 2 );
  * @return array
  */
 function techstore_resource_hints( $urls, $relation_type ) {
-	if ( 'preconnect' === $relation_type && ! techstore_opt( 'safe_mode' ) && techstore_opt( 'google_font' ) ) {
+	if ( 'preconnect' === $relation_type && ! techstore_opt( 'safe_mode' ) && techstore_opt( 'google_font' ) && ! techstore_local_font_active() ) {
 		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
 	}
 	return $urls;

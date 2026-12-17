@@ -22,7 +22,7 @@ add_filter( 'style_loader_tag', 'techstore_perf_font_tag', 10, 2 );
  * @return string
  */
 function techstore_perf_font_tag( $tag, $handle ) {
-	if ( 'techstore-font' !== $handle || ! techstore_module_on( 'perf_font_async' ) ) {
+	if ( 'techstore-font' !== $handle || ! techstore_module_on( 'perf_font_async' ) || techstore_local_font_active() ) {
 		return $tag;
 	}
 	return techstore_perf_async_style( $tag );
@@ -52,7 +52,7 @@ add_filter( 'wp_resource_hints', 'techstore_perf_font_hints', 20, 2 );
  * @return array
  */
 function techstore_perf_font_hints( $urls, $relation_type ) {
-	if ( 'preconnect' === $relation_type && techstore_module_on( 'google_font' ) && techstore_module_on( 'perf_font_async' ) ) {
+	if ( 'preconnect' === $relation_type && techstore_module_on( 'google_font' ) && techstore_module_on( 'perf_font_async' ) && ! techstore_local_font_active() ) {
 		$urls[] = 'https://fonts.googleapis.com';
 	}
 	return $urls;

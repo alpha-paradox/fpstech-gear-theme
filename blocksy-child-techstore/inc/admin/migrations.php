@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const TECHSTORE_MIGRATION_VERSION = '3.10.0';
+const TECHSTORE_MIGRATION_VERSION = '3.10.2';
 
 add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
 /**
@@ -35,6 +35,7 @@ add_action( 'admin_init', 'techstore_maybe_migrate', 20 );
  *    (fără „în rate”) în setări, pagina principală și paginile legale;
  *  - 3.8.0: „Recomandate acum” de pe prima pagină folosește [techstore_featured] (mereu 4 produse, cele mai populare);
  *  - 3.10.0: al patrulea reper în prima secțiune, „Livrare în toată țara prin curier”.
+ *  - 3.10.2: „Recomandate acum” se mută imediat sub prima secțiune (hero) a paginii principale.
  */
 function techstore_maybe_migrate() {
 	if ( ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
@@ -81,6 +82,9 @@ function techstore_maybe_migrate() {
 	}
 	if ( '0' !== $done && version_compare( $done, '3.10.0', '<' ) ) {
 		$notices[] = techstore_migrate_hero_points();
+	}
+	if ( '0' !== $done && version_compare( $done, '3.10.2', '<' ) ) {
+		$notices[] = techstore_migrate_featured_first();
 	}
 	if ( $notices ) {
 		update_option( 'techstore_migration_notice', $notices, false );
@@ -185,6 +189,29 @@ function techstore_migrate_hero_points() {
 	return array(
 		'type'    => 'success',
 		'message' => __( 'Versiunea 3.10.0: prima secțiune are un reper nou, „Livrare în toată țara prin curier”; banda de sus din Magazin și din categorii are fundal albastru închis cu lumini; site-ul încarcă mai puține scripturi și animațiile se opresc când nu sunt pe ecran.', 'techstore' ),
+	);
+}
+
+/**
+ * 3.10.2 – „Recomandate acum” devine prima secțiune de sub hero.
+ *
+ * Doar dacă pagina principală mai are secțiunile în ordinea veche; o ordine aleasă de client
+ * (de exemplu secțiunea mutată deja în editor) nu se atinge.
+ *
+ * @return array{type:string,message:string}
+ */
+function techstore_migrate_featured_first() {
+	$front = (int) get_option( 'page_on_front' );
+	$post  = $front ? get_post( $front ) : null;
+	if ( $post && function_exists( 'techstore_featured_move_after_hero' ) && false !== strpos( (string) $post->post_content, 'techstore_featured' ) ) {
+		list( $blocks, $changed ) = techstore_featured_move_after_hero( parse_blocks( (string) $post->post_content ) );
+		if ( $changed ) {
+			wp_update_post( wp_slash( array( 'ID' => $front, 'post_content' => serialize_blocks( $blocks ) ) ) );
+		}
+	}
+	return array(
+		'type'    => 'success',
+		'message' => __( 'Versiunea 3.10.2: „Recomandate acum” este acum prima secțiune de sub hero, iar fontul Inter se încarcă de pe site, nu de la Google.', 'techstore' ),
 	);
 }
 

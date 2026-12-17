@@ -113,6 +113,72 @@ function techstore_featured_ids( $count = null ) {
 	return $result;
 }
 
+/**
+ * Blocul conține secțiunea „Recomandate acum” (shortcode-ul, oricât de adânc)?
+ *
+ * @param array $block Bloc analizat (ca în parse_blocks).
+ * @return bool
+ */
+function techstore_featured_block_has( $block ) {
+	if ( false !== strpos( (string) ( $block['innerHTML'] ?? '' ), '[techstore_featured' ) ) {
+		return true;
+	}
+	foreach ( (array) ( $block['innerBlocks'] ?? array() ) as $inner ) {
+		if ( techstore_featured_block_has( (array) $inner ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Mută „Recomandate acum” imediat sub prima secțiune (hero) a paginii principale (funcție pură).
+ *
+ * Blocurile fără nume (spațiile dintre ele) nu se numără. Dacă secțiunea e deja a doua sau lipsește
+ * hero-ul ori „Recomandate acum”, nu se schimbă nimic.
+ *
+ * @param array[] $blocks Blocurile de pe primul nivel (ca în parse_blocks).
+ * @return array{0:array[],1:bool} Blocurile și dacă s-a schimbat ceva.
+ */
+function techstore_featured_move_after_hero( $blocks ) {
+	$blocks = array_values( $blocks );
+	$real   = array();
+	foreach ( $blocks as $i => $b ) {
+		if ( ! empty( $b['blockName'] ) ) {
+			$real[] = $i;
+		}
+	}
+	$hero = null;
+	$feat = null;
+	foreach ( $real as $pos => $i ) {
+		$class = (string) ( $blocks[ $i ]['attrs']['className'] ?? '' );
+		if ( null === $hero && in_array( 'ts-hero', preg_split( '/\s+/', $class ), true ) ) {
+			$hero = $pos;
+		}
+		if ( null === $feat && techstore_featured_block_has( $blocks[ $i ] ) ) {
+			$feat = $pos;
+		}
+	}
+	if ( null === $hero || null === $feat || $feat === $hero + 1 || $feat < $hero ) {
+		return array( $blocks, false );
+	}
+	$space = array( 'blockName' => null, 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => "\n\n", 'innerContent' => array( "\n\n" ) );
+	$move  = $blocks[ $real[ $feat ] ];
+	$out   = array();
+	foreach ( $blocks as $i => $b ) {
+		if ( $i === $real[ $feat ] ) {
+			continue;
+		}
+		$out[] = $b;
+		if ( $i === $real[ $hero ] ) {
+			$out[] = $space;
+			$out[] = $move;
+			$out[] = $space;
+		}
+	}
+	return array( $out, true );
+}
+
 add_shortcode( 'techstore_featured', 'techstore_featured_shortcode' );
 /**
  * Lista de produse recomandate, cu același aspect ca [products].

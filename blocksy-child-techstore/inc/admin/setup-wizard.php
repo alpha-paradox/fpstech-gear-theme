@@ -470,7 +470,7 @@ function techstore_setup_home( $contact_id ) {
 		return __( 'Pagina „Acasă” exista deja; este setată ca pagină principală (conținutul nu a fost modificat).', 'techstore' );
 	}
 
-	$sections = array( 'hero', 'trust-strip', 'categories', 'featured-products', 'service-banner', 'fps-brands', 'faq' );
+	$sections = array( 'hero', 'featured-products', 'trust-strip', 'categories', 'service-banner', 'fps-brands', 'faq' );
 	$content  = implode( "\n\n", array_filter( array_map( 'techstore_pattern_content', $sections ) ) );
 
 	// Link-urile din pattern-uri devin link-urile reale ale acestui site.
